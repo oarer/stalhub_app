@@ -1,1 +1,0 @@
-{"shit_body":{"name":"shit_body","maps":{"diffuse":"customitems:models/blocks/barricade/shit_diff.dds","normal":"customitems:models/blocks/barricade/shit_nrm.dds"},"flags":{},"hooks":["dmap_alpha_as_skin_mask","diffuse_blend_by_mask"],"raw":["version 2","lighting model base"],"diffuse_color":[0.8,0.8,0.8]}}

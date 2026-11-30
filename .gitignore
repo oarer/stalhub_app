@@ -94,6 +94,9 @@ web/public/ocr/
 # Build output (web/out static export)
 out/
 
+# Generated 3D map engine assets
+/web/public/map3d-engine/
+
 # Desktop-export route stash (build-export.mjs archive/restore).
 # Normally removed by restore(); stays only if a build is interrupted.
 /web/.desktop-excluded/
