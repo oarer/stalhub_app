@@ -4,30 +4,30 @@ import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { HoverCard } from '@/components/ui/HoverCard'
-import Input from '@/components/ui/Input'
 import { Modal } from '@/components/ui/Modal'
 import { getLocale } from '@/lib/getLocale'
+import { getItemIcon } from '@/lib/itemIcon'
+import { useVisibleItems } from '@/lib/unoItems'
 import { itemsQueries } from '@/queries/calcs/items.queries'
-import { ItemsList } from '@/shared/components/ItemsList'
 import { useBuildStore } from '@/stores/useBuild.store'
 import {
 	BoostButtons,
 	type BoostCategory,
 	type ModalProps,
 } from '@/types/build.type'
+import { InfoColor, type Item, infoColorMap } from '@/types/item.type'
+import { collectListBlocks, messageToString } from '@/utils/itemUtils'
 import {
-	type AddStatBlock,
-	type ElementListBlock,
-	InfoColor,
-	type Item,
-	infoColorMap,
-} from '@/types/item.type'
-import { messageToString } from '@/utils/itemUtils'
+	buildEffectFilterMap,
+	buildEffectOptions,
+	filterItemsByEffects,
+} from '@/views/calcs/builds/utils/effectFilters'
 import { ListBlock } from '@/views/items/components/blocks'
+import { ItemPickerPanel } from './ItemPickerPanel'
 
 const CATEGORIES = Object.keys(BoostButtons) as BoostCategory[]
 
@@ -56,11 +56,28 @@ function BoostSelectModal({
 
 	const t = useTranslations()
 
-	const categoryItems = getBoostsByCategory(items, category)
+	const categoryItems = useMemo(
+		() => getBoostsByCategory(items, category),
+		[items, category]
+	)
 	const selectedItem = categoryItems.find((i) => i.id === previewId)
 	const selectedItemData = items.find((i) => i.id === selectedBoostId)
 	const [filter, setFilter] = useState('')
 	const [open, setOpen] = useState(false)
+	const [selectedEffects, setSelectedEffects] = useState<string[]>([])
+	const effectOptions = useMemo(
+		() => buildEffectOptions(categoryItems, locale),
+		[categoryItems, locale]
+	)
+	const effectFilteredItems = useMemo(() => {
+		const { posSet } = buildEffectFilterMap(categoryItems, locale)
+		return filterItemsByEffects(
+			categoryItems,
+			locale,
+			selectedEffects.filter((key) => posSet.has(key)),
+			selectedEffects.filter((key) => !posSet.has(key))
+		)
+	}, [categoryItems, locale, selectedEffects])
 
 	useEffect(() => {
 		setPreviewId(selectedBoostId)
@@ -70,84 +87,89 @@ function BoostSelectModal({
 		<Modal.Root onOpenChange={setOpen} open={open}>
 			<Modal.Trigger
 				asChild
-				className="size-14 cursor-pointer justify-center rounded-xl bg-secondary p-2 shadow-sm hover:bg-neutral-300 dark:hover:bg-neutral-800"
+				className="bg-secondary size-14 cursor-pointer justify-center rounded-xl p-2 shadow-sm hover:bg-neutral-300 dark:hover:bg-neutral-800"
 				variant={'secondary'}
 			>
-				{selectedBoostId && selectedItemData ? (
-					<HoverCard.Root>
-						<HoverCard.Trigger>
-							<Image
-								alt={messageToString(
-									selectedItemData.name,
-									locale
-								)}
-								className="h-10 w-10 object-contain"
-								height={42}
-								src={`https://cdn.stalhub.dev/db/icons/${selectedItemData.category}/${selectedItemData.id}.png`}
-								width={42}
-							/>
-						</HoverCard.Trigger>
-						<HoverCard.Content className="min-w-80" side="top">
-							<div className="relative gap-2">
-								<p
-									className="mb-4"
-									style={{
-										color:
-											infoColorMap[
-												selectedItemData.color as InfoColor
-											] || InfoColor.DEFAULT,
-									}}
-								>
-									{messageToString(
+				<Button
+					aria-label={`${t('modals.builds.consumables.pick_boost')} ${t(`boost.${category.split('.').pop()}`)}`}
+					type="button"
+					variant="secondary"
+				>
+					{selectedBoostId && selectedItemData ? (
+						<HoverCard.Root>
+							<HoverCard.Trigger>
+								<Image
+									alt={messageToString(
 										selectedItemData.name,
 										locale
 									)}
-								</p>
-								{selectedItem?.infoBlocks
-									.filter(
-										(
-											b
-										): b is
-											| AddStatBlock
-											| ElementListBlock =>
-											(b.type === 'list' ||
-												b.type === 'addStat') &&
-											Array.isArray(b.elements) &&
-											b.elements.length > 0
-									)
-									.filter(
-										(_, idx) =>
-											idx !== 0 && idx !== 5 && idx !== 1
-									)
-									.map((block, idx) => (
-										<ListBlock
-											block={block}
-											className="text-sm"
-											key={idx}
-											locale={locale}
-											numericVariants={0}
-											withCard={false}
+									className="h-10 w-10 object-contain"
+									height={42}
+									src={`https://cdn.stalhub.dev/db${getItemIcon(selectedItemData)}`}
+									width={42}
+								/>
+							</HoverCard.Trigger>
+							<HoverCard.Content className="min-w-80" side="top">
+								<div className="relative gap-2">
+									<p
+										className="mb-4"
+										style={{
+											color:
+												infoColorMap[
+													selectedItemData.color as InfoColor
+												] || InfoColor.DEFAULT,
+										}}
+									>
+										{messageToString(
+											selectedItemData.name,
+											locale
+										)}
+									</p>
+									{collectListBlocks(selectedItem?.infoBlocks)
+										.filter(
+											(b) =>
+												Array.isArray(b.elements) &&
+												b.elements.length > 0
+										)
+										.filter(
+											(_, idx) =>
+												idx !== 0 &&
+												idx !== 5 &&
+												idx !== 1
+										)
+										.map((block, idx) => (
+											<ListBlock
+												block={block}
+												className="text-sm"
+												key={idx}
+												locale={locale}
+												numericVariants={0}
+												withCard={false}
+											/>
+										))}
+									<Button
+										className="absolute -top-1 -right-1 flex size-7 items-center justify-center rounded-full p-0 ring-transparent"
+										onClick={(e) => {
+											onRemove()
+											e.stopPropagation()
+										}}
+										variant={'danger'}
+									>
+										<Icon
+											className="text-lg"
+											icon="lucide:trash"
 										/>
-									))}
-								<Button
-									className="absolute -top-1 -right-1 flex size-7 items-center justify-center rounded-full p-0 ring-transparent"
-									onClick={(e) => {
-										onRemove()
-										e.stopPropagation()
-									}}
-									variant={'danger'}
-								>
-									<Icon
-										className="text-lg"
-										icon="lucide:trash"
-									/>
-								</Button>
-							</div>
-						</HoverCard.Content>
-					</HoverCard.Root>
-				) : (
-					<Icon className="size-7" icon={BoostButtons[category]} />
-				)}
+									</Button>
+								</div>
+							</HoverCard.Content>
+						</HoverCard.Root>
+					) : (
+						<Icon
+							className="size-7"
+							icon={BoostButtons[category]}
+						/>
+					)}
+				</Button>
 			</Modal.Trigger>
 			<Modal.Content className="max-w-206">
 				<Modal.Header>
@@ -161,27 +183,22 @@ function BoostSelectModal({
 
 				<Modal.Body>
 					<div className="flex gap-4">
-						<Card.Root className="min-w-95 ring-primary/20">
-							<Card.Header>
-								<Input
-									className="px-2 text-[14px]"
-									label="ui.input_label"
-									onChange={(e) => setFilter(e.target.value)}
-									value={filter}
-								/>
-							</Card.Header>
-
-							<ItemsList
-								className="max-h-90 max-w-90"
-								favoriteType="boost"
-								items={categoryItems}
-								locale={locale}
-								onSelectItem={(id) => setPreviewId(id)}
-								query={filter}
-								selectedItemId={previewId}
-							/>
-						</Card.Root>
-						<Card.Root className="min-w-95 ring-primary/20">
+						<ItemPickerPanel
+							cardClassName="min-w-95 ring-primary/20"
+							effectOptions={effectOptions}
+							favoriteType="boost"
+							filter={filter}
+							items={effectFilteredItems}
+							listClassName="max-h-90 max-w-90"
+							locale={locale}
+							onFilterChange={setFilter}
+							onSelectedEffectsChange={setSelectedEffects}
+							onSelectItem={(id) => setPreviewId(id)}
+							preserveOrder={selectedEffects.length > 0}
+							selectedEffects={selectedEffects}
+							selectedItemId={previewId}
+						/>
+						<Card.Root className="ring-primary/20 min-w-95">
 							<Card.Header>
 								<Card.Title
 									style={{
@@ -199,15 +216,9 @@ function BoostSelectModal({
 
 							<Card.Content className="flex h-full flex-col justify-between">
 								<div className="flex flex-col gap-3">
-									{selectedItem?.infoBlocks
+									{collectListBlocks(selectedItem?.infoBlocks)
 										.filter(
-											(
-												b
-											): b is
-												| AddStatBlock
-												| ElementListBlock =>
-												(b.type === 'list' ||
-													b.type === 'addStat') &&
+											(b) =>
 												Array.isArray(b.elements) &&
 												b.elements.length > 0
 										)
@@ -249,9 +260,10 @@ function BoostSelectModal({
 }
 
 export default function ConsumablesModal({ onClose }: ModalProps) {
-	const { data: items } = useSuspenseQuery(
+	const { data: queryItems } = useSuspenseQuery(
 		itemsQueries.get({ type: 'consumables' })
 	)
+	const items = useVisibleItems(queryItems) ?? []
 	const t = useTranslations()
 
 	const boost = useBuildStore((s) => s.build.boost)

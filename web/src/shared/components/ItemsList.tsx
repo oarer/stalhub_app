@@ -7,6 +7,7 @@ import { useTheme } from 'next-themes'
 import { useMemo, useRef } from 'react'
 import { useFuseSearch } from '@/hooks/useFuseSearch'
 import { cn } from '@/lib/cn'
+import { getItemIcon } from '@/lib/itemIcon'
 import {
 	type FavoriteType,
 	useFavoritesStore,
@@ -80,12 +81,12 @@ const Row = ({
 						alt={messageToString(item.name, locale)}
 						className="h-8 w-8 object-contain"
 						height={32}
-						src={`https://cdn.stalhub.dev/db/icons/${item.category}/${item.id}.png`}
+						src={`https://cdn.stalhub.dev/db${getItemIcon(item)}`}
 						width={32}
 					/>
 
 					<p
-						className="max-w-50 truncate font-medium text-sm"
+						className="max-w-50 truncate text-sm font-medium"
 						style={{
 							color: !isDark
 								? `color-mix(in srgb, ${itemColor} 70%, var(--foreground))`
@@ -96,25 +97,25 @@ const Row = ({
 					</p>
 				</div>
 
-				<button
-					className={`cursor-pointer items-center justify-center rounded-full p-1 transition-all hover:-rotate-16 hover:bg-yellow-300/20 ${
-						isFav ? 'bg-yellow-200/20' : ''
-					}`}
-					onClick={(e) => {
-						e.stopPropagation()
-						if (favoriteType) {
-							toggleFavorite(favoriteType, item.id)
-						}
-					}}
-					type="button"
-				>
-					<Icon
-						className={`text-xl ${
-							isFav ? 'text-warning' : 'text-neutral-100'
+				{favoriteType && (
+					<button
+						className={`cursor-pointer items-center justify-center rounded-full p-1 transition-all hover:-rotate-16 hover:bg-yellow-300/20 ${
+							isFav ? 'bg-yellow-200/20' : ''
 						}`}
-						icon="lucide:star"
-					/>
-				</button>
+						onClick={(e) => {
+							e.stopPropagation()
+							toggleFavorite(favoriteType, item.id)
+						}}
+						type="button"
+					>
+						<Icon
+							className={`text-xl ${
+								isFav ? 'text-warning' : 'text-neutral-100'
+							}`}
+							icon="lucide:star"
+						/>
+					</button>
+				)}
 			</div>
 		</div>
 	)
@@ -196,13 +197,13 @@ export function ItemsList({
 	return (
 		<div className="h-full min-h-0 w-full">
 			{emptyText && sortedItems.length === 0 ? (
-				<p className="flex h-full items-center justify-center font-medium text-foreground text-sm">
+				<p className="text-foreground flex h-full items-center justify-center text-sm font-medium">
 					{emptyText}
 				</p>
 			) : (
 				<div
 					className={cn(
-						'mask-y-from-97% mask-y-to-100% w-full overflow-auto',
+						'w-full overflow-auto mask-y-from-97% mask-y-to-100%',
 						className
 					)}
 					ref={parentRef}

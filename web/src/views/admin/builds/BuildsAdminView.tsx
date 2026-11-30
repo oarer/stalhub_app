@@ -1,16 +1,19 @@
 'use client'
 
-import { Icon } from '@iconify/react'
 import { useMutation, useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
-import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
-import { Modal } from '@/components/ui/Modal'
+import { Pagination } from '@/components/ui/Pagination'
 import { Table } from '@/components/ui/Table'
 import { toast } from '@/components/ui/Toast'
 import { getQueryClient } from '@/providers/QueryProvider'
 import { buildApiService } from '@/services/build-api/build-api.service'
+import {
+	AdminDeleteModal,
+	AdminEmptyRow,
+	AdminTableHeader,
+} from '../components/AdminTable'
 
 export default function BuildsAdminView() {
 	const t = useTranslations()
@@ -39,10 +42,10 @@ export default function BuildsAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h1 className="font-semibold text-2xl">
+				<h1 className="text-2xl font-semibold">
 					{t('admin.builds.title')}
 				</h1>
-				<span className="text-neutral-400 text-sm">
+				<span className="text-sm text-neutral-400">
 					{data?.total_count ?? 0} {t('admin.permissions.total')}
 				</span>
 			</div>
@@ -50,29 +53,31 @@ export default function BuildsAdminView() {
 			<Card.Root className="overflow-hidden p-0">
 				<div className="overflow-x-auto">
 					<Table.Root>
-						<Table.Header>
-							<Table.Row>
-								<Table.Head>ID</Table.Head>
-								<Table.Head>
-									{t('admin.permissions.name')}
-								</Table.Head>
-								<Table.Head>
-									{t('admin.articles.author')}
-								</Table.Head>
-								<Table.Head>
-									{t('admin.articles.stars')}
-								</Table.Head>
-								<Table.Head>
-									{t('admin.articles.created')}
-								</Table.Head>
-								<Table.Head />
-							</Table.Row>
-						</Table.Header>
+						<AdminTableHeader
+							columns={[
+								{
+									key: 'name',
+									label: t('admin.permissions.name'),
+								},
+								{
+									key: 'author',
+									label: t('admin.articles.author'),
+								},
+								{
+									key: 'stars',
+									label: t('admin.articles.stars'),
+								},
+								{
+									key: 'created',
+									label: t('admin.articles.created'),
+								},
+							]}
+						/>
 						<Table.Body>
 							{builds.map((build) => (
 								<Table.Row key={build.id}>
 									<Table.Cell>
-										<span className="font-mono text-neutral-400 text-xs">
+										<span className="font-mono text-xs text-neutral-400">
 											{build.id}
 										</span>
 									</Table.Cell>
@@ -92,7 +97,7 @@ export default function BuildsAdminView() {
 										</span>
 									</Table.Cell>
 									<Table.Cell>
-										<span className="text-neutral-400 text-xs">
+										<span className="text-xs text-neutral-400">
 											{new Date(
 												build.created_at
 											).toLocaleDateString('ru-RU')}
@@ -100,108 +105,53 @@ export default function BuildsAdminView() {
 									</Table.Cell>
 									<Table.Cell>
 										<div className="flex items-center gap-1">
-											<Modal.Root>
-												<Modal.Trigger variant="ghost">
-													<Icon
-														className="text-red-400"
-														icon="lucide:trash-2"
-													/>
-												</Modal.Trigger>
-												<Modal.Content
-													fullScreen={false}
-												>
-													<Modal.Header>
-														<Modal.Title>
-															{t(
-																'admin.builds.deleteTitle'
-															)}
-														</Modal.Title>
-														<Modal.Description>
-															{t.rich(
-																'admin.builds.deleteDescription',
-																{
-																	title: build.title,
-																	strong: (
-																		chunks
-																	) => (
-																		<strong>
-																			{
-																				chunks
-																			}
-																		</strong>
-																	),
-																}
-															)}
-														</Modal.Description>
-													</Modal.Header>
-													<Modal.Footer>
-														<Modal.Close>
-															{t(
-																'clan.common.cancel'
-															)}
-														</Modal.Close>
-														<Modal.Action
-															closeOnClick
-															onClick={() =>
-																deleteMutation.mutate(
-																	build.id
-																)
-															}
-															variant="danger"
-														>
-															{t(
-																'clan.common.delete'
-															)}
-														</Modal.Action>
-													</Modal.Footer>
-												</Modal.Content>
-											</Modal.Root>
+											<AdminDeleteModal
+												cancelLabel={t(
+													'clan.common.cancel'
+												)}
+												confirmLabel={t(
+													'clan.common.delete'
+												)}
+												description={t.rich(
+													'admin.builds.deleteDescription',
+													{
+														title: build.title,
+														strong: (chunks) => (
+															<strong>
+																{chunks}
+															</strong>
+														),
+													}
+												)}
+												onConfirm={() =>
+													deleteMutation.mutate(
+														build.id
+													)
+												}
+												title={t(
+													'admin.builds.deleteTitle'
+												)}
+											/>
 										</div>
 									</Table.Cell>
 								</Table.Row>
 							))}
 							{builds.length === 0 && (
-								<Table.Row>
-									<Table.Cell>
-										<span className="text-neutral-400 text-sm">
-											{t('admin.builds.empty')}
-										</span>
-									</Table.Cell>
-									<Table.Cell />
-									<Table.Cell />
-									<Table.Cell />
-									<Table.Cell />
-									<Table.Cell />
-								</Table.Row>
+								<AdminEmptyRow
+									colCount={6}
+									message={t('admin.builds.empty')}
+								/>
 							)}
 						</Table.Body>
 					</Table.Root>
 				</div>
 			</Card.Root>
 
-			{totalPages > 1 && (
-				<div className="flex items-center justify-center gap-2">
-					<Button
-						disabled={page <= 1}
-						onClick={() => setPage((p) => p - 1)}
-						size="sm"
-						variant="outline"
-					>
-						<Icon icon="lucide:chevron-left" />
-					</Button>
-					<span className="text-neutral-400 text-sm">
-						{page} / {totalPages}
-					</span>
-					<Button
-						disabled={page >= totalPages}
-						onClick={() => setPage((p) => p + 1)}
-						size="sm"
-						variant="outline"
-					>
-						<Icon icon="lucide:chevron-right" />
-					</Button>
-				</div>
-			)}
+			<Pagination
+				onPageChange={setPage}
+				page={page}
+				totalPages={totalPages}
+			/>
 		</div>
 	)
 }

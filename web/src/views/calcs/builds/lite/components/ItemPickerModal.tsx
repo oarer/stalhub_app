@@ -11,23 +11,29 @@ import { Combobox, type ComboboxOption } from '@/components/ui/Combobox'
 import Input from '@/components/ui/Input'
 import { Modal } from '@/components/ui/Modal'
 import { cn } from '@/lib/cn'
+import { getItemIcon } from '@/lib/itemIcon'
 import { ItemsList } from '@/shared/components/ItemsList'
 import type { FavoriteType } from '@/stores/useFavorites.store'
-import type {
-	AddStatBlock,
-	ElementListBlock,
-	Item,
-	Locale,
-} from '@/types/item.type'
+import type { Item, Locale } from '@/types/item.type'
 import { type InfoColor, infoColorMap } from '@/types/item.type'
-import { messageToString } from '@/utils/itemUtils'
+import { collectListBlocks, messageToString } from '@/utils/itemUtils'
 import { ListBlock } from '@/views/items/components/blocks'
 
 export type StatFilterGroup = {
 	label: string
 	options: ComboboxOption[]
+	favoriteType?: FavoriteType
 	values: string[]
 	onValuesChange: (values: string[]) => void
+}
+
+function getStatFilterFavoriteType(
+	group: StatFilterGroup
+): FavoriteType | undefined {
+	if (group.favoriteType) return group.favoriteType
+	if (group.label.endsWith('positive_stats')) return 'positive-effect'
+	if (group.label.endsWith('negative_stats')) return 'negative-effect'
+	return undefined
 }
 
 type ItemPickerModalProps = {
@@ -44,6 +50,10 @@ type ItemPickerModalProps = {
 	actionLabel?: string
 	onConfirm?: (itemId: string) => void
 	children?: ReactNode
+	listHeader?: ReactNode
+	infoHeader?: ReactNode
+	aside?: ReactNode
+	contentClassName?: string
 	statFilters?: StatFilterGroup[]
 }
 
@@ -61,6 +71,10 @@ export function ItemPickerModal({
 	actionLabel = 'modals.builds.pick',
 	onConfirm,
 	children,
+	listHeader,
+	infoHeader,
+	aside,
+	contentClassName,
 	statFilters,
 }: ItemPickerModalProps) {
 	const t = useTranslations()
@@ -86,9 +100,14 @@ export function ItemPickerModal({
 			}}
 			open={showModal}
 		>
-			<Modal.Content className="flex min-h-125 max-w-3xl flex-col">
+			<Modal.Content
+				className={cn(
+					'flex min-h-125 max-w-3xl flex-col',
+					contentClassName
+				)}
+			>
 				<Modal.Header>
-					<Modal.Title>{t(title)}</Modal.Title>
+					<Modal.Title>{t.has(title) ? t(title) : title}</Modal.Title>
 				</Modal.Header>
 
 				<Modal.Body className="flex min-h-0 flex-col gap-4 py-0">
@@ -105,10 +124,14 @@ export function ItemPickerModal({
 							{statFilters.map((group, i) => (
 								<div className="min-w-40 flex-1" key={i}>
 									<Combobox
+										favoriteType={getStatFilterFavoriteType(
+											group
+										)}
 										multiple
 										onValuesChange={group.onValuesChange}
 										options={group.options}
 										placeholder={group.label}
+										translateOptions={false}
 										values={group.values}
 										zIndex={99999999}
 									/>
@@ -117,8 +140,16 @@ export function ItemPickerModal({
 						</div>
 					)}
 
-					<div className="relative grid min-h-0 grid-cols-1 gap-4 md:grid-cols-[50%_50%]">
+					<div
+						className={cn(
+							'relative grid min-h-0 grid-cols-1 gap-4',
+							aside
+								? 'md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_18rem]'
+								: 'md:grid-cols-[50%_50%]'
+						)}
+					>
 						<div className="flex w-full flex-col gap-2">
+							{listHeader}
 							<ItemsList
 								className="max-h-[72dvh] sm:h-95"
 								emptyText={t('build.labels.not_found')}
@@ -136,12 +167,14 @@ export function ItemPickerModal({
 
 						<div
 							className={cn(
-								'flex h-full min-h-0 w-full flex-col justify-between gap-3 overflow-hidden bg-card px-3 py-3',
+								'bg-card flex h-full min-h-0 w-full flex-col justify-between gap-3 overflow-hidden px-3 py-3',
 								selectedItem
 									? 'fixed inset-0 z-50 md:static md:flex'
 									: 'hidden md:flex'
 							)}
 						>
+							{infoHeader}
+
 							<div className="flex items-center justify-between gap-2">
 								<div
 									className={cn(
@@ -170,12 +203,12 @@ export function ItemPickerModal({
 													locale
 												)}
 												height={48}
-												src={`https://cdn.stalhub.dev/db/icons/${selectedItem.category}/${selectedItem.id}.png`}
+												src={`https://cdn.stalhub.dev/db${getItemIcon(selectedItem)}`}
 												width={48}
 											/>
 
 											<h2
-												className="font-medium text-md"
+												className="text-md font-medium"
 												style={{
 													color: !isDark
 														? `color-mix(in srgb, ${
@@ -195,7 +228,7 @@ export function ItemPickerModal({
 											</h2>
 										</>
 									) : (
-										<h2 className="font-semibold text-foreground">
+										<h2 className="text-foreground font-semibold">
 											{t(emptyTitle)}
 										</h2>
 									)}
@@ -205,15 +238,11 @@ export function ItemPickerModal({
 							<div className="max-h-full flex-1 overflow-y-auto md:max-h-56">
 								<div className="flex flex-col gap-3">
 									{children ??
-										selectedItem?.infoBlocks
-											?.filter(
-												(
-													b
-												): b is
-													| AddStatBlock
-													| ElementListBlock =>
-													(b.type === 'list' ||
-														b.type === 'addStat') &&
+										collectListBlocks(
+											selectedItem?.infoBlocks
+										)
+											.filter(
+												(b) =>
 													Array.isArray(b.elements) &&
 													b.elements.length > 0
 											)
@@ -243,6 +272,12 @@ export function ItemPickerModal({
 								</Button>
 							)}
 						</div>
+
+						{aside && (
+							<div className="bg-card flex h-full min-h-0 w-full flex-col overflow-hidden px-3 py-3">
+								{aside}
+							</div>
+						)}
 					</div>
 				</Modal.Body>
 			</Modal.Content>

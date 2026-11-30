@@ -2,6 +2,7 @@
 
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useState } from 'react'
+import { useVisibleItems } from '@/lib/unoItems'
 import { buildApiQueries } from '@/queries/build-api/build-api.queries'
 import { itemsQueries } from '@/queries/calcs/items.queries'
 import { loadoutQueries } from '@/queries/loadout/loadout.queries'
@@ -15,6 +16,7 @@ import { DangerZoneSection } from './components/settings/DangerZoneSection'
 import { DeleteAccountModal } from './components/settings/DeleteAccountModal'
 import { LinkedAccountsSection } from './components/settings/LinkedAccountsSection'
 import { PersonalizationSection } from './components/settings/PersonalizationSection'
+import { ProfileMusicSection } from './components/settings/ProfileMusicSection'
 import { RegionSection } from './components/settings/RegionSection'
 import { SessionsSection } from './components/settings/SessionsSection'
 import { SocialLinksSection } from './components/settings/SocialLinksSection'
@@ -31,6 +33,8 @@ export default function MeSettingsView() {
 	const { data: armors } = useSuspenseQuery(
 		itemsQueries.get({ type: 'armor' })
 	)
+	const visibleWeapons = useVisibleItems(weapons)
+	const visibleArmors = useVisibleItems(armors)
 	const { data: builds } = useSuspenseQuery(
 		buildApiQueries.mine({ take: 500 })
 	)
@@ -45,6 +49,8 @@ export default function MeSettingsView() {
 		avatarMutation,
 		uploadAvatarMutation,
 		deleteAvatarMutation,
+		uploadMusicMutation,
+		deleteMusicMutation,
 		saveLoadoutMutation,
 		toggleLoadoutPublicMutation,
 		deleteSessionMutation,
@@ -84,6 +90,14 @@ export default function MeSettingsView() {
 					})
 				}
 				publicProfileChecked={user.settings?.public_profile}
+			/>
+			<ProfileMusicSection
+				isDeletePending={deleteMusicMutation.isPending}
+				isUploadPending={uploadMusicMutation.isPending}
+				music={user.customization}
+				onDeleteFile={() => deleteMusicMutation.mutate()}
+				onSave={(music) => updateMutation.mutate(music)}
+				onUploadFile={(file) => uploadMusicMutation.mutate(file)}
 			/>
 			<AccountSection
 				isPending={profileMutation.isPending}
@@ -161,14 +175,14 @@ export default function MeSettingsView() {
 				username={user.username}
 			/>
 			<LoadoutEditorModal
-				armors={armors ?? []}
+				armors={visibleArmors ?? []}
 				builds={builds?.data ?? []}
 				isPending={saveLoadoutMutation.isPending}
 				loadout={loadout}
 				onOpenChange={setIsLoadoutEditorOpen}
 				onSave={(data) => saveLoadoutMutation.mutate(data)}
 				open={isLoadoutEditorOpen}
-				weapons={weapons ?? []}
+				weapons={visibleWeapons ?? []}
 			/>
 		</div>
 	)

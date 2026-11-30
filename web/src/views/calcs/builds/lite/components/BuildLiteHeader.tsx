@@ -17,7 +17,7 @@ import { buildApiService } from '@/services/build-api/build-api.service'
 import type { SavedBuild } from '@/stores/useBuild.store'
 import BuildPriceModal from '../../components/BuildPriceModal'
 import BuildSelector from '../../components/BuildSelector'
-import DefaultsSettings from '../../components/DefaultsSettings'
+import Settings from '../../components/Settings'
 import { SicknessSelector } from '../../model/components/stats/SicknessSelector'
 import { CompareBuildSelector } from './CompareBuildSelector'
 import { publicWebsiteUrl } from '@/lib/publicWebsiteUrl'
@@ -81,10 +81,10 @@ export function BuildLiteHeader({
 
 	const publishMutation = useMutation({
 		mutationFn: () => {
-			const name = currentBuild?.name || 'Build'
+			if (!currentBuild) throw new Error('No build')
 			return buildApiService.create({
-				title: name,
-				data: currentBuild!.build,
+				title: currentBuild.name || 'Build',
+				data: currentBuild.build,
 				tags: selectedTags,
 			})
 		},
@@ -142,9 +142,9 @@ export function BuildLiteHeader({
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="flex items-center gap-2">
-				<div className="w-1 shrink-0 self-stretch bg-primary" />
+				<div className="bg-primary w-1 shrink-0 self-stretch" />
 				<h1
-					className={`${mtsExtended.className} font-semibold text-[28px] text-primary leading-none`}
+					className={`${mtsExtended.className} text-primary text-[28px] leading-none font-semibold`}
 				>
 					{currentBuild ? currentBuild.name : t('build.new_build')}
 				</h1>
@@ -276,7 +276,7 @@ export function BuildLiteHeader({
 									</div>
 									<Divider className="my-1" />
 									<div className="flex flex-col gap-2">
-										<p className="font-medium text-foreground text-sm">
+										<p className="text-foreground text-sm font-medium">
 											{t('buildsLite.tagsLabel')}
 										</p>
 										<div className="flex flex-wrap gap-2">
@@ -322,7 +322,7 @@ export function BuildLiteHeader({
 							</Modal.Header>
 
 							<Modal.Body className="py-2 pb-6">
-								<DefaultsSettings />
+								<Settings />
 							</Modal.Body>
 						</Modal.Content>
 					</Modal.Root>

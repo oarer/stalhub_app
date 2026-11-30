@@ -6,7 +6,12 @@ import Script from 'next/script'
 import { getLocale, getMessages } from 'next-intl/server'
 import { ThemeProvider } from 'next-themes'
 import { montserrat, unbounded } from '@/app/fonts'
-import { getMetadataByPath } from '@/constants/meta'
+import {
+	JsonLd,
+	organizationJsonLd,
+	websiteJsonLd,
+} from '@/components/seo/JsonLd'
+import { getMetadataByPath, SITE_META } from '@/constants/meta'
 import { cn } from '@/lib/cn'
 import LocaleProvider from '@/providers/LocaleProvider'
 import Providers from '@/providers/providers'
@@ -18,6 +23,8 @@ import DesktopChromeGate from '@/shared/layouts/DesktopChromeGate'
 import LoadingSplash from '@/shared/layouts/LoadingSplash'
 import MobileNavbar from '@/shared/layouts/MobileNavbar'
 import ThemeApplier from '@/shared/layouts/nav/components/theme/ThemeApplier'
+import WinterMotion from '@/shared/layouts/WinterMotion'
+import WinterSnowfall from '@/shared/layouts/WinterSnowfall'
 /* import PageTransitionEffect from '@/shared/transitionEffects/PageTransitionEffect' */
 
 export const viewport: Viewport = {
@@ -46,6 +53,7 @@ type LayoutProps = {
 export default async function RootLayout({ children }: LayoutProps) {
 	const locale = await getLocale()
 	const messages = await getMessages()
+	const siteUrl = SITE_META.SITE_URL
 	let isTradingOverlay = false
 	if (!IS_STATIC_EXPORT) {
 		const { headers } = await import('next/headers')
@@ -68,21 +76,23 @@ export default async function RootLayout({ children }: LayoutProps) {
 				)}
 			>
 				{!isTradingOverlay && (
-					<GridBackgroundWithBeams
-						cellSize={20}
-						cols={100}
-						glowIntensity={1.5}
-						lineWidth={2}
-						maxBeams={4}
-						rows={100}
-					/>
-				)}
-				{!isTradingOverlay && (
-					<Script
-						data-website-id="47f7941c-8d8d-4976-8cf0-690dfe79f522"
-						defer
-						src="https://umami.stalhub.dev/script.js"
-					/>
+					<>
+						<JsonLd data={websiteJsonLd(siteUrl)} />
+						<JsonLd data={organizationJsonLd(siteUrl)} />
+						<GridBackgroundWithBeams
+							cellSize={20}
+							cols={100}
+							glowIntensity={1.5}
+							lineWidth={2}
+							maxBeams={4}
+							rows={100}
+						/>
+						<Script
+							data-website-id="47f7941c-8d8d-4976-8cf0-690dfe79f522"
+							defer
+							src="https://umami.stalhub.dev/script.js"
+						/>
+					</>
 				)}
 				<Suspense fallback={<div />}>
 					<ThemeProvider
@@ -129,6 +139,12 @@ export default async function RootLayout({ children }: LayoutProps) {
 										</LocaleProvider>
 									</>
 								)}
+							</>
+						)}
+						{!isTradingOverlay && (
+							<>
+								<WinterMotion />
+								<WinterSnowfall />
 							</>
 						)}
 					</ThemeProvider>

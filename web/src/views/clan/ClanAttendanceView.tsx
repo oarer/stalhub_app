@@ -3,9 +3,10 @@
 import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { useLocale, useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
 import { Button } from '@/components/ui/Button'
+import { Combobox } from '@/components/ui/Combobox'
 import { Table } from '@/components/ui/Table'
 import { Tooltip } from '@/components/ui/Tooltip'
 import { clanQueries } from '@/queries/clan/clan.queries'
@@ -24,6 +25,18 @@ const STATUS_COLOR: Record<AttendanceStatus, string> = {
 	ABSENT: 'text-destructive',
 	EXCUSED: 'text-amber-500',
 	LATE: 'text-sky-500',
+}
+
+const WEEKDAY_ORDER = ['1', '2', '3', '4', '5', '6', '0'] as const
+
+const WEEKDAY_OPTIONS = WEEKDAY_ORDER.map((value) => ({
+	value,
+	label: `clan.attendance.weekday.${value}`,
+}))
+
+function dateWeekday(date: string) {
+	const [year, month, day] = date.split('-').map(Number)
+	return new Date(Date.UTC(year, month - 1, day)).getUTCDay()
 }
 
 function currentMonth() {
@@ -78,22 +91,36 @@ function AttendanceContent({
 	const { data } = useSuspenseQuery(
 		clanQueries.getAttendanceMonth(clanId, month)
 	)
+	const [visibleWeekdays, setVisibleWeekdays] = useState<string[]>(() => [
+		...WEEKDAY_ORDER,
+	])
 	const monthLabel = new Intl.DateTimeFormat(locale, {
 		month: 'long',
 		year: 'numeric',
 		timeZone: 'Europe/Moscow',
 	}).format(new Date(`${month}-01T12:00:00+03:00`))
 
+	const days = useMemo(
+		() =>
+			data.days.filter((day) =>
+				visibleWeekdays.includes(String(dateWeekday(day.date)))
+			),
+		[data.days, visibleWeekdays]
+	)
+
+	const hasSessions = data.days.some((day) => day.sessions.length > 0)
+	const showTable = hasSessions && days.length > 0
+
 	return (
 		<div className="flex flex-col gap-4">
 			<ClanAbsenceView />
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<h1
-					className={`${mtsExtended.className} font-semibold text-[28px] leading-none`}
+					className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
 				>
 					{t('title')}
 				</h1>
-				<div className="flex items-center gap-2 rounded-xl bg-card p-1">
+				<div className="bg-card flex items-center gap-2 rounded-xl p-1">
 					<Button
 						onClick={() => setMonth(shiftMonth(month, -1))}
 						variant="secondary"
@@ -101,7 +128,7 @@ function AttendanceContent({
 						<Icon icon="lucide:chevron-left" />
 					</Button>
 					<span
-						className={`min-w-40 text-center font-medium font-mono text-sm capitalize`}
+						className={`min-w-40 text-center font-mono text-sm font-medium capitalize`}
 					>
 						{monthLabel}
 					</span>
@@ -115,7 +142,20 @@ function AttendanceContent({
 				</div>
 			</div>
 
-			<div className="flex flex-wrap gap-4 rounded-xl bg-card p-3 text-sm">
+			<div className="flex flex-wrap items-center gap-3">
+				<span className="text-sm font-semibold">
+					{t('weekdaysFilter')}
+				</span>
+				<Combobox
+					multiple
+					onValuesChange={setVisibleWeekdays}
+					options={WEEKDAY_OPTIONS}
+					placeholder="clan.attendance.weekdaysFilter"
+					values={visibleWeekdays}
+				/>
+			</div>
+
+			<div className="bg-card flex flex-wrap gap-4 rounded-xl p-3 text-sm">
 				{(
 					[
 						'PRESENT',
@@ -136,19 +176,19 @@ function AttendanceContent({
 				))}
 			</div>
 
-			{data.days.every((day) => day.sessions.length === 0) ? (
-				<div className="rounded-xl bg-card p-10 text-center text-foreground/60">
+			{!showTable ? (
+				<div className="bg-card text-foreground/60 rounded-xl p-10 text-center">
 					{t('empty')}
 				</div>
 			) : (
-				<div className="overflow-hidden rounded-xl bg-card">
+				<div className="bg-card overflow-hidden rounded-xl">
 					<Table.Root className="border-collapse">
 						<Table.Header>
 							<Table.Row>
-								<Table.Head className="sticky left-0 z-20 min-w-48 bg-card p-3">
+								<Table.Head className="bg-card sticky left-0 z-20 min-w-48 p-3">
 									{t('member')}
 								</Table.Head>
-								{data.days.map((day) => {
+								{days.map((day) => {
 									const date = new Date(
 										`${day.date}T12:00:00+03:00`
 									)
@@ -181,12 +221,12 @@ function AttendanceContent({
 							{data.members.map((member) => (
 								<Table.Row key={member.name}>
 									<Table.Head
-										className="sticky left-0 z-10 h-auto min-w-48 bg-card p-3"
+										className="bg-card sticky left-0 z-10 h-auto min-w-48 p-3"
 										scope="row"
 									>
 										{member.name}
 									</Table.Head>
-									{data.days.map((day) => (
+									{days.map((day) => (
 										<Table.Cell
 											className="text-center"
 											key={day.date}
@@ -240,7 +280,7 @@ function AttendanceContent({
 																	aria-label={
 																		label
 																	}
-																	className="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-primary"
+																	className="focus-visible:outline-primary inline-flex rounded-sm focus-visible:outline-2"
 																	type="button"
 																>
 																	<Icon

@@ -1,8 +1,6 @@
 'use client'
 
 import type {
-	AddStatBlock,
-	ElementListBlock,
 	InfoElement,
 	Item,
 	Locale,
@@ -10,7 +8,7 @@ import type {
 	NumericRangeElement,
 	NumericVariantsElement,
 } from '@/types/item.type'
-import { messageToString } from '@/utils/itemUtils'
+import { collectListElements, messageToString } from '@/utils/itemUtils'
 
 export const BUILD_HIDDEN_STAT_KEYS = new Set<string>([
 	'stalker.tooltip.item.lifesaver_sniper.info.trigger_damage',
@@ -46,32 +44,34 @@ export const HIDDEN_STAT_KEYS = new Set([
 	'core.tooltip.info.base_price',
 ])
 
-type RelevantBlock = ElementListBlock | AddStatBlock
-
-const isRelevantBlock = (
-	block: NonNullable<Item['infoBlocks']>[number]
-): block is RelevantBlock => {
-	return block.type === 'list' || block.type === 'addStat'
+function getElementKey(el: InfoElement): string | null {
+	if ('name' in el && el.name?.type === 'translation') {
+		return el.name.key
+	}
+	return null
 }
 
-const getBlockElements = (block: RelevantBlock): InfoElement[] => {
-	return Array.isArray(block.elements) ? block.elements : []
-}
+const elementIndexCache = new WeakMap<Item, Map<string, InfoElement>>()
 
-const findElementByKey = (item: Item, key: string): InfoElement | null => {
-	if (!item.infoBlocks) return null
+function getElementIndex(item: Item): Map<string, InfoElement> {
+	const cached = elementIndexCache.get(item)
+	if (cached) return cached
 
-	for (const block of item.infoBlocks) {
-		if (!isRelevantBlock(block)) continue
-
-		for (const el of getBlockElements(block)) {
+	const index = new Map<string, InfoElement>()
+	if (item.infoBlocks) {
+		for (const el of collectListElements(item.infoBlocks)) {
 			if (!el) continue
-			if (getElementKey(el) === key) return el
+			const key = getElementKey(el)
+			if (key && !index.has(key)) index.set(key, el)
 		}
 	}
 
-	return null
+	elementIndexCache.set(item, index)
+	return index
 }
+
+const findElementByKey = (item: Item, key: string): InfoElement | null =>
+	getElementIndex(item).get(key) ?? null
 
 function isNumericEl(el: InfoElement): el is NumericElement {
 	return el.type === 'numeric'
@@ -85,28 +85,28 @@ function isNumericVariantsEl(el: InfoElement): el is NumericVariantsElement {
 	return el.type === 'numericVariants'
 }
 
-function getElementKey(el: InfoElement): string | null {
-	if ('name' in el && el.name?.type === 'translation') {
-		return el.name.key
-	}
-	return null
+export function getItemKeys(item: Item): Set<string> {
+	return new Set(getElementIndex(item).keys())
 }
 
-export function getItemKeys(item: Item): Set<string> {
-	const keys = new Set<string>()
-	if (!item.infoBlocks) return keys
+/** Limits (`limit`) of `threshold` elements keyed by stat key. */
+export function getThresholdLimits(
+	item: Item | undefined | null
+): Record<string, number> {
+	const limits: Record<string, number> = {}
+	if (!item?.infoBlocks) return limits
 
-	for (const block of item.infoBlocks) {
-		if (!isRelevantBlock(block)) continue
-
-		for (const el of getBlockElements(block)) {
-			if (!el) continue
-			const key = getElementKey(el)
-			if (key) keys.add(key)
+	for (const el of collectListElements(item.infoBlocks)) {
+		if (el?.type !== 'threshold') continue
+		const key = getElementKey(el)
+		if (!key) continue
+		const limit = Number(el.limit)
+		if (Number.isFinite(limit) && !(key in limits)) {
+			limits[key] = limit
 		}
 	}
 
-	return keys
+	return limits
 }
 
 export function getNumericValue(
@@ -132,6 +132,10 @@ export function getNumericValue(
 		const values = el.value ?? []
 		const index = Math.min(Math.max(numericVariants, 0), values.length - 1)
 		return Number(values[index] ?? 0)
+	}
+
+	if (el.type === 'threshold') {
+		return Number(el.value ?? 0)
 	}
 
 	return 0

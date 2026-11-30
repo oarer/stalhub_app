@@ -8,6 +8,7 @@ import { Tooltip } from '@/components/ui/Tooltip'
 import type { BuildStats } from '../hooks/buildStatsUtils'
 import { BUILD_STAT_COLORS } from '../hooks/itemStatsUtils'
 import { ReactionSelector } from './ReactionSelector'
+import { StatDelta } from './StatDelta'
 import { StatRow } from './StatRow'
 import { groupStatsByCategory, type StatCategoryGroup } from './statsCategories'
 
@@ -76,31 +77,47 @@ const StatCategoryList = memo(function StatCategoryList({
 
 function AccumulationWarnings({
 	statsMap,
+	rawStats,
 	displayNamesMap,
+	thresholdLimits,
 }: {
 	statsMap: BuildStats
+	rawStats?: BuildStats
 	displayNamesMap: Record<string, string>
+	thresholdLimits?: Record<string, number>
 }) {
-	const warnings: { name: string; value: number }[] = []
+	const warnings: { name: string; value: number; limit: number }[] = []
 	const t = useTranslations()
 
 	for (const [key, val] of Object.entries(statsMap)) {
 		if (!key.includes('accumulation')) continue
 		const custom = ACCUMULATION_THRESHOLDS.find((t) => t.key === key)
-		const threshold = custom
-			? custom.threshold
-			: DEFAULT_ACCUMULATION_THRESHOLD
-		if (val > threshold) {
-			warnings.push({ name: displayNamesMap[key] ?? key, value: val })
+		const limit =
+			thresholdLimits?.[key] ??
+			custom?.threshold ??
+			DEFAULT_ACCUMULATION_THRESHOLD
+
+		// Лимиты Threshold выражены в сырых единицах
+		// (limit = 10 / (1 - innerProtection)), поэтому триггеримся
+		// по сырой сумме артефактов и собственного вклада контейнера,
+		// а показываем срезанное значение против базового порога
+		// (10, для холода 20).
+		const raw = rawStats?.[key] ?? val
+		if (raw > limit) {
+			warnings.push({
+				name: displayNamesMap[key] ?? key,
+				value: val,
+				limit: custom?.threshold ?? DEFAULT_ACCUMULATION_THRESHOLD,
+			})
 		}
 	}
 
 	if (warnings.length === 0) return null
 
 	return (
-		<div className="flex flex-col gap-1 border-primary border-b pb-2 text-destructive">
+		<div className="border-primary text-destructive flex flex-col gap-1 border-b pb-2">
 			{warnings.map(({ name }) => (
-				<p className="font-medium text-[13px]" key={name}>
+				<p className="text-[13px] font-medium" key={name}>
 					{name} — {t('build.damaged')}
 				</p>
 			))}
@@ -111,6 +128,7 @@ function AccumulationWarnings({
 interface StatsTabContentProps {
 	stats: [string, number][]
 	statsMap: BuildStats
+	rawStats?: BuildStats
 	displayNamesMap: Record<string, string>
 	isPercentMap?: Record<string, boolean>
 	hasContainer?: boolean
@@ -118,11 +136,14 @@ interface StatsTabContentProps {
 	stopping?: number
 	reactionProps?: ComponentProps<typeof ReactionSelector>
 	deltaMap?: Record<string, number>
+	derivedDeltas?: Record<string, number>
+	thresholdLimits?: Record<string, number>
 }
 
 export const StatsTabContent = memo(function StatsTabContent({
 	stats,
 	statsMap,
+	rawStats,
 	displayNamesMap,
 	isPercentMap,
 	hasContainer = true,
@@ -130,6 +151,8 @@ export const StatsTabContent = memo(function StatsTabContent({
 	stopping,
 	reactionProps,
 	deltaMap,
+	derivedDeltas,
+	thresholdLimits,
 }: StatsTabContentProps) {
 	const t = useTranslations()
 
@@ -140,31 +163,42 @@ export const StatsTabContent = memo(function StatsTabContent({
 			<Card.Content className="flex flex-col gap-2 text-sm">
 				<AccumulationWarnings
 					displayNamesMap={displayNamesMap}
+					rawStats={rawStats}
 					statsMap={statsMap}
+					thresholdLimits={thresholdLimits}
 				/>
 				{reactionProps &&
 					reactionProps.availableReactions.length > 0 && (
 						<ReactionSelector {...reactionProps} />
 					)}
 				<div className="flex w-full justify-between">
-					<span className="font-medium text-[13px]">
+					<span className="text-[13px] font-medium">
 						{t('build.stats.regen')}
 					</span>
-					<span className="font-mono font-semibold text-primary">
-						{hps}%
+					<span className="flex items-center gap-1.5">
+						<StatDelta delta={derivedDeltas?.hps} isPercent />
+						<span className="text-primary font-mono font-semibold">
+							{hps}%
+						</span>
 					</span>
 				</div>
 				{stopping !== null && (
 					<p className="flex justify-between">
-						<span className="font-medium text-[13px]">
+						<span className="text-[13px] font-medium">
 							{t('build.stats.stopping')}
 						</span>
-						<span className="font-mono font-semibold text-primary">
-							{stopping}%
+						<span className="flex items-center gap-1.5">
+							<StatDelta
+								delta={derivedDeltas?.stopping}
+								isPercent
+							/>
+							<span className="text-primary font-mono font-semibold">
+								{stopping}%
+							</span>
 						</span>
 					</p>
 				)}
-				<div className="flex flex-col gap-2 border-border border-t pt-2">
+				<div className="border-border flex flex-col gap-2 border-t pt-2">
 					{stats.length === 0 ? (
 						<p className="text-foreground">
 							{hasContainer
@@ -192,10 +226,13 @@ interface AllStatsTabContentProps {
 	speed?: number
 	sortedStats: [string, number][]
 	statsMap: BuildStats
+	rawStats?: BuildStats
 	displayNamesMap: Record<string, string>
 	isPercentMap?: Record<string, boolean>
 	reactionProps?: ComponentProps<typeof ReactionSelector>
 	deltaMap?: Record<string, number>
+	derivedDeltas?: Record<string, number>
+	thresholdLimits?: Record<string, number>
 }
 
 export const AllStatsTabContent = memo(function AllStatsTabContent({
@@ -204,11 +241,14 @@ export const AllStatsTabContent = memo(function AllStatsTabContent({
 	stopping,
 	sortedStats,
 	statsMap,
+	rawStats,
 	speed,
 	displayNamesMap,
 	isPercentMap,
 	reactionProps,
 	deltaMap,
+	derivedDeltas,
+	thresholdLimits,
 }: AllStatsTabContentProps) {
 	const t = useTranslations()
 
@@ -222,7 +262,9 @@ export const AllStatsTabContent = memo(function AllStatsTabContent({
 			<Card.Content className="flex flex-col gap-2 text-sm">
 				<AccumulationWarnings
 					displayNamesMap={displayNamesMap}
+					rawStats={rawStats}
 					statsMap={statsMap}
+					thresholdLimits={thresholdLimits}
 				/>
 				{reactionProps &&
 					reactionProps.availableReactions.length > 0 && (
@@ -230,11 +272,14 @@ export const AllStatsTabContent = memo(function AllStatsTabContent({
 					)}
 				{prime && (
 					<p className="flex justify-between">
-						<span className="font-medium text-[13px]">
+						<span className="text-[13px] font-medium">
 							{t('build.stats.prime')}
 						</span>
-						<span className="font-mono font-semibold text-primary">
-							{prime}
+						<span className="flex items-center gap-1.5">
+							<StatDelta delta={derivedDeltas?.prime} />
+							<span className="text-primary font-mono font-semibold">
+								{prime}
+							</span>
 						</span>
 					</p>
 				)}
@@ -242,11 +287,17 @@ export const AllStatsTabContent = memo(function AllStatsTabContent({
 					<Tooltip.Root>
 						<Tooltip.Trigger asChild>
 							<div className="flex w-full justify-between">
-								<span className="font-medium text-[13px]">
+								<span className="text-[13px] font-medium">
 									{t('build.stats.regen')}
 								</span>
-								<span className="font-mono font-semibold text-primary">
-									{hps}%
+								<span className="flex items-center gap-1.5">
+									<StatDelta
+										delta={derivedDeltas?.hps}
+										isPercent
+									/>
+									<span className="text-primary font-mono font-semibold">
+										{hps}%
+									</span>
 								</span>
 							</div>
 						</Tooltip.Trigger>
@@ -260,25 +311,34 @@ export const AllStatsTabContent = memo(function AllStatsTabContent({
 				)}
 				{stopping !== null && (
 					<p className="flex justify-between">
-						<span className="font-medium text-[13px]">
+						<span className="text-[13px] font-medium">
 							{t('build.stats.stopping')}
 						</span>
-						<span className="font-mono font-semibold text-primary">
-							{stopping}%
+						<span className="flex items-center gap-1.5">
+							<StatDelta
+								delta={derivedDeltas?.stopping}
+								isPercent
+							/>
+							<span className="text-primary font-mono font-semibold">
+								{stopping}%
+							</span>
 						</span>
 					</p>
 				)}
 				{speed !== null && (
 					<p className="flex justify-between">
-						<span className="font-medium text-[13px]">
+						<span className="text-[13px] font-medium">
 							{t('build.stats.speed')}
 						</span>
-						<span className="font-mono font-semibold text-primary">
-							{speed}%
+						<span className="flex items-center gap-1.5">
+							<StatDelta delta={derivedDeltas?.speed} isPercent />
+							<span className="text-primary font-mono font-semibold">
+								{speed}%
+							</span>
 						</span>
 					</p>
 				)}
-				<div className="flex flex-col gap-2 border-border border-t pt-2">
+				<div className="border-border flex flex-col gap-2 border-t pt-2">
 					{sortedStats.length === 0 ? (
 						<p className="text-foreground">
 							{t('build.stats.no_stats')}

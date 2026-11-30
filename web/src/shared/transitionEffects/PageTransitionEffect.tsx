@@ -1,16 +1,27 @@
 'use client'
 
-import { AnimatePresence, cubicBezier, motion } from 'motion/react'
+import {
+	AnimatePresence,
+	cubicBezier,
+	motion,
+	useIsPresent,
+	useReducedMotion,
+} from 'motion/react'
 import { LayoutRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { usePathname } from 'next/navigation'
-import { useContext, useRef } from 'react'
+import { type ReactNode, useContext, useRef } from 'react'
 
-function FrozenRouter({ children }: { children: React.ReactNode }) {
+function FrozenRouter({ children }: { children: ReactNode }) {
 	const context = useContext(LayoutRouterContext)
-	const frozen = useRef(context).current
+	const isPresent = useIsPresent()
+	const frozen = useRef(context)
+
+	if (isPresent) {
+		frozen.current = context
+	}
 
 	return (
-		<LayoutRouterContext.Provider value={frozen}>
+		<LayoutRouterContext.Provider value={frozen.current}>
 			{children}
 		</LayoutRouterContext.Provider>
 	)
@@ -19,62 +30,56 @@ function FrozenRouter({ children }: { children: React.ReactNode }) {
 const variants = {
 	hidden: {
 		opacity: 0,
-		y: 12,
-		scale: 0.992,
-		filter: 'blur(6px)',
 	},
 	enter: {
 		opacity: 1,
-		y: 0,
-		scale: 1,
-		filter: 'blur(0px)',
+		pointerEvents: 'auto' as const,
 	},
 	exit: {
 		opacity: 0,
-		y: -12,
-		scale: 1.004,
-		filter: 'blur(6px)',
+		pointerEvents: 'none' as const,
 	},
 }
 
 const transition = {
-	duration: 0.7,
+	duration: 0.3,
 	ease: cubicBezier(0.22, 1, 0.36, 1),
 }
 
 export default function PageTransitionEffect({
 	children,
+	rootSegments = [],
 }: {
-	children: React.ReactNode
+	children: ReactNode
+	rootSegments?: string[]
 }) {
 	const pathname = usePathname()
+	const shouldReduceMotion = useReducedMotion()
+
+	const isRootScoped = rootSegments.some(
+		(segment) => pathname === segment || pathname.startsWith(`${segment}/`)
+	)
+	const transitionKey = isRootScoped
+		? `/${pathname.split('/').filter(Boolean)[0] ?? ''}`
+		: pathname
+
+	if (shouldReduceMotion) {
+		return <>{children}</>
+	}
 
 	return (
-		<div
-			style={{
-				display: 'grid',
-				width: '100%',
-				overflow: 'visible',
-			}}
-		>
-			<AnimatePresence initial mode="sync">
-				<motion.div
-					animate="enter"
-					exit="exit"
-					initial="hidden"
-					key={pathname}
-					style={{
-						gridArea: '1 / 1',
-						position: 'relative',
-						width: '100%',
-						willChange: 'transform, opacity, filter',
-					}}
-					transition={transition}
-					variants={variants}
-				>
-					<FrozenRouter>{children}</FrozenRouter>
-				</motion.div>
-			</AnimatePresence>
-		</div>
+		<AnimatePresence initial={false} mode="wait">
+			<motion.div
+				animate="enter"
+				exit="exit"
+				initial="hidden"
+				key={transitionKey}
+				style={{ width: '100%' }}
+				transition={transition}
+				variants={variants}
+			>
+				<FrozenRouter>{children}</FrozenRouter>
+			</motion.div>
+		</AnimatePresence>
 	)
 }

@@ -1,10 +1,57 @@
 import type { Regions } from './api.type'
 import type { ClanHistoryEntry } from './clan/clan.type'
 import type { Message } from './item.type'
+import type { PlayerGearResponse } from './playerGear.type'
 
 export interface PlayerRole {
 	role: Role
 	description: string | null
+}
+
+export interface PlayerMusic {
+	url: string
+	title?: string | null
+	artist?: string | null
+	cover?: string | null
+}
+
+export interface PlayerStickerFlipbook {
+	frames: number
+	rows: number
+	columns: number
+	fps: number
+	frameBlending?: boolean
+	pingPong?: boolean
+}
+
+export interface PlayerSticker {
+	src: string
+	top?: number
+	left?: number
+	right?: number
+	bottom?: number
+	width?: number
+	rotate?: number
+	image_width?: number
+	image_height?: number
+	flipbook?: PlayerStickerFlipbook | null
+}
+
+export interface PlayerCustomization {
+	background?: string | null
+	pattern?: string | null
+	frame?: string | null
+	stickers?: (string | PlayerSticker)[] | null
+}
+
+export interface PlayerExens {
+	available: boolean
+	permanent: boolean
+	reason?: string | null
+	message?: string | null
+	description?: string | null
+	expiresAt?: string | null
+	until?: string | null
 }
 
 export interface PlayerResponse {
@@ -18,6 +65,12 @@ export interface PlayerResponse {
 	stats: Stat[]
 	role?: PlayerRole
 	clan_history?: ClanHistoryEntry[]
+	gear?: PlayerGearResponse | null
+	strings?: string[]
+	music?: PlayerMusic | string | null
+	exens?: PlayerExens | null
+	social_links?: Record<string, string> | null
+	customization?: PlayerCustomization | null
 }
 export interface PlayerParams {
 	region: Regions
@@ -141,7 +194,7 @@ export enum Alliance {
 
 export const allianceColors: Record<Alliance, string> = {
 	[Alliance.MERC]:
-		'bg-gradient-to-r from-indigo-400 to-indigo-600 bg-clip-text text-transparent',
+		'bg-gradient-to-r from-sky-400 to-sky-600 bg-clip-text text-transparent',
 	[Alliance.COVENANT]:
 		'bg-gradient-to-r from-purple-500 to-purple-700 bg-clip-text text-transparent',
 	[Alliance.FREEDOM]:

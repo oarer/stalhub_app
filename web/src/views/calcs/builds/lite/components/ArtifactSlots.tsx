@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { Divider } from '@/components/ui/Divider'
+import { getItemIcon } from '@/lib/itemIcon'
 import type { Art } from '@/types/build.type'
 import {
 	InfoColor,
@@ -104,28 +105,38 @@ export function ArtifactSlotsLite({
 		)
 	}, [items, locale, selectedPositiveStats, selectedNegativeStats])
 
-	const statFilters: StatFilterGroup[] = [
-		...(positiveOptions.length > 0
-			? [
-					{
-						label: 'build.labels.positive_stats',
-						options: positiveOptions,
-						values: selectedPositiveStats,
-						onValuesChange: setSelectedPositiveStats,
-					},
-				]
-			: []),
-		...(negativeOptions.length > 0
-			? [
-					{
-						label: 'build.labels.negative_stats',
-						options: negativeOptions,
-						values: selectedNegativeStats,
-						onValuesChange: setSelectedNegativeStats,
-					},
-				]
-			: []),
-	]
+	const statFilters = useMemo<StatFilterGroup[]>(
+		() => [
+			...(positiveOptions.length > 0
+				? [
+						{
+							label: 'build.labels.positive_stats',
+							favoriteType: 'positive-effect' as const,
+							options: positiveOptions,
+							values: selectedPositiveStats,
+							onValuesChange: setSelectedPositiveStats,
+						},
+					]
+				: []),
+			...(negativeOptions.length > 0
+				? [
+						{
+							label: 'build.labels.negative_stats',
+							favoriteType: 'negative-effect' as const,
+							options: negativeOptions,
+							values: selectedNegativeStats,
+							onValuesChange: setSelectedNegativeStats,
+						},
+					]
+				: []),
+		],
+		[
+			positiveOptions,
+			negativeOptions,
+			selectedPositiveStats,
+			selectedNegativeStats,
+		]
+	)
 
 	const resetFilters = () => {
 		setSelectedPositiveStats([])
@@ -168,6 +179,7 @@ export function ArtifactSlotsLite({
 		if (containerEffectOptions.positiveOptions.length > 0) {
 			groups.push({
 				label: 'build.labels.positive_stats',
+				favoriteType: 'positive-effect',
 				options: containerEffectOptions.positiveOptions,
 				values: selectedContainerPositiveStats,
 				onValuesChange: setSelectedContainerPositiveStats,
@@ -176,6 +188,7 @@ export function ArtifactSlotsLite({
 		if (containerEffectOptions.negativeOptions.length > 0) {
 			groups.push({
 				label: 'build.labels.negative_stats',
+				favoriteType: 'negative-effect',
 				options: containerEffectOptions.negativeOptions,
 				values: selectedContainerNegativeStats,
 				onValuesChange: setSelectedContainerNegativeStats,
@@ -200,7 +213,7 @@ export function ArtifactSlotsLite({
 		<>
 			<div className="flex flex-col gap-2">
 				{title && (
-					<p className="truncate border-primary/50 border-b pb-2 text-center font-semibold">
+					<p className="border-primary/50 truncate border-b pb-2 text-center font-semibold">
 						{title}
 					</p>
 				)}
@@ -255,11 +268,11 @@ export function ArtifactSlotsLite({
 						<Image
 							alt="Container icon"
 							height={34}
-							src={`https://cdn.stalhub.dev/db/icons/${currentContainer?.category}/${currentContainer?.id}.png`}
+							src={`https://cdn.stalhub.dev/db${currentContainer ? getItemIcon(currentContainer) : ''}`}
 							width={34}
 						/>
 					)}
-					<p className="font-normal text-md">
+					<p className="text-md font-normal">
 						{currentContainer
 							? messageToString(currentContainer.name, locale)
 							: t('build.needed_cont')}

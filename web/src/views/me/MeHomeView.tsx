@@ -8,6 +8,7 @@ import { buildApiQueries } from '@/queries/build-api/build-api.queries'
 import { exboQueries } from '@/queries/exbo/exbo.queries'
 import { userQueries } from '@/queries/user/user.queries'
 import { Regions } from '@/types/api.type'
+import ProfileMusic from '@/views/player/components/ProfileMedia'
 import { ArticleCard } from './components/article/ArticleCard'
 import { BuildCard } from './components/BuildCard'
 import { CharacterCard } from './components/CharacterCard'
@@ -34,6 +35,16 @@ export default function MeHomeView() {
 
 	return (
 		<div className="flex flex-col gap-6">
+			{user.customization?.music_url && (
+				<ProfileMusic
+					music={{
+						artist: user.customization.music_artist,
+						cover: user.customization.music_cover,
+						title: user.customization.music_title,
+						url: user.customization.music_url,
+					}}
+				/>
+			)}
 			{hasExbo && (
 				<Suspense fallback={<CharactersSkeleton />}>
 					<ExboSection
@@ -48,7 +59,7 @@ export default function MeHomeView() {
 				title={t('me.home.builds')}
 			>
 				{builds?.data.length === 0 ? (
-					<p className="font-semibold text-foreground text-sm">
+					<p className="text-foreground text-sm font-semibold">
 						{t('me.home.noBuilds')}
 					</p>
 				) : (
@@ -105,13 +116,13 @@ function CharactersSkeleton() {
 			<div className="flex flex-col gap-2">
 				{Array.from({ length: 2 }).map((_, i) => (
 					<div
-						className="flex animate-pulse items-center gap-3 rounded-lg bg-card p-3"
+						className="bg-card flex animate-pulse items-center gap-3 rounded-lg p-3"
 						key={i}
 					>
-						<div className="size-9 rounded-lg bg-accent" />
+						<div className="bg-accent size-9 rounded-lg" />
 						<div className="flex flex-col gap-1.5">
-							<div className="h-3 w-32 rounded bg-accent" />
-							<div className="h-2.5 w-20 rounded bg-accent" />
+							<div className="bg-accent h-3 w-32 rounded" />
+							<div className="bg-accent h-2.5 w-20 rounded" />
 						</div>
 					</div>
 				))}

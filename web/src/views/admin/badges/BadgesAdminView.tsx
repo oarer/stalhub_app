@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import Input from '@/components/ui/Input'
 import { Modal } from '@/components/ui/Modal'
+import { Tabs } from '@/components/ui/Tabs'
 import { Table } from '@/components/ui/Table'
 import { toast } from '@/components/ui/Toast'
 import { Tooltip } from '@/components/ui/Tooltip'
@@ -16,8 +17,41 @@ import { getQueryClient } from '@/providers/QueryProvider'
 import { adminBadgeQueries } from '@/queries/admin/badge.queries'
 import { adminBadgeService } from '@/services/admin/badge.service'
 import type { AdminBadge } from '@/types/admin.type'
+import { AdminDeleteModal, AdminTableHeader } from '../components/AdminTable'
 
 type BadgeMode = 'icon' | 'image'
+
+function ModeTabs({
+	value,
+	onChange,
+}: {
+	value: BadgeMode
+	onChange: (mode: BadgeMode) => void
+}) {
+	const t = useTranslations()
+
+	const modes: { key: BadgeMode; icon: string; labelKey: string }[] = [
+		{ key: 'icon', icon: 'lucide:sparkles', labelKey: 'admin.badges.icon' },
+		{ key: 'image', icon: 'lucide:image', labelKey: 'admin.badges.image' },
+	]
+
+	return (
+		<Tabs.Root onValueChange={(v) => onChange(v as BadgeMode)} value={value}>
+			<Tabs.List className="justify-start p-1">
+				{modes.map((mode) => (
+					<Tabs.Trigger
+						className="gap-1.5 px-2.5 py-1 text-xs"
+						key={mode.key}
+						value={mode.key}
+					>
+						<Icon className="size-3.5" icon={mode.icon} />
+						{t(mode.labelKey)}
+					</Tabs.Trigger>
+				))}
+			</Tabs.List>
+		</Tabs.Root>
+	)
+}
 
 function BadgePreview({
 	name,
@@ -37,10 +71,9 @@ function BadgePreview({
 	return (
 		<Tooltip.Root>
 			<Tooltip.Trigger asChild>
-				<button
+				<div
 					className="flex size-6 items-center justify-center rounded-sm"
 					style={{ backgroundColor: color }}
-					type="button"
 				>
 					{mode === 'icon' ? (
 						<Icon className="size-5 text-neutral-950" icon={icon} />
@@ -54,7 +87,7 @@ function BadgePreview({
 							width={20}
 						/>
 					) : null}
-				</button>
+				</div>
 			</Tooltip.Trigger>
 			<Tooltip.Content>
 				{name || t('admin.badges.defaultName')}
@@ -103,8 +136,9 @@ export default function BadgesAdminView() {
 	})
 
 	const updateMutation = useMutation({
-		mutationFn: () =>
-			adminBadgeService.update(editBadge!.id, {
+		mutationFn: () => {
+			if (!editBadge) throw new Error('No badge')
+			return adminBadgeService.update(editBadge.id, {
 				name: editName || undefined,
 				icon: editMode === 'icon' ? editIcon : undefined,
 				image:
@@ -114,7 +148,8 @@ export default function BadgesAdminView() {
 							? null
 							: undefined,
 				color: editColor || undefined,
-			}),
+			})
+		},
 		onSuccess: () => {
 			toast.success(t('admin.badges.toast.updated'))
 			queryClient.invalidateQueries({ queryKey: ['admin', 'badges'] })
@@ -144,10 +179,10 @@ export default function BadgesAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h1 className="font-semibold text-2xl">
+				<h1 className="text-2xl font-semibold">
 					{t('admin.badges.title')}
 				</h1>
-				<span className="text-neutral-400 text-sm">
+				<span className="text-sm text-neutral-400">
 					{badges?.length ?? 0} {t('admin.permissions.total')}
 				</span>
 			</div>
@@ -173,41 +208,13 @@ export default function BadgesAdminView() {
 							</div>
 
 							<div className="flex flex-col gap-1.5">
-								<p className="font-semibold text-foreground text-xs">
+								<p className="text-foreground text-xs font-semibold">
 									{t('admin.badges.type')}
 								</p>
-								<div className="flex gap-1">
-									<button
-										className={`flex items-center gap-1.5 rounded-lg border-2 px-2.5 py-1.5 font-semibold text-xs transition-colors ${
-											createMode === 'icon'
-												? 'border-sky-500 bg-sky-500/10 text-sky-400'
-												: 'border-primary hover:border-sky-500/30'
-										}`}
-										onClick={() => setCreateMode('icon')}
-										type="button"
-									>
-										<Icon
-											className="size-3.5"
-											icon="lucide:sparkles"
-										/>
-										{t('admin.badges.icon')}
-									</button>
-									<button
-										className={`flex items-center gap-1.5 rounded-lg border-2 px-2.5 py-1.5 font-semibold text-xs transition-colors ${
-											createMode === 'image'
-												? 'border-sky-500 bg-sky-500/10 text-sky-400'
-												: 'border-primary hover:border-sky-500/30'
-										}`}
-										onClick={() => setCreateMode('image')}
-										type="button"
-									>
-										<Icon
-											className="size-3.5"
-											icon="lucide:image"
-										/>
-										{t('admin.badges.image')}
-									</button>
-								</div>
+								<ModeTabs
+									onChange={setCreateMode}
+									value={createMode}
+								/>
 							</div>
 
 							{createMode === 'icon' ? (
@@ -234,7 +241,7 @@ export default function BadgesAdminView() {
 
 							<div className="flex items-center gap-2">
 								<input
-									className="size-9 shrink-0 cursor-pointer rounded border-2 border-primary bg-transparent"
+									className="border-primary size-9 shrink-0 cursor-pointer rounded border-2 bg-transparent"
 									onChange={(e) =>
 										setCreateColor(e.target.value)
 									}
@@ -242,7 +249,7 @@ export default function BadgesAdminView() {
 									value={createColor}
 								/>
 								<Input
-									label="admin.badges.imageUrl"
+									label="admin.badges.color"
 									onChange={(
 										e: React.ChangeEvent<HTMLInputElement>
 									) => setCreateColor(e.target.value)}
@@ -259,7 +266,7 @@ export default function BadgesAdminView() {
 							</Button>
 						</div>
 
-						<div className="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-sm">
+						<div className="bg-card flex items-center gap-2 rounded-lg px-3 py-2 text-sm">
 							<span className="text-foreground">
 								{t('admin.badges.preview')}
 							</span>
@@ -278,26 +285,27 @@ export default function BadgesAdminView() {
 			<Card.Root className="overflow-hidden p-0">
 				<div className="overflow-x-auto">
 					<Table.Root>
-						<Table.Header>
-							<Table.Row>
-								<Table.Head>ID</Table.Head>
-								<Table.Head>
-									{t('admin.permissions.name')}
-								</Table.Head>
-								<Table.Head>
-									{t('admin.badges.type')}
-								</Table.Head>
-								<Table.Head>
-									{t('admin.badges.color')}
-								</Table.Head>
-								<Table.Head />
-							</Table.Row>
-						</Table.Header>
+						<AdminTableHeader
+							columns={[
+								{
+									key: 'name',
+									label: t('admin.permissions.name'),
+								},
+								{
+									key: 'type',
+									label: t('admin.badges.type'),
+								},
+								{
+									key: 'color',
+									label: t('admin.badges.color'),
+								},
+							]}
+						/>
 						<Table.Body>
 							{badges?.map((badge) => (
 								<Table.Row key={badge.id}>
 									<Table.Cell>
-										<span className="font-mono text-neutral-400 text-xs">
+										<span className="font-mono text-xs text-neutral-400">
 											{badge.id}
 										</span>
 									</Table.Cell>
@@ -313,7 +321,7 @@ export default function BadgesAdminView() {
 										/>
 									</Table.Cell>
 									<Table.Cell>
-										<span className="text-neutral-400 text-xs">
+										<span className="text-xs text-neutral-400">
 											{badge.image ? (
 												<span className="flex items-center gap-1">
 													<Icon
@@ -342,7 +350,7 @@ export default function BadgesAdminView() {
 														badge.color,
 												}}
 											/>
-											<span className="font-mono text-neutral-400 text-xs">
+											<span className="font-mono text-xs text-neutral-400">
 												{badge.color}
 											</span>
 										</div>
@@ -356,62 +364,33 @@ export default function BadgesAdminView() {
 											>
 												<Icon icon="lucide:pencil" />
 											</Button>
-											<Modal.Root>
-												<Modal.Trigger variant="ghost">
-													<Icon
-														className="text-red-400"
-														icon="lucide:trash-2"
-													/>
-												</Modal.Trigger>
-												<Modal.Content
-													fullScreen={false}
-												>
-													<Modal.Header>
-														<Modal.Title>
-															{t(
-																'admin.badges.deleteTitle'
-															)}
-														</Modal.Title>
-														<Modal.Description>
-															{t.rich(
-																'admin.badges.deleteDescription',
-																{
-																	name: badge.name,
-																	strong: (
-																		chunks
-																	) => (
-																		<strong>
-																			{
-																				chunks
-																			}
-																		</strong>
-																	),
-																}
-															)}
-														</Modal.Description>
-													</Modal.Header>
-													<Modal.Footer>
-														<Modal.Close>
-															{t(
-																'clan.common.cancel'
-															)}
-														</Modal.Close>
-														<Modal.Action
-															closeOnClick
-															onClick={() =>
-																deleteMutation.mutate(
-																	badge.id
-																)
-															}
-															variant="danger"
-														>
-															{t(
-																'clan.common.delete'
-															)}
-														</Modal.Action>
-													</Modal.Footer>
-												</Modal.Content>
-											</Modal.Root>
+											<AdminDeleteModal
+												cancelLabel={t(
+													'clan.common.cancel'
+												)}
+												confirmLabel={t(
+													'clan.common.delete'
+												)}
+												description={t.rich(
+													'admin.badges.deleteDescription',
+													{
+														name: badge.name,
+														strong: (chunks) => (
+															<strong>
+																{chunks}
+															</strong>
+														),
+													}
+												)}
+												onConfirm={() =>
+													deleteMutation.mutate(
+														badge.id
+													)
+												}
+												title={t(
+													'admin.badges.deleteTitle'
+												)}
+											/>
 										</div>
 									</Table.Cell>
 								</Table.Row>
@@ -419,7 +398,7 @@ export default function BadgesAdminView() {
 							{(!badges || badges.length === 0) && (
 								<Table.Row>
 									<Table.Cell>
-										<span className="text-neutral-400 text-sm">
+										<span className="text-sm text-neutral-400">
 											{t('admin.badges.empty')}
 										</span>
 									</Table.Cell>
@@ -455,41 +434,13 @@ export default function BadgesAdminView() {
 							/>
 
 							<div className="flex flex-col gap-1.5">
-								<span className="font-semibold text-foreground text-xs">
+								<span className="text-foreground text-xs font-semibold">
 									{t('admin.badges.type')}
 								</span>
-								<div className="flex gap-1">
-									<button
-										className={`flex items-center gap-1.5 rounded-lg border-2 px-2.5 py-1.5 font-semibold text-xs transition-colors ${
-											editMode === 'icon'
-												? 'border-sky-500 bg-sky-500/10 text-sky-400'
-												: 'border-primary hover:border-sky-500/30'
-										}`}
-										onClick={() => setEditMode('icon')}
-										type="button"
-									>
-										<Icon
-											className="size-3.5"
-											icon="lucide:sparkles"
-										/>
-										{t('admin.badges.icon')}
-									</button>
-									<button
-										className={`flex items-center gap-1.5 rounded-lg border-2 px-2.5 py-1.5 font-semibold text-xs transition-colors ${
-											editMode === 'image'
-												? 'border-sky-500 bg-sky-500/10 text-sky-400'
-												: 'border-primary hover:border-sky-500/30'
-										}`}
-										onClick={() => setEditMode('image')}
-										type="button"
-									>
-										<Icon
-											className="size-3.5"
-											icon="lucide:image"
-										/>
-										{t('admin.badges.image')}
-									</button>
-								</div>
+								<ModeTabs
+									onChange={setEditMode}
+									value={editMode}
+								/>
 							</div>
 
 							{editMode === 'icon' ? (
@@ -512,7 +463,7 @@ export default function BadgesAdminView() {
 
 							<div className="flex items-center gap-2">
 								<input
-									className="size-9 shrink-0 cursor-pointer rounded border-2 border-primary bg-transparent"
+									className="border-primary size-9 shrink-0 cursor-pointer rounded border-2 bg-transparent"
 									onChange={(e) =>
 										setEditColor(e.target.value)
 									}
@@ -528,7 +479,7 @@ export default function BadgesAdminView() {
 								/>
 							</div>
 
-							<div className="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-sm">
+							<div className="bg-card flex items-center gap-2 rounded-lg px-3 py-2 text-sm">
 								<span className="text-foreground">
 									{t('admin.badges.preview')}
 								</span>

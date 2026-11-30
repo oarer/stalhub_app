@@ -9,6 +9,7 @@ import type {
 	NumericRangeElement,
 } from '@/types/item.type'
 import {
+	collectListBlocks,
 	isNumericElement,
 	isRangeElement,
 	messageToString,
@@ -191,28 +192,37 @@ function processListBlock(
 	}
 }
 
+const parsedItemCache = new WeakMap<Item, Map<Locale, ParsedItem>>()
+
 export function parseItemStats(item: Item, locale: Locale): ParsedItem {
 	if (!item?.infoBlocks || !Array.isArray(item.infoBlocks)) {
 		return createEmptyParsedItem()
 	}
 
+	let byLocale = parsedItemCache.get(item)
+	if (!byLocale) {
+		byLocale = new Map()
+		parsedItemCache.set(item, byLocale)
+	}
+
+	const cached = byLocale.get(locale)
+	if (cached) return cached
+
 	const pushers = createStatPushers()
 
-	for (const block of item.infoBlocks) {
-		if (
-			!block ||
-			!Array.isArray((block as ElementListBlock | AddStatBlock).elements)
-		)
-			continue
+	for (const block of collectListBlocks(item.infoBlocks)) {
+		if (!block) continue
 
 		if (block.type === 'addStat') {
-			processAddStatBlock(block as AddStatBlock, locale, pushers)
+			processAddStatBlock(block, locale, pushers)
 		}
 
 		if (block.type === 'list') {
-			processListBlock(block as ElementListBlock, locale, pushers)
+			processListBlock(block, locale, pushers)
 		}
 	}
 
-	return pushers.toResult()
+	const result = pushers.toResult()
+	byLocale.set(locale, result)
+	return result
 }

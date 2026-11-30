@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useCallback, useEffect } from 'react'
 import { loadCatalog } from '@/lib/catalogPreload'
 import { useItemStore } from '@/stores/items.store'
 
@@ -11,5 +11,7 @@ export function useSearchItem() {
 		void loadCatalog()
 	}, [])
 
-	return useItemStore()
+	const retry = useCallback(() => loadCatalog(), [])
+
+	return { ...useItemStore(), retry }
 }

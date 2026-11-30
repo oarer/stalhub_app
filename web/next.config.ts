@@ -59,6 +59,16 @@ const nextConfig: NextConfig = {
 				hostname: 'api.stalhub.dev',
 				pathname: '/**',
 			},
+			{
+				protocol: 'https',
+				hostname: 'static.stalhub.dev',
+				pathname: '/**',
+			},
+			{
+				protocol: 'https',
+				hostname: 'forum.exbo.net',
+				pathname: '/**',
+			},
 		],
 	},
 }

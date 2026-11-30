@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
+import { getItemIcon } from '@/lib/itemIcon'
 import type { Armor } from '@/types/build.type'
 import {
 	InfoColor,
@@ -47,7 +48,7 @@ export function ArmorLiteSection({
 						fetchPriority="high"
 						fill
 						priority
-						src="/images/other/armor_placeholder.png"
+						src="/public/images/other/armor_placeholder.png"
 					/>
 				</div>
 				<div className="flex flex-col justify-center gap-10">
@@ -70,12 +71,12 @@ export function ArmorLiteSection({
 					alt="Armor"
 					className="object-contain"
 					fill
-					src={`https://cdn.stalhub.dev/db/icons/${armorItem.category}/${armor.id}.png`}
+					src={`https://cdn.stalhub.dev/db${getItemIcon(armorItem)}`}
 				/>
 			</div>
 			<div className="flex flex-col gap-3">
 				<h2
-					className="font-medium text-[13px]"
+					className="text-[13px] font-medium"
 					style={{
 						color:
 							infoColorMap[armorItem.color as InfoColor] ||

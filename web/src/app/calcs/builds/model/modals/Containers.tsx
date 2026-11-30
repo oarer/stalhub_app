@@ -11,17 +11,17 @@ import Input from '@/components/ui/Input'
 import { Modal } from '@/components/ui/Modal'
 import { toast } from '@/components/ui/Toast'
 import { getLocale } from '@/lib/getLocale'
+import { useVisibleItems } from '@/lib/unoItems'
 import { itemsQueries } from '@/queries/calcs/items.queries'
 import { ItemsList } from '@/shared/components/ItemsList'
 import { useBuildStore } from '@/stores/useBuild.store'
 import type { ModalProps } from '@/types/build.type'
+import { InfoColor, infoColorMap } from '@/types/item.type'
 import {
-	type AddStatBlock,
-	type ElementListBlock,
-	InfoColor,
-	infoColorMap,
-} from '@/types/item.type'
-import { findContSizeInBlocks, messageToString } from '@/utils/itemUtils'
+	collectListBlocks,
+	findContSizeInBlocks,
+	messageToString,
+} from '@/utils/itemUtils'
 import {
 	buildEffectFilterMap,
 	buildEffectOptions,
@@ -33,9 +33,10 @@ type Slot = string | null
 
 export default function ContModal({ onClose }: ModalProps) {
 	const locale = getLocale()
-	const { data: items } = useSuspenseQuery(
+	const { data: queryItems } = useSuspenseQuery(
 		itemsQueries.get({ type: 'containers' })
 	)
+	const items = useVisibleItems(queryItems) ?? []
 	const t = useTranslations()
 
 	const [filter, setFilter] = useState('')
@@ -99,6 +100,7 @@ export default function ContModal({ onClose }: ModalProps) {
 						/>
 						<Combobox
 							className="mt-2"
+							favoriteType="effect"
 							multiple
 							onValuesChange={setSelectedEffectStats}
 							options={effectOptions}
@@ -146,11 +148,9 @@ export default function ContModal({ onClose }: ModalProps) {
 
 					<Card.Content className="flex h-full flex-col justify-between">
 						<div className="flex flex-col gap-3">
-							{selectedItem?.infoBlocks
+							{collectListBlocks(selectedItem?.infoBlocks)
 								.filter(
-									(b): b is AddStatBlock | ElementListBlock =>
-										(b.type === 'list' ||
-											b.type === 'addStat') &&
+									(b) =>
 										Array.isArray(b.elements) &&
 										b.elements.length > 0
 								)
@@ -182,7 +182,7 @@ export default function ContModal({ onClose }: ModalProps) {
 			>
 				<Modal.Content>
 					<Modal.Header>
-						<Modal.Title className="text-2xl text-destructive">
+						<Modal.Title className="text-destructive text-2xl">
 							{t('modals.builds.container.warn_modal.warn')}
 						</Modal.Title>
 						<Modal.Description className="font-semibold">

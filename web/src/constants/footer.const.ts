@@ -53,7 +53,9 @@ export const footerDocs: FooterLink[] = [
 export type FooterCredit = {
 	author: string
 	href: string
+	icon?: string
 	labelKey: string
+	sound: boolean
 }
 
 export const footerCredits: FooterCredit[] = [
@@ -61,10 +63,6 @@ export const footerCredits: FooterCredit[] = [
 		author: '@oarer',
 		href: 'https://oarer.dev',
 		labelKey: 'footer.made_by',
-	},
-	{
-		author: '@Art3mLapa',
-		href: 'https://github.com/Art3mLapa',
-		labelKey: 'footer.design_by',
+		sound: false,
 	},
 ]

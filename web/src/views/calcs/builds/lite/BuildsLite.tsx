@@ -1,18 +1,17 @@
 'use client'
 
-import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { toPng } from 'html-to-image'
-import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Divider } from '@/components/ui/Divider'
-import { LightBox } from '@/components/ui/LightBox'
-import { Modal } from '@/components/ui/Modal'
+import { PngPreviewModal } from '@/components/ui/PngPreviewModal'
 import { toast } from '@/components/ui/Toast'
+import { getFontEmbedCss } from '@/lib/font-embed'
 import { getLocale } from '@/lib/getLocale'
+import { getItemIcon } from '@/lib/itemIcon'
+import { includeItemsById, useVisibleItems } from '@/lib/unoItems'
 import { itemsQueries } from '@/queries/calcs/items.queries'
 import { buildApiService } from '@/services/build-api/build-api.service'
 import { useBuildStore } from '@/stores/useBuild.store'
@@ -28,7 +27,6 @@ import { ArmorLiteSection } from './components/ArmorLiteSection'
 import { ArtifactSlotsLite } from './components/ArtifactSlots'
 import { BuildLiteHeader } from './components/BuildLiteHeader'
 import { BuildLitePngTemplate } from './components/BuildLitePngTemplate'
-import { CompareSlots } from './components/CompareSlots'
 import ConsumablesModalLite from './components/ConsumablesModal'
 import {
 	ItemPickerModal,
@@ -47,7 +45,7 @@ function isImageEntry(
 }
 
 function getIconUrl(item: Item) {
-	return `https://cdn.stalhub.dev/db/icons/${item.category}/${item.id}.png`
+	return `https://cdn.stalhub.dev/db${getItemIcon(item)}`
 }
 
 function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
@@ -99,22 +97,21 @@ type BuildsLiteViewProps = {
 export default function BuildsLiteView({
 	variant = 'page',
 }: BuildsLiteViewProps) {
-	const {
-		savedBuilds,
-		currentBuildId,
-		resetBuild,
-		updateBuild,
-		exportBuild,
-		importBuild,
-		loadFromApi,
-		build,
-	} = useBuildStore()
+	const savedBuilds = useBuildStore((s) => s.savedBuilds)
+	const currentBuildId = useBuildStore((s) => s.currentBuildId)
+	const resetBuild = useBuildStore((s) => s.resetBuild)
+	const updateBuild = useBuildStore((s) => s.updateBuild)
+	const exportBuild = useBuildStore((s) => s.exportBuild)
+	const importBuild = useBuildStore((s) => s.importBuild)
+	const loadFromApi = useBuildStore((s) => s.loadFromApi)
+	const build = useBuildStore((s) => s.build)
 
 	const t = useTranslations()
 	const locale = getLocale()
-	const [imported, setImported] = useState(false)
-	const [loadedFromApi, setLoadedFromApi] = useState(false)
+	const importedRef = useRef(false)
+	const loadedFromApiRef = useRef(false)
 	const [isSavingPng, setIsSavingPng] = useState(false)
+	const [renderPngTemplate, setRenderPngTemplate] = useState(false)
 	const [pngImageSources, setPngImageSources] = useState<
 		Record<string, string>
 	>({})
@@ -143,7 +140,28 @@ export default function BuildsLiteView({
 	const { data: consumables } = useSuspenseQuery(
 		itemsQueries.get({ type: 'consumables' })
 	)
-	const items = (artifactsData as Item[] | undefined) ?? []
+	const visibleArtifacts = useVisibleItems(
+		artifactsData as Item[] | undefined
+	)
+	const visibleArmor = useVisibleItems(armor) ?? []
+	const visibleContainers = useVisibleItems(containers) ?? []
+	const visibleConsumables = useVisibleItems(consumables) ?? []
+	const equippedIds = useMemo(
+		() => [
+			...build.arts.map((art) => art.item_id),
+			...(compareBuild?.build.arts ?? []).map((art) => art.item_id),
+		],
+		[build.arts, compareBuild?.build.arts]
+	)
+	const items = useMemo(
+		() =>
+			includeItemsById(
+				visibleArtifacts,
+				artifactsData as Item[] | undefined,
+				equippedIds
+			) ?? [],
+		[visibleArtifacts, artifactsData, equippedIds]
+	)
 
 	const setArmor = useBuildStore((s) => s.setArmor)
 	const removeArmor = useBuildStore((s) => s.removeArmor)
@@ -154,19 +172,24 @@ export default function BuildsLiteView({
 		useState<string[]>([])
 
 	const armorEffectOptions = useMemo(
-		() => buildPositiveNegativeOptions(armor, locale),
-		[armor, locale]
+		() => buildPositiveNegativeOptions(visibleArmor, locale),
+		[visibleArmor, locale]
 	)
 
 	const armorStatFilteredItems = useMemo(
 		() =>
 			filterItemsByEffects(
-				armor,
+				visibleArmor,
 				locale,
 				selectedArmorPositiveStats,
 				selectedArmorNegativeStats
 			),
-		[armor, locale, selectedArmorPositiveStats, selectedArmorNegativeStats]
+		[
+			visibleArmor,
+			locale,
+			selectedArmorPositiveStats,
+			selectedArmorNegativeStats,
+		]
 	)
 
 	const armorStatFilters = useMemo(() => {
@@ -174,6 +197,7 @@ export default function BuildsLiteView({
 		if (armorEffectOptions.positiveOptions.length > 0) {
 			groups.push({
 				label: 'build.labels.positive_stats',
+				favoriteType: 'positive-effect',
 				options: armorEffectOptions.positiveOptions,
 				values: selectedArmorPositiveStats,
 				onValuesChange: setSelectedArmorPositiveStats,
@@ -182,6 +206,7 @@ export default function BuildsLiteView({
 		if (armorEffectOptions.negativeOptions.length > 0) {
 			groups.push({
 				label: 'build.labels.negative_stats',
+				favoriteType: 'negative-effect',
 				options: armorEffectOptions.negativeOptions,
 				values: selectedArmorNegativeStats,
 				onValuesChange: setSelectedArmorNegativeStats,
@@ -194,50 +219,70 @@ export default function BuildsLiteView({
 		selectedArmorNegativeStats,
 	])
 
+	const [activeArtifactSide, setActiveArtifactSide] = useState<
+		'current' | 'compare'
+	>('current')
+
+	const currentArtifacts = useLiteArtifacts({ build, items, locale })
+	const compareArtifacts = useLiteArtifacts({
+		build: compareBuild?.build ?? build,
+		buildId: compareBuild?.id,
+		defaults: compareBuild?.defaults,
+		items,
+		locale,
+	})
+
+	const activeArtifacts =
+		activeArtifactSide === 'compare' && compareBuild
+			? compareArtifacts
+			: currentArtifacts
+	const activeBuild =
+		activeArtifactSide === 'compare' && compareBuild
+			? compareBuild.build
+			: build
+
 	const {
 		addOptions,
-		copyMode,
-		handleAdd,
-		handleCreateContainer,
 		handlePercentChange,
 		handlePotentialChange,
 		handleQualitySelect,
-		handleSelectSlot,
 		handleSelectedStatsChange,
 		percentState,
 		potentialState,
 		qualityOverrides,
-		removeArt,
-		selectedSlot,
 		selectedStatsData,
-		setCopyMode,
-	} = useLiteArtifacts({ build, items, locale })
+	} = activeArtifacts
 
 	useEffect(() => {
-		if (imported) return
+		if (importedRef.current) return
 
+		let cancelled = false
 		const params = new URLSearchParams(window.location.search)
 		const shareCode = params.get('share')
 		if (!shareCode) return
 
-		setTimeout(() => {
+		const timeoutId = setTimeout(() => {
 			importBuild(shareCode).then((success) => {
-				if (success) {
-					setImported(true)
-					window.history.replaceState({}, '', '/calcs/builds/lite')
-				}
+				if (cancelled || !success) return
+				importedRef.current = true
+				window.history.replaceState({}, '', '/calcs/builds/lite')
 			})
 		}, 100)
-	}, [importBuild, imported])
+
+		return () => {
+			cancelled = true
+			clearTimeout(timeoutId)
+		}
+	}, [importBuild])
 
 	useEffect(() => {
-		if (loadedFromApi) return
+		if (loadedFromApiRef.current) return
 
 		const params = new URLSearchParams(window.location.search)
 		const buildId = params.get('build')
 		if (!buildId) return
 
-		setLoadedFromApi(true)
+		loadedFromApiRef.current = true
 		buildApiService
 			.get(buildId)
 			.then((apiBuild) => {
@@ -253,44 +298,74 @@ export default function BuildsLiteView({
 				toast.error(t('buildsLite.notFound'))
 				window.history.replaceState({}, '', '/calcs/builds/lite')
 			})
-	}, [loadFromApi, loadedFromApi, t])
+	}, [loadFromApi, t])
+
+	const waitForPngTemplate = useCallback(async () => {
+		if (pngTemplateRef.current) return pngTemplateRef.current
+
+		setRenderPngTemplate(true)
+
+		return await new Promise<HTMLDivElement | null>((resolve) => {
+			const startedAt = performance.now()
+			const check = () => {
+				if (pngTemplateRef.current) {
+					resolve(pngTemplateRef.current)
+					return
+				}
+				if (performance.now() - startedAt > 3000) {
+					resolve(null)
+					return
+				}
+				requestAnimationFrame(check)
+			}
+			requestAnimationFrame(check)
+		})
+	}, [])
 
 	const handleSavePng = useCallback(async () => {
-		if (!pngTemplateRef.current || isSavingPng) return
+		if (isSavingPng) return
 
 		setIsSavingPng(true)
 
 		try {
 			await document.fonts.ready
 
+			const node = await waitForPngTemplate()
+			if (!node) return
+
 			const iconItems = new Map<string, Item>()
+			const artsByInstanceId = new Map(
+				build.arts.map((art) => [art.instance_id, art])
+			)
+			const itemsById = new Map(items.map((item) => [item.id, item]))
+			const containersById = new Map(
+				visibleContainers.map((item) => [item.id, item])
+			)
+			const armorById = new Map(
+				visibleArmor.map((item) => [item.id, item])
+			)
+			const consumablesById = new Map(
+				visibleConsumables.map((item) => [item.id, item])
+			)
 
 			for (const slot of build.container?.slots ?? []) {
-				const art = slot
-					? build.arts.find((item) => item.instance_id === slot)
-					: null
-				const item = art
-					? items.find((candidate) => candidate.id === art.item_id)
-					: null
+				const art = slot ? artsByInstanceId.get(slot) : null
+				const item = art ? itemsById.get(art.item_id) : null
 				if (item) iconItems.set(item.id, item)
 			}
 
 			const containerItem = build.container
-				? containers.find((item) => item.id === build.container?.id)
+				? containersById.get(build.container.id)
 				: null
 			if (containerItem) iconItems.set(containerItem.id, containerItem)
 
-			const armorItem = build.armor
-				? armor.find((item) => item.id === build.armor?.id)
-				: null
+			const armorItem = build.armor ? armorById.get(build.armor.id) : null
 			if (armorItem) iconItems.set(armorItem.id, armorItem)
 
 			for (const boostId of Object.values(build.boost)) {
 				if (!boostId) continue
 
-				const boostItem = consumables.find(
-					(item) => item.id === boostId
-				)
+				const boostItem = consumablesById.get(boostId)
 				if (boostItem) iconItems.set(boostItem.id, boostItem)
 			}
 
@@ -306,13 +381,14 @@ export default function BuildsLiteView({
 			)
 			await new Promise((resolve) => requestAnimationFrame(resolve))
 
-			const node = pngTemplateRef.current
 			const { width, height } = node.getBoundingClientRect()
+			const fontEmbedCSS = await getFontEmbedCss(node)
 
 			const dataUrl = await withTimeout(
 				toPng(node, {
 					backgroundColor: '#111318',
 					cacheBust: false,
+					fontEmbedCSS,
 					height,
 					imagePlaceholder,
 					onImageErrorHandler: () => undefined,
@@ -326,8 +402,17 @@ export default function BuildsLiteView({
 			setShowPngModal(true)
 		} finally {
 			setIsSavingPng(false)
+			setRenderPngTemplate(false)
 		}
-	}, [armor, build, containers, consumables, isSavingPng, items])
+	}, [
+		visibleArmor,
+		build,
+		visibleContainers,
+		visibleConsumables,
+		isSavingPng,
+		items,
+		waitForPngTemplate,
+	])
 
 	const handleDownloadPng = useCallback(() => {
 		if (!pngPreviewUrl) return
@@ -348,6 +433,7 @@ export default function BuildsLiteView({
 		if (!pngPreviewUrl) return
 		try {
 			const res = await fetch(pngPreviewUrl)
+			if (!res.ok) throw new Error('Failed to load PNG')
 			const blob = await res.blob()
 			await navigator.clipboard.write([
 				new ClipboardItem({ 'image/png': blob }),
@@ -386,40 +472,108 @@ export default function BuildsLiteView({
 					{compareBuild ? (
 						<div className="flex w-full flex-col gap-4 lg:flex-row">
 							<Card.Root className="w-full">
-								<div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-[1fr_auto]">
-									<ArtifactSlotsLite
-										arts={build.arts as Art[]}
-										containers={containers}
-										copyMode={copyMode}
-										currentContainerId={
-											build.container?.id ?? null
-										}
-										items={items}
-										locale={locale}
-										onCancelCopyMode={() =>
-											setCopyMode(false)
-										}
-										onCreateContainer={
-											handleCreateContainer
-										}
-										onRemove={removeArt}
-										onSelectItem={handleAdd}
-										onSelectSlot={handleSelectSlot}
-										selectedSlot={selectedSlot}
-										setCopyMode={setCopyMode}
-										slots={build.container?.slots ?? []}
-										title={
-											currentBuild?.name ??
-											t('build.new_build')
-										}
-									/>
-									<CompareSlots
-										build={compareBuild.build}
-										containers={containers}
-										items={items}
-										locale={locale}
-										name={compareBuild.name}
-									/>
+								<div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
+									<div
+										className={`rounded-xl p-1 transition-all ${
+											activeArtifactSide === 'current'
+												? 'ring-primary/40 ring-2'
+												: ''
+										}`}
+									>
+										<ArtifactSlotsLite
+											arts={build.arts as Art[]}
+											containers={visibleContainers}
+											copyMode={currentArtifacts.copyMode}
+											currentContainerId={
+												build.container?.id ?? null
+											}
+											items={items}
+											locale={locale}
+											onCancelCopyMode={() =>
+												currentArtifacts.setCopyMode(
+													false
+												)
+											}
+											onCreateContainer={
+												currentArtifacts.handleCreateContainer
+											}
+											onRemove={
+												currentArtifacts.removeArt
+											}
+											onSelectItem={
+												currentArtifacts.handleAdd
+											}
+											onSelectSlot={(slot) => {
+												setActiveArtifactSide('current')
+												currentArtifacts.handleSelectSlot(
+													slot
+												)
+											}}
+											selectedSlot={
+												currentArtifacts.selectedSlot
+											}
+											setCopyMode={
+												currentArtifacts.setCopyMode
+											}
+											slots={build.container?.slots ?? []}
+											title={
+												currentBuild?.name ??
+												t('build.new_build')
+											}
+										/>
+									</div>
+									<div
+										className={`rounded-xl p-1 transition-all ${
+											activeArtifactSide === 'compare'
+												? 'ring-primary/40 ring-2'
+												: ''
+										}`}
+									>
+										<ArtifactSlotsLite
+											arts={
+												compareBuild.build.arts as Art[]
+											}
+											containers={visibleContainers}
+											copyMode={compareArtifacts.copyMode}
+											currentContainerId={
+												compareBuild.build.container
+													?.id ?? null
+											}
+											items={items}
+											locale={locale}
+											onCancelCopyMode={() =>
+												compareArtifacts.setCopyMode(
+													false
+												)
+											}
+											onCreateContainer={
+												compareArtifacts.handleCreateContainer
+											}
+											onRemove={
+												compareArtifacts.removeArt
+											}
+											onSelectItem={
+												compareArtifacts.handleAdd
+											}
+											onSelectSlot={(slot) => {
+												setActiveArtifactSide('compare')
+												compareArtifacts.handleSelectSlot(
+													slot
+												)
+											}}
+											selectedSlot={
+												compareArtifacts.selectedSlot
+											}
+											setCopyMode={
+												compareArtifacts.setCopyMode
+											}
+											slots={
+												compareBuild.build.container
+													?.slots ?? []
+											}
+											title={compareBuild.name}
+										/>
+									</div>
 								</div>
 							</Card.Root>
 							<Card.Root className="w-full">
@@ -427,7 +581,9 @@ export default function BuildsLiteView({
 									addOptions={addOptions}
 									art={selectedStatsData?.art ?? null}
 									color={selectedStatsData?.color}
-									container={build?.container?.id ?? null}
+									container={
+										activeBuild.container?.id ?? null
+									}
 									itemName={selectedStatsData?.itemName}
 									locale={locale}
 									onPercentChange={handlePercentChange}
@@ -453,20 +609,27 @@ export default function BuildsLiteView({
 							<Card.Root className="w-full">
 								<ArtifactSlotsLite
 									arts={build.arts as Art[]}
-									containers={containers}
-									copyMode={copyMode}
+									containers={visibleContainers}
+									copyMode={currentArtifacts.copyMode}
 									currentContainerId={
 										build.container?.id ?? null
 									}
 									items={items}
 									locale={locale}
-									onCancelCopyMode={() => setCopyMode(false)}
-									onCreateContainer={handleCreateContainer}
-									onRemove={removeArt}
-									onSelectItem={handleAdd}
-									onSelectSlot={handleSelectSlot}
-									selectedSlot={selectedSlot}
-									setCopyMode={setCopyMode}
+									onCancelCopyMode={() =>
+										currentArtifacts.setCopyMode(false)
+									}
+									onCreateContainer={
+										currentArtifacts.handleCreateContainer
+									}
+									onRemove={currentArtifacts.removeArt}
+									onSelectItem={currentArtifacts.handleAdd}
+									onSelectSlot={(slot) => {
+										setActiveArtifactSide('current')
+										currentArtifacts.handleSelectSlot(slot)
+									}}
+									selectedSlot={currentArtifacts.selectedSlot}
+									setCopyMode={currentArtifacts.setCopyMode}
 									slots={build.container?.slots ?? []}
 								/>
 							</Card.Root>
@@ -475,7 +638,9 @@ export default function BuildsLiteView({
 									addOptions={addOptions}
 									art={selectedStatsData?.art ?? null}
 									color={selectedStatsData?.color}
-									container={build?.container?.id ?? null}
+									container={
+										activeBuild.container?.id ?? null
+									}
 									itemName={selectedStatsData?.itemName}
 									locale={locale}
 									onPercentChange={handlePercentChange}
@@ -501,7 +666,7 @@ export default function BuildsLiteView({
 						<Card.Content className="grid grid-cols-1 items-center gap-4 lg:grid-cols-[1fr_auto_1fr]">
 							<ArmorLiteSection
 								armor={build.armor}
-								armorItems={armor}
+								armorItems={visibleArmor}
 								locale={locale}
 								onOpenPicker={(previewId) => {
 									setArmorPreviewId(previewId)
@@ -554,69 +719,38 @@ export default function BuildsLiteView({
 				statFilters={armorStatFilters}
 				title="build.labels.armor_title"
 			/>
-			<div
-				aria-hidden="true"
-				className="pointer-events-none fixed top-0 left-2500"
-			>
-				<BuildLitePngTemplate
-					armorItems={armor}
-					build={build}
-					consumables={consumables}
-					containers={containers}
-					currentBuild={currentBuild}
-					imageSources={pngImageSources}
-					items={items}
-					locale={locale}
-					ref={pngTemplateRef}
-					t={t}
-				/>
-			</div>
-			<Modal.Root onOpenChange={setShowPngModal} open={showPngModal}>
-				<Modal.Content fullScreen={false}>
-					<Modal.Header>
-						<Modal.Title className="flex items-center gap-2">
-							<Icon icon="lucide:image" />
-							{t('buildsLite.pngPreview')}
-						</Modal.Title>
-					</Modal.Header>
-					<Modal.Body>
-						{pngPreviewUrl && (
-							<LightBox.Root>
-								<LightBox.Trigger asChild>
-									<Image
-										alt="Build preview"
-										className="rounded-lg"
-										height={600}
-										priority
-										src={pngPreviewUrl}
-										width={900}
-									/>
-								</LightBox.Trigger>
-								<LightBox.Content src={pngPreviewUrl} />
-							</LightBox.Root>
-						)}
-					</Modal.Body>
-					<Modal.Footer>
-						<Modal.Close>{t('buildsLite.close')}</Modal.Close>
-						<Button
-							className="flex items-center gap-2"
-							onClick={handleCopyPng}
-							variant="secondary"
-						>
-							<Icon icon="lucide:copy" />
-							{t('build.copy')}
-						</Button>
-						<Button
-							className="flex items-center gap-2"
-							onClick={handleDownloadPng}
-							variant="primary"
-						>
-							<Icon icon="lucide:download" />
-							{t('buildsLite.download')}
-						</Button>
-					</Modal.Footer>
-				</Modal.Content>
-			</Modal.Root>
+			{renderPngTemplate && (
+				<div
+					aria-hidden="true"
+					className="pointer-events-none fixed top-0 left-2500"
+				>
+					<BuildLitePngTemplate
+						armorItems={visibleArmor}
+						build={build}
+						consumables={visibleConsumables}
+						containers={visibleContainers}
+						currentBuild={currentBuild}
+						imageSources={pngImageSources}
+						items={items}
+						locale={locale}
+						ref={pngTemplateRef}
+						t={t}
+					/>
+				</div>
+			)}
+			<PngPreviewModal
+				alt="Build preview"
+				closeLabel={t('buildsLite.close')}
+				copyLabel={t('build.copy')}
+				downloadLabel={t('buildsLite.download')}
+				imageClassName="rounded-lg"
+				onCopy={handleCopyPng}
+				onDownload={handleDownloadPng}
+				onOpenChange={setShowPngModal}
+				open={showPngModal}
+				previewUrl={pngPreviewUrl}
+				title={t('buildsLite.pngPreview')}
+			/>
 		</section>
 	)
 }

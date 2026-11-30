@@ -1,16 +1,15 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { breadcrumbJsonLd, JsonLd } from '@/components/seo/JsonLd'
+import { SITE_META } from '@/constants/meta'
 import { generateItemMetadata } from '@/lib/generateItemMetadata'
 import { getLocaleServer } from '@/lib/getLocaleServer'
 import { dynamicAlternates, dynamicTwitter } from '@/lib/seo'
 import { getQueryClient } from '@/providers/QueryProvider'
-import { auctionQueries } from '@/queries/auction/auction.queries'
 import { itemQueries } from '@/queries/item/item.queries'
 import type { Item } from '@/types/item.type'
 import ItemsView from '@/views/items'
-import { JsonLd, breadcrumbJsonLd } from '@/components/seo/JsonLd'
-import { SITE_META } from '@/constants/meta'
 
 type PageProps = {
 	params: Promise<{ slug: string[] }>
@@ -19,8 +18,7 @@ type PageProps = {
 export async function generateMetadata({
 	params,
 }: PageProps): Promise<Metadata> {
-	const { slug } = await params
-	const locale = await getLocaleServer()
+	const [{ slug }, locale] = await Promise.all([params, getLocaleServer()])
 
 	const itemData = await generateItemMetadata(slug, locale)
 	if (!itemData) {
@@ -62,10 +60,6 @@ export default async function ItemsPage({ params }: PageProps) {
 
 	await Promise.allSettled([
 		queryClient.fetchQuery(itemQueries.byGithubUrl(githubUrl)),
-		queryClient.fetchQuery(itemQueries.barter(id)),
-		queryClient.fetchInfiniteQuery(auctionQueries.lotsInfinite({ id })),
-
-		queryClient.fetchInfiniteQuery(auctionQueries.historyInfinite({ id })),
 	])
 
 	const item = queryClient.getQueryData<Item>(
@@ -75,6 +69,8 @@ export default async function ItemsPage({ params }: PageProps) {
 	if (!item) {
 		notFound()
 	}
+
+	await Promise.allSettled([queryClient.fetchQuery(itemQueries.barter(id))])
 
 	if (item.category.startsWith('weapon/')) {
 		await Promise.allSettled([

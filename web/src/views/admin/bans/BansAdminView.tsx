@@ -9,9 +9,11 @@ import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import Input from '@/components/ui/Input'
+import { Pagination } from '@/components/ui/Pagination'
 import { Table } from '@/components/ui/Table'
 import { useDebounce } from '@/hooks/useDebounce'
 import { adminBanQueries } from '@/queries/admin/ban.queries'
+import { AdminEmptyRow } from '../components/AdminTable'
 
 const BAN_RULES = [
 	{ value: 'login_bruteforce', label: 'Login Bruteforce' },
@@ -45,7 +47,7 @@ export default function BansAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<h1
-				className={`${mtsExtended.className} font-semibold text-[28px] leading-none`}
+				className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
 			>
 				{t('admin.bans.title')}
 			</h1>
@@ -61,10 +63,10 @@ export default function BansAdminView() {
 								/>
 							</div>
 							<div>
-								<p className="font-medium font-mono text-2xl">
+								<p className="font-mono text-2xl font-medium">
 									{stats.total_warnings}
 								</p>
-								<p className="font-medium text-foreground text-xs">
+								<p className="text-foreground text-xs font-medium">
 									{t('admin.bans.stats.warnings')}
 								</p>
 							</div>
@@ -79,10 +81,10 @@ export default function BansAdminView() {
 								/>
 							</div>
 							<div>
-								<p className="font-medium font-mono text-2xl">
+								<p className="font-mono text-2xl font-medium">
 									{stats.total_bans}
 								</p>
-								<p className="font-medium text-foreground text-xs">
+								<p className="text-foreground text-xs font-medium">
 									{t('admin.bans.stats.bans')}
 								</p>
 							</div>
@@ -97,10 +99,10 @@ export default function BansAdminView() {
 								/>
 							</div>
 							<div>
-								<p className="font-medium font-mono text-2xl">
+								<p className="font-mono text-2xl font-medium">
 									{stats.auto_banned_users}
 								</p>
-								<p className="font-medium text-foreground text-xs">
+								<p className="text-foreground text-xs font-medium">
 									{t('admin.bans.stats.autoBanned')}
 								</p>
 							</div>
@@ -115,10 +117,10 @@ export default function BansAdminView() {
 								/>
 							</div>
 							<div>
-								<p className="font-medium font-mono text-2xl">
+								<p className="font-mono text-2xl font-medium">
 									{stats.auto_warned_users}
 								</p>
-								<p className="font-medium text-foreground text-xs">
+								<p className="text-foreground text-xs font-medium">
 									{t('admin.bans.stats.autoWarned')}
 								</p>
 							</div>
@@ -139,7 +141,7 @@ export default function BansAdminView() {
 						<div className="flex flex-wrap gap-3">
 							{stats.by_rule.map((entry) => (
 								<div
-									className="flex items-center gap-2 rounded-lg border border-border bg-card/50 px-3 py-2"
+									className="border-border bg-card/50 flex items-center gap-2 rounded-lg border px-3 py-2"
 									key={`${entry.rule}-${entry.severity}`}
 								>
 									<Badge
@@ -154,7 +156,7 @@ export default function BansAdminView() {
 									<span className="text-sm">
 										{entry.rule}
 									</span>
-									<span className="font-medium font-mono text-foreground text-sm">
+									<span className="text-foreground font-mono text-sm font-medium">
 										{entry._count._all}
 									</span>
 								</div>
@@ -177,58 +179,46 @@ export default function BansAdminView() {
 				</div>
 				<div className="flex gap-1">
 					{(['all', 'auto', 'manual'] as const).map((opt) => (
-						<button
-							className={`rounded-lg border-2 px-3 py-1.5 font-medium text-xs transition-colors ${
+						<Button
+							className={
 								auto === opt
-									? 'border-sky-500 bg-sky-500/10 text-sky-400'
-									: 'border-primary hover:border-sky-500/30'
-							}`}
+									? 'bg-sky-500/10 text-xs text-sky-400 ring-sky-500'
+									: 'text-xs'
+							}
 							key={opt}
 							onClick={() => {
 								setAuto(opt)
 								setPage(1)
 							}}
-							type="button"
+							size="sm"
+							variant="outline"
 						>
 							{opt === 'all'
 								? t('admin.bans.filter.all')
 								: opt === 'auto'
 									? t('admin.bans.filter.auto')
 									: t('admin.bans.filter.manual')}
-						</button>
+						</Button>
 					))}
 				</div>
 				<div className="flex gap-1">
-					<button
-						className={`rounded-lg border-2 px-3 py-1.5 font-semibold text-xs transition-colors ${
-							rule === ''
-								? 'border-sky-500 bg-sky-500/10 text-sky-400'
-								: 'border-primary hover:border-sky-500/30'
-						}`}
-						onClick={() => {
-							setRule('')
-							setPage(1)
-						}}
-						type="button"
-					>
-						{t('admin.bans.filter.allRules')}
-					</button>
-					{BAN_RULES.map((r) => (
-						<button
-							className={`rounded-lg border-2 px-3 py-1.5 font-medium text-xs transition-colors ${
-								rule === r.value
-									? 'border-sky-500 bg-sky-500/10 text-sky-400'
-									: 'border-primary hover:border-sky-500/30'
-							}`}
-							key={r.value}
+					{[undefined, ...BAN_RULES].map((r) => (
+						<Button
+							className={
+								rule === (r?.value ?? '')
+									? 'bg-sky-500/10 text-xs text-sky-400 ring-sky-500'
+									: 'text-xs'
+							}
+							key={r?.value ?? 'all'}
 							onClick={() => {
-								setRule(r.value)
+								setRule(r?.value ?? '')
 								setPage(1)
 							}}
-							type="button"
+							size="sm"
+							variant="outline"
 						>
-							{r.label}
-						</button>
+							{r ? r.label : t('admin.bans.filter.allRules')}
+						</Button>
 					))}
 				</div>
 			</div>
@@ -263,17 +253,17 @@ export default function BansAdminView() {
 							{data?.data.map((ban) => (
 								<Table.Row key={ban.id}>
 									<Table.Cell>
-										<span className="font-mono text-neutral-400 text-xs">
+										<span className="font-mono text-xs text-neutral-400">
 											{ban.id}
 										</span>
 									</Table.Cell>
 									<Table.Cell>
-										<span className="font-medium text-sm">
+										<span className="text-sm font-medium">
 											{ban.user?.username ??
 												`#${ban.user_id}`}
 										</span>
 										{ban.user?.name && (
-											<span className="ml-1 text-foreground text-xs">
+											<span className="text-foreground ml-1 text-xs">
 												({ban.user.name})
 											</span>
 										)}
@@ -308,12 +298,12 @@ export default function BansAdminView() {
 										</Badge>
 									</Table.Cell>
 									<Table.Cell>
-										<span className="max-w-48 truncate text-neutral-400 text-xs">
+										<span className="max-w-48 truncate text-xs text-neutral-400">
 											{ban.reason || '—'}
 										</span>
 									</Table.Cell>
 									<Table.Cell>
-										<span className="text-neutral-400 text-xs">
+										<span className="text-xs text-neutral-400">
 											{new Date(
 												ban.created_at
 											).toLocaleDateString()}
@@ -322,48 +312,21 @@ export default function BansAdminView() {
 								</Table.Row>
 							))}
 							{(!data || data.data.length === 0) && (
-								<Table.Row>
-									<Table.Cell>
-										<span className="text-neutral-400 text-sm">
-											{t('admin.bans.empty')}
-										</span>
-									</Table.Cell>
-									<Table.Cell />
-									<Table.Cell />
-									<Table.Cell />
-									<Table.Cell />
-									<Table.Cell />
-									<Table.Cell />
-								</Table.Row>
+								<AdminEmptyRow
+									colCount={7}
+									message={t('admin.bans.empty')}
+								/>
 							)}
 						</Table.Body>
 					</Table.Root>
 				</div>
 			</Card.Root>
 
-			{totalPages > 1 && (
-				<div className="flex items-center justify-center gap-2">
-					<Button
-						disabled={page <= 1}
-						onClick={() => setPage((p) => p - 1)}
-						size="sm"
-						variant="outline"
-					>
-						<Icon icon="lucide:chevron-left" />
-					</Button>
-					<span className="text-neutral-400 text-sm">
-						{page} / {totalPages}
-					</span>
-					<Button
-						disabled={page >= totalPages}
-						onClick={() => setPage((p) => p + 1)}
-						size="sm"
-						variant="outline"
-					>
-						<Icon icon="lucide:chevron-right" />
-					</Button>
-				</div>
-			)}
+			<Pagination
+				onPageChange={setPage}
+				page={page}
+				totalPages={totalPages}
+			/>
 		</div>
 	)
 }

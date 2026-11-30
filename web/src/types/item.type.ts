@@ -100,6 +100,8 @@ enum BindState {
 	PERSONAL_DROP = 'PERSONAL_DROP',
 }
 
+export type ItemBindStatus = BindState | { state: BindState }
+
 type FormattedBlock = {
 	formatted?: {
 		value?: LocalizedString
@@ -124,6 +126,16 @@ export type AddStatBlock = {
 	type: 'addStat'
 	title: Message
 	elements: InfoElement[]
+}
+
+export type ShowAllToggleBlock = {
+	type: 'show-all-toggle'
+}
+
+export type GroupedBlock = {
+	type: 'grouped'
+	compact: ElementListBlock[]
+	detailed: ElementListBlock[]
 }
 
 type PriceElement = {
@@ -176,6 +188,14 @@ export type NumericVariantsElement = {
 	valueColor?: string
 } & FormattedBlock
 
+export type ThresholdElement = {
+	type: 'threshold'
+	name: Message
+	value: number
+	limit: number
+	withinLimit: boolean
+} & FormattedBlock
+
 export type InfoElement =
 	| PriceElement
 	| ItemElement
@@ -184,6 +204,7 @@ export type InfoElement =
 	| NumericElement
 	| NumericRangeElement
 	| NumericVariantsElement
+	| ThresholdElement
 	| Usage
 
 export type DamageDistanceInfoBlock = {
@@ -201,6 +222,8 @@ export type InfoBlock =
 	| DamageDistanceInfoBlock
 	| NumericVariantsElement
 	| AddStatBlock
+	| ShowAllToggleBlock
+	| GroupedBlock
 
 interface Model {
 	model?: string
@@ -214,7 +237,9 @@ export interface Item {
 	category: string
 	name: Message
 	color: InfoColor
-	status?: BindState
+	icon?: string
+	uno?: boolean
+	status?: ItemBindStatus
 	infoBlocks: InfoBlock[]
 	model?: Model
 }
@@ -225,7 +250,7 @@ export interface Lot {
 	amount: number
 	startPrice: number
 	currentPrice?: number
-	buyoutPrice: number
+	buyoutPrice?: number
 	startTime: Date
 	endTime: Date
 	additional?: ArtifactAdditional

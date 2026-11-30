@@ -10,15 +10,14 @@ import Input from '@/components/ui/Input'
 import { Modal } from '@/components/ui/Modal'
 import { cn } from '@/lib/cn'
 import { getLocale } from '@/lib/getLocale'
+import { getItemIcon } from '@/lib/itemIcon'
 import { ItemsList } from '@/shared/components/ItemsList'
-import type {
-	AddStatBlock,
-	ElementListBlock,
-	Item,
-	Locale,
-	NumericElement,
-} from '@/types/item.type'
-import { messageToString, roundNumber } from '@/utils/itemUtils'
+import type { Item, Locale, NumericElement } from '@/types/item.type'
+import {
+	collectListBlocks,
+	messageToString,
+	roundNumber,
+} from '@/utils/itemUtils'
 import { ListBlock } from '@/views/items/components/blocks'
 
 const SLOT_ORDER = [
@@ -39,40 +38,46 @@ const getSlotOrder = (slotKey: string): number => {
 	return index === -1 ? SLOT_ORDER.length : index
 }
 
-const getIconUrl = (category: string, id: string): string =>
-	`https://cdn.stalhub.dev/db/icons/${category}/${id}.png`
+const getIconUrl = (item: Pick<Item, 'category' | 'id'> & { icon?: string }) =>
+	`https://cdn.stalhub.dev/db${getItemIcon(item)}`
+
+const collectNumericElements = (attachment: Item): NumericElement[] => {
+	const elements: NumericElement[] = []
+
+	const walk = (blocks: Item['infoBlocks'] | undefined) => {
+		if (!Array.isArray(blocks)) return
+		for (const block of blocks) {
+			if (!block) continue
+			if (block.type === 'list' || block.type === 'addStat') {
+				for (const el of block.elements ?? []) {
+					if (el.type === 'numeric') elements.push(el)
+				}
+			} else if (block.type === 'grouped') {
+				walk(block.compact)
+				walk(block.detailed)
+			}
+		}
+	}
+	walk(attachment.infoBlocks)
+
+	return elements
+}
 
 const getAttachmentWeight = (attachment: Item): number => {
-	for (const block of attachment.infoBlocks) {
-		if (block.type !== 'list') continue
-
-		for (const el of block.elements ?? []) {
-			if (
-				el.type === 'numeric' &&
-				el.name?.type === 'translation' &&
-				el.name.key === 'core.tooltip.info.weight'
-			) {
-				return typeof el.value === 'number' ? el.value : 0
-			}
+	for (const el of collectNumericElements(attachment)) {
+		if (
+			el.name?.type === 'translation' &&
+			el.name.key === 'core.tooltip.info.weight'
+		) {
+			return typeof el.value === 'number' ? el.value : 0
 		}
 	}
 
 	return 0
 }
 
-const getModifierElements = (attachment: Item): NumericElement[] => {
-	const elements: NumericElement[] = []
-
-	for (const block of attachment.infoBlocks) {
-		if (block.type !== 'list') continue
-
-		for (const el of block.elements ?? []) {
-			if (el.type === 'numeric') elements.push(el)
-		}
-	}
-
-	return elements
-}
+const getModifierElements = (attachment: Item): NumericElement[] =>
+	collectNumericElements(attachment)
 
 const formatModifierValue = (el: NumericElement, locale: Locale): string => {
 	const formatted = el.formatted?.value?.[locale]
@@ -92,7 +97,7 @@ const ModifiersPreview: React.FC<{ attachment: Item; locale: Locale }> = ({
 	if (modifiers.length === 0) return null
 
 	return (
-		<p className="mt-1 line-clamp-1 text-foreground text-xs dark:text-muted-foreground">
+		<p className="text-foreground dark:text-muted-foreground mt-1 line-clamp-1 text-xs">
 			{modifiers
 				.map((el) => {
 					const name = messageToString(el.name, locale)
@@ -200,7 +205,7 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 
 					return (
 						<button
-							className="flex w-full cursor-pointer items-center gap-3 rounded-lg border-2 border-primary/40 bg-card/40 p-2 text-left transition-colors hover:border-text-accent/50"
+							className="border-primary/40 bg-card/40 hover:border-text-accent/50 flex w-full cursor-pointer items-center gap-3 rounded-lg border-2 p-2 text-left transition-colors"
 							key={slotKey}
 							onClick={() => openSlot(slotKey)}
 							type="button"
@@ -215,26 +220,23 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 									}
 									className="size-9 object-contain"
 									height={36}
-									src={getIconUrl(
-										selectedAttachment.category,
-										selectedAttachment.id
-									)}
+									src={getIconUrl(selectedAttachment)}
 									width={36}
 								/>
 							) : (
-								<div className="flex size-9 shrink-0 items-center justify-center rounded-md border-2 border-primary/60 border-dashed text-foreground">
+								<div className="border-primary/60 text-foreground flex size-9 shrink-0 items-center justify-center rounded-md border-2 border-dashed">
 									<Icon icon="lucide:plus" />
 								</div>
 							)}
 
 							<div className="min-h-10 min-w-0 flex-1">
-								<h3 className="font-semibold text-foreground text-sm uppercase tracking-wide dark:text-muted-foreground">
+								<h3 className="text-foreground dark:text-muted-foreground text-sm font-semibold tracking-wide uppercase">
 									{t(`attachments.slot.${slotKey}`)}
 								</h3>
 
 								{selectedAttachment ? (
 									<>
-										<p className="truncate font-semibold text-sm">
+										<p className="truncate text-sm font-semibold">
 											{messageToString(
 												selectedAttachment.name,
 												locale
@@ -253,7 +255,7 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 							</div>
 
 							<Icon
-								className="shrink-0 text-foreground"
+								className="text-foreground shrink-0"
 								icon="lucide:chevron-right"
 							/>
 						</button>
@@ -293,7 +295,7 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 							)
 						})}
 					</ul>
-					<p className="mt-1 text-foreground dark:text-muted-foreground">
+					<p className="text-foreground dark:text-muted-foreground mt-1">
 						{t('attachments.total_weight')}:{' '}
 						{roundNumber(
 							selectedIds.reduce((sum, id) => {
@@ -352,7 +354,7 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 
 							<div
 								className={cn(
-									'flex h-full min-h-0 w-full flex-col gap-3 overflow-hidden bg-card px-3 py-3',
+									'bg-card flex h-full min-h-0 w-full flex-col gap-3 overflow-hidden px-3 py-3',
 									previewItem
 										? 'fixed inset-0 z-50 md:static md:flex'
 										: 'hidden md:flex'
@@ -380,14 +382,11 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 													locale
 												)}
 												height={48}
-												src={getIconUrl(
-													previewItem.category,
-													previewItem.id
-												)}
+												src={getIconUrl(previewItem)}
 												width={48}
 											/>
 
-											<h2 className="font-semibold text-lg">
+											<h2 className="text-lg font-semibold">
 												{messageToString(
 													previewItem.name,
 													locale
@@ -395,7 +394,7 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 											</h2>
 										</>
 									) : (
-										<h2 className="font-semibold text-foreground">
+										<h2 className="text-foreground font-semibold">
 											{t('attachments.select_prompt')}
 										</h2>
 									)}
@@ -403,15 +402,11 @@ const AttachmentsBuilder: React.FC<AttachmentsBuilderProps> = ({
 
 								<div className="max-h-full flex-1 overflow-y-auto md:max-h-56">
 									<div className="flex flex-col gap-3">
-										{previewItem?.infoBlocks
-											?.filter(
-												(
-													b
-												): b is
-													| AddStatBlock
-													| ElementListBlock =>
-													(b.type === 'list' ||
-														b.type === 'addStat') &&
+										{collectListBlocks(
+											previewItem?.infoBlocks
+										)
+											.filter(
+												(b) =>
 													Array.isArray(b.elements) &&
 													b.elements.length > 0
 											)

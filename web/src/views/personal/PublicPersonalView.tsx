@@ -1,13 +1,14 @@
 'use client'
 
+import { Icon } from '@iconify/react'
 import { useSuspenseQuery } from '@tanstack/react-query'
+import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
-import { Icon } from '@iconify/react'
-import Image from 'next/image'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { personalQueries } from '@/queries/personal/personal.queries'
+import { usePersonalLabels } from './hooks/usePersonalLabels'
 import { MetricSelect } from './MetricSelect'
 import { StageSummaryCard } from './StageSummaryCard'
 import { type ChartMode, StatChart } from './StatChart'
@@ -18,7 +19,6 @@ import {
 	OVERVIEW_STATS,
 	toNumber,
 } from './statMeta'
-import { usePersonalLabels } from './hooks/usePersonalLabels'
 
 export function PublicPersonalView({ username }: { username: string }) {
 	const t = useTranslations('personal')
@@ -72,7 +72,7 @@ export function PublicPersonalView({ username }: { username: string }) {
 
 	const points = series[statId] ?? series[ids[0]!] ?? []
 	const delta =
-		points.length >= 2 ? points[points.length - 1]!.v - points[0]!.v : 0
+		points.length >= 2 ? points[points.length - 1]?.v - points[0]?.v : 0
 	const alliance =
 		data.snapshots[data.snapshots.length - 1]?.profile?.alliance ?? null
 
@@ -80,7 +80,7 @@ export function PublicPersonalView({ username }: { username: string }) {
 		<div className="mx-auto flex max-w-4xl flex-col gap-4 px-2 pt-28 pb-12 xl:pt-36">
 			<Card.Root className="flex flex-col gap-2 p-5">
 				<div className="flex items-center gap-3">
-					<div className="rounded-lg bg-card p-1">
+					<div className="bg-card rounded-lg p-1">
 						{alliance ? (
 							<Image
 								alt={alliance}
@@ -93,7 +93,7 @@ export function PublicPersonalView({ username }: { username: string }) {
 						)}
 					</div>
 					<div>
-						<h1 className="font-semibold text-xl">
+						<h1 className="text-xl font-semibold">
 							{data.profile.character_name}
 						</h1>
 						<p className="text-muted-foreground text-sm">
@@ -112,8 +112,12 @@ export function PublicPersonalView({ username }: { username: string }) {
 						<p className="text-muted-foreground text-xs">
 							{statLabel(id)}
 						</p>
-						<p className="truncate font-semibold text-lg">
-							{formatStatValue(id, lastValues.get(id) ?? 0, locale)}
+						<p className="truncate text-lg font-semibold">
+							{formatStatValue(
+								id,
+								lastValues.get(id) ?? 0,
+								locale
+							)}
 						</p>
 					</Card.Root>
 				))}
@@ -155,15 +159,14 @@ export function PublicPersonalView({ username }: { username: string }) {
 						value={statId}
 					/>
 					<div className="flex flex-wrap gap-x-4 text-sm">
-						<span className="font-medium">
-							{statLabel(statId)}
-						</span>
+						<span className="font-medium">{statLabel(statId)}</span>
 						<span
 							className={
 								delta >= 0 ? 'text-green-500' : 'text-red-500'
 							}
 						>
-							{formatDelta(statId, delta, locale)} {t('forPeriod')}
+							{formatDelta(statId, delta, locale)}{' '}
+							{t('forPeriod')}
 						</span>
 					</div>
 					<StatChart

@@ -1,20 +1,13 @@
-import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
-import { getQueryClient } from '@/providers/QueryProvider'
-import { arsenalQueries } from '@/queries/calcs/arsenal.queries'
+'use client'
+
+import { Suspense } from 'react'
 import { ArsenalView } from '@/views/calcs/arsenal/ArsenalView'
-import { IS_STATIC_EXPORT } from '@/lib/isStaticExport'
+import LoadingArsenal from './loading'
 
-export default async function ArsenalPage() {
-	// Десктоп: данные тянутся на клиенте (через мост), без build-time fetch.
-	if (IS_STATIC_EXPORT) return <ArsenalView />
-
-	const queryClient = getQueryClient()
-
-	queryClient.fetchQuery(arsenalQueries.get())
-
+export default function ArsenalPage() {
 	return (
-		<HydrationBoundary state={dehydrate(queryClient)}>
+		<Suspense fallback={<LoadingArsenal />}>
 			<ArsenalView />
-		</HydrationBoundary>
+		</Suspense>
 	)
 }

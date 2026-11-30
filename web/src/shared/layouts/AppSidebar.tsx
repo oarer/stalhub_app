@@ -11,7 +11,11 @@ import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { montserrat, unbounded } from '@/app/fonts'
 import { Button } from '@/components/ui/Button'
 import { Divider } from '@/components/ui/Divider'
-import { NAV_STRUCTURE, type NavItem } from '@/constants/nav.const'
+import {
+	getGroupItems,
+	NAV_STRUCTURE,
+	type NavItem,
+} from '@/constants/nav.const'
 import useSvg from '@/hooks/useSvg'
 import { cn } from '@/lib/cn'
 import { avatarImageUrl } from '@/lib/imageUrl'
@@ -186,7 +190,7 @@ export default function AppSidebar() {
 		let bestLength = -1
 
 		for (const group of NAV_STRUCTURE) {
-			for (const item of group.items) {
+			for (const item of getGroupItems(group)) {
 				const hrefs = [
 					item.href,
 					...(item.submenu?.map((entry) => entry.href) ?? []),
@@ -382,7 +386,7 @@ export default function AppSidebar() {
 									title={t(group.titleKey)}
 								/>
 								<div className="space-y-1">
-									{group.items.map((item) => (
+									{getGroupItems(group).map((item) => (
 										<SidebarLink
 											active={
 												toolsActive ===

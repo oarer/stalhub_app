@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { mtsExtended } from '@/app/fonts'
 import { ARTEFACT_META_KEYS } from '@/constants/artefact_meta.const'
 import { MAX_UPGRADE_LEVEL } from '@/constants/upgrade.const'
+import { useVisibleItems } from '@/lib/unoItems'
 import { itemsQueries } from '@/queries/calcs/items.queries'
 import { upgradePricesQueries } from '@/queries/calcs/upgrade-prices.queries'
 import { Regions } from '@/types/api.type'
@@ -68,7 +69,7 @@ export function UpgradeView({ variant = 'page' }: UpgradeViewProps) {
 	const artifactsQuery = useSuspenseQuery(
 		itemsQueries.get({ type: 'artefact' })
 	)
-	const artifacts = artifactsQuery.data
+	const artifacts = useVisibleItems(artifactsQuery.data) ?? []
 
 	const pricesQuery = useQuery(upgradePricesQueries.get(Regions.RU))
 	const marketPrices = useMemo(
@@ -137,11 +138,11 @@ export function UpgradeView({ variant = 'page' }: UpgradeViewProps) {
 			{variant === 'page' && (
 				<>
 					<h1
-						className={`${mtsExtended.className} font-semibold text-[28px] leading-none`}
+						className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
 					>
 						{t('upgrade.title')}
 					</h1>
-					<p className="font-medium text-muted-foreground text-sm">
+					<p className="text-muted-foreground text-sm font-medium">
 						{t('upgrade.subtitle')}
 					</p>
 				</>
@@ -169,7 +170,7 @@ export function UpgradeView({ variant = 'page' }: UpgradeViewProps) {
 					result={result}
 				/>
 			) : (
-				<div className="flex items-center justify-center gap-2 rounded-xl bg-card/50 px-5 py-10 text-muted-foreground ring-2 ring-primary/30">
+				<div className="bg-card/50 text-muted-foreground ring-primary/30 flex items-center justify-center gap-2 rounded-xl px-5 py-10 ring-2">
 					<p className="font-medium">{t('upgrade.empty')}</p>
 				</div>
 			)}

@@ -1,4 +1,4 @@
-import axios from 'axios'
+import axios, { type AxiosAdapter, AxiosError, type AxiosResponse } from 'axios'
 import { useAuthStore } from '@/stores/useAuth.store'
 import { useBanStore } from '@/stores/useBan.store'
 import { tauriApiAdapter } from '@/lib/tauri-api-adapter'
@@ -8,6 +8,7 @@ declare module 'axios' {
 	interface AxiosRequestConfig {
 		skipAuthRefresh?: boolean
 		allowAuthRefresh?: boolean
+		noServerCache?: boolean
 	}
 }
 
@@ -37,6 +38,122 @@ export const apiClient = axios.create({
 // cookie-jar в store). На сайте, в SSR и вне Tauri — обычный adapter.
 if (isTauri()) {
 	apiClient.defaults.adapter = tauriApiAdapter
+}
+
+const SSR_REVALIDATE_SECS = Number(process.env.SSR_REVALIDATE_SECS ?? 60)
+
+const serverFetchAdapter: AxiosAdapter = async (config) => {
+	const method = (config.method ?? 'get').toLowerCase()
+	const url = axios.getUri(config)
+	const timeout = config.timeout ?? 0
+
+	let timedOut = false
+	const controller = new AbortController()
+	const timer =
+		timeout > 0
+			? setTimeout(() => {
+					timedOut = true
+					controller.abort()
+				}, timeout)
+			: null
+
+	try {
+		const headers: Record<string, string> = {}
+		const fromConfig = (
+			config.headers as unknown as {
+				toJSON?: () => Record<string, string>
+			}
+		).toJSON?.()
+		for (const [key, value] of Object.entries(fromConfig ?? {})) {
+			if (typeof value === 'string') headers[key] = value
+		}
+
+		const init: RequestInit & { next?: { revalidate: number } } = {
+			method,
+			headers,
+			signal: controller.signal,
+		}
+
+		if (
+			method === 'get' &&
+			config.responseType !== 'arraybuffer' &&
+			config.responseType !== 'blob'
+		) {
+			if (config.noServerCache) {
+				init.cache = 'no-store'
+			} else {
+				init.next = { revalidate: SSR_REVALIDATE_SECS }
+			}
+		}
+
+		const response = await fetch(url, init)
+		const validateStatus =
+			config.validateStatus ??
+			((status: number) => status >= 200 && status < 300)
+
+		const parseBody = (text: string): unknown => {
+			try {
+				return JSON.parse(text)
+			} catch {
+				return text
+			}
+		}
+
+		const responseHeaders: Record<string, string> = {}
+		response.headers.forEach((value, key) => {
+			responseHeaders[key] = value
+		})
+
+		const createResponse = (data: unknown): AxiosResponse => ({
+			data,
+			status: response.status,
+			statusText: response.statusText,
+			headers: responseHeaders,
+			config,
+			request: response,
+		})
+
+		if (response.ok) {
+			return createResponse(parseBody(await response.text()))
+		} else {
+			if (validateStatus(response.status)) {
+				return createResponse(parseBody(await response.text()))
+			}
+
+			const axiosResponse = createResponse(
+				parseBody(await response.text())
+			)
+			throw new AxiosError(
+				`Request failed with status code ${response.status}`,
+				String(response.status),
+				config,
+				axiosResponse.request,
+				axiosResponse
+			)
+		}
+	} catch (err) {
+		if (err instanceof AxiosError) throw err
+		if (timedOut) {
+			throw new AxiosError(
+				`timeout of ${timeout}ms exceeded`,
+				'ECONNABORTED',
+				config
+			)
+		}
+		throw new AxiosError(
+			err instanceof Error ? err.message : 'Network Error',
+			'ERR_NETWORK',
+			config
+		)
+	} finally {
+		if (timer) clearTimeout(timer)
+	}
+}
+
+if (typeof window === 'undefined') {
+	apiClient.defaults.adapter = serverFetchAdapter
+
+	axios.defaults.adapter = serverFetchAdapter
 }
 
 let isRefreshing = false
@@ -133,8 +250,6 @@ apiClient.interceptors.response.use(
 		} catch (refreshError) {
 			processQueue(refreshError)
 
-			// Сессию восстановить не удалось — больше не считаем
-			// пользователя залогиненным, чтобы UI не врал.
 			useAuthStore.getState().setUser(null)
 
 			return Promise.reject(refreshError)

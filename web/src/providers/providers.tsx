@@ -11,6 +11,7 @@ import { useAuthStore } from '@/stores/useAuth.store'
 import { useBanStore } from '@/stores/useBan.store'
 import BannedView from '@/views/errors/banned/BannedView'
 import WindowVisibilityGuard from '@/shared/layouts/WindowVisibilityGuard'
+import CommissionCacheGuard from './CommissionCacheGuard'
 import QueryProvider from './QueryProvider'
 
 interface Props {
@@ -38,7 +39,7 @@ export default function Providers({ children }: Props) {
 		let active = true
 
 		userService
-			.getMe({ skipAuthRefresh: true, signal: controller.signal })
+			.getMe({ signal: controller.signal })
 			.then((user) => {
 				if (active) setUser(user)
 			})
@@ -63,6 +64,7 @@ export default function Providers({ children }: Props) {
 	if (isBanned) {
 		return (
 			<QueryProvider>
+				<CommissionCacheGuard />
 				<UwuProvider>
 					<Toaster position="bottom-right" />
 					<BannedView />
@@ -73,6 +75,7 @@ export default function Providers({ children }: Props) {
 
 	return (
 		<QueryProvider>
+			<CommissionCacheGuard />
 			<UwuProvider>
 				<WindowVisibilityGuard />
 				<Toaster position="bottom-right" />

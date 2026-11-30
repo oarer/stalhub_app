@@ -3,26 +3,35 @@
 import { Icon } from '@iconify/react'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
+import { Badge } from '@/components/ui/Badge'
 import { Tabs } from '@/components/ui/Tabs'
 import type { SquadMap } from '@/types/clan/clan.type'
-import { SQUAD_MAPS } from './squads.const'
+import { MAX_SQUADS_PER_MAP, SQUAD_MAPS } from './squads.const'
 
 interface MapTabsProps {
 	activeMap: SquadMap
 	squadCount: number
+	squadsByMap: Record<SquadMap, number>
 	isOfficer: boolean
+	isCreating: boolean
 	onActiveMapChange: (map: SquadMap) => void
+	onCreateSquad: (map: SquadMap) => void
 	children: ReactNode
 }
 
 export function MapTabs({
 	activeMap,
 	squadCount,
+	squadsByMap,
 	isOfficer,
+	isCreating,
 	onActiveMapChange,
+	onCreateSquad,
 	children,
 }: MapTabsProps) {
 	const t = useTranslations()
+	const remaining = MAX_SQUADS_PER_MAP - squadCount
+	const placeholderCount = isOfficer ? Math.min(2, Math.max(remaining, 0)) : 0
 
 	return (
 		<Tabs.Root
@@ -30,27 +39,69 @@ export function MapTabs({
 			onValueChange={(value) => onActiveMapChange(value as SquadMap)}
 			value={activeMap}
 		>
-			<Tabs.List className="grid w-full grid-cols-3 gap-2 rounded-xl ring-transparent">
-				{SQUAD_MAPS.map((map) => (
-					<Tabs.Trigger
-						className="gap-2"
-						key={map.value}
-						value={map.value}
+			<div className="flex items-center gap-2">
+				<Tabs.List className="grid w-full flex-1 grid-cols-1 gap-2 rounded-xl ring-transparent sm:grid-cols-3">
+					{SQUAD_MAPS.map((map) => (
+						<Tabs.Trigger
+							className="min-w-0 flex-1 gap-2"
+							key={map.value}
+							value={map.value}
+						>
+							<Icon
+								className="shrink-0 text-lg"
+								icon={map.icon}
+							/>
+							<span className="truncate">{t(map.label)}</span>
+							{(squadsByMap[map.value] ?? 0) > 0 && (
+								<span className="bg-accent rounded-md px-1.5 py-0.5 font-mono text-xs font-semibold">
+									{squadsByMap[map.value]}
+								</span>
+							)}
+						</Tabs.Trigger>
+					))}
+				</Tabs.List>
+				<Badge
+					className="shrink-0 font-mono"
+					title={t('clan.squads.squadCountHint')}
+					variant="secondary"
+				>
+					{t('clan.squads.squadCount', {
+						count: squadCount,
+						max: MAX_SQUADS_PER_MAP,
+					})}
+				</Badge>
+			</div>
+			<div className="grid grid-cols-1 items-start gap-3 2xl:grid-cols-2">
+				{children}
+				{Array.from({ length: placeholderCount }, (_, i) => (
+					<button
+						className="border-primary/50 bg-card/50 text-primary hover:border-primary hover:bg-primary/5 flex min-h-44 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed px-5 py-8 transition-colors"
+						disabled={isCreating}
+						key={`${activeMap}-new-${squadCount + i}`}
+						onClick={() => onCreateSquad(activeMap)}
+						type="button"
 					>
-						<Icon className="text-lg" icon={map.icon} />
-						{t(map.label)}
-					</Tabs.Trigger>
+						<Icon className="text-2xl" icon="lucide:plus" />
+						<span className="text-sm font-semibold">
+							{t('clan.squads.newSquad')}
+						</span>
+						<span className="text-muted-foreground font-mono text-xs font-semibold">
+							{t('clan.squads.squadSlot', {
+								n: squadCount + i + 1,
+								max: MAX_SQUADS_PER_MAP,
+							})}
+						</span>
+					</button>
 				))}
-			</Tabs.List>
-			<div className="flex flex-col gap-3">{children}</div>
+			</div>
 			{squadCount === 0 && (
-				<div className="flex flex-col items-center gap-2 rounded-xl bg-card px-5 py-4">
+				<div className="bg-card flex flex-col items-center gap-1 rounded-xl px-5 py-4 text-center">
 					<Icon className="text-4xl" icon="lucide:map-pinned" />
-					<h2 className="font-semibold text-lg">
+					<h2 className="text-lg font-semibold">
 						{t('clan.squads.noSquadsHere')}
 					</h2>
 					{isOfficer && (
-						<p className="font-semibold text-foreground text-sm">
+						<p className="text-foreground text-sm font-semibold">
 							{t('clan.squads.createFirstHint')}
 						</p>
 					)}

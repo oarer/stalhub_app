@@ -1,7 +1,9 @@
 'use client'
 
 import { memo } from 'react'
+import { useBuildStore } from '@/stores/useBuild.store'
 import { roundNumber } from '../hooks/useBuildStats'
+import { StatDelta } from './StatDelta'
 
 interface StatRowProps {
 	keyName: string
@@ -20,7 +22,14 @@ export const StatRow = memo(function StatRow({
 	color,
 	delta,
 }: StatRowProps) {
+	const sicknessDisplay = useBuildStore(
+		(s) => s.defaults.sicknessDisplay ?? 'new'
+	)
 	const isAccumulation = keyName.toLowerCase().includes('accumulation')
+	const legacyScale = isAccumulation && sicknessDisplay === 'old' ? 20 : 1
+
+	const shownValue = value / legacyScale
+	const shownDelta = delta !== undefined ? delta / legacyScale : undefined
 
 	const valueColor =
 		color ??
@@ -34,26 +43,15 @@ export const StatRow = memo(function StatRow({
 
 	return (
 		<p className="flex justify-between">
-			<span className="font-medium text-[13px]">{name}</span>
+			<span className="text-[13px] font-medium">{name}</span>
 			<span className="flex items-center gap-1.5">
-				{delta !== undefined && (
-					<span
-						className="font-medium text-xs"
-						style={{
-							color: delta >= 0 ? '#53C353' : '#C15252',
-						}}
-					>
-						{delta >= 0 ? '+' : ''}
-						{roundNumber(delta)}
-						{isPercent ? '%' : ''}
-					</span>
-				)}
+				<StatDelta delta={shownDelta} isPercent={isPercent} />
 				<span
 					className={`font-mono font-semibold`}
 					style={{ color: valueColor }}
 				>
-					{value >= 0 && !color ? '+' : ''}
-					{roundNumber(value)}
+					{shownValue >= 0 && !color ? '+' : ''}
+					{roundNumber(shownValue)}
 					{isPercent ? '%' : ''}
 				</span>
 			</span>

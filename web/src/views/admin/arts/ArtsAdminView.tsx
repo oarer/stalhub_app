@@ -7,7 +7,7 @@ import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
-import { Modal } from '@/components/ui/Modal'
+import { Pagination } from '@/components/ui/Pagination'
 import { Table } from '@/components/ui/Table'
 import { toast } from '@/components/ui/Toast'
 import { cn } from '@/lib/cn'
@@ -16,6 +16,7 @@ import { adminArtQueries } from '@/queries/admin/art.queries'
 import { adminArtService } from '@/services/admin/art.service'
 import type { Art } from '@/types/art.type'
 import { ArtType } from '@/types/art.type'
+import { AdminDeleteModal, AdminEmptyRow } from '../components/AdminTable'
 import { AdminArtForm } from './AdminArtForm'
 import { artHref } from '@/lib/desktop-href'
 
@@ -47,11 +48,11 @@ export default function ArtsAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h1 className="font-semibold text-2xl">
+				<h1 className="text-2xl font-semibold">
 					{t('admin.arts.title')}
 				</h1>
 				<div className="flex items-center gap-2">
-					<span className="text-neutral-400 text-sm">
+					<span className="text-sm text-neutral-400">
 						{data?.total_count ?? 0} {t('admin.permissions.total')}
 					</span>
 					<Button onClick={() => setIsCreateOpen(true)}>
@@ -111,7 +112,7 @@ export default function ArtsAdminView() {
 							{arts.map((art) => (
 								<Table.Row key={art.id}>
 									<Table.Cell>
-										<span className="font-mono text-neutral-400 text-xs">
+										<span className="font-mono text-xs text-neutral-400">
 											{art.id}
 										</span>
 									</Table.Cell>
@@ -134,7 +135,7 @@ export default function ArtsAdminView() {
 									<Table.Cell>
 										<span
 											className={cn(
-												'rounded-full px-2 py-0.5 font-semibold text-xs',
+												'rounded-full px-2 py-0.5 text-xs font-semibold',
 												art.type === ArtType.NSFW
 													? 'bg-red-500/20 text-red-400'
 													: 'bg-border/20 text-primary'
@@ -154,7 +155,7 @@ export default function ArtsAdminView() {
 										</span>
 									</Table.Cell>
 									<Table.Cell>
-										<span className="text-neutral-400 text-xs">
+										<span className="text-xs text-neutral-400">
 											{new Date(
 												art.created_at
 											).toLocaleDateString('ru-RU')}
@@ -169,110 +170,53 @@ export default function ArtsAdminView() {
 											>
 												<Icon icon="lucide:pencil" />
 											</Button>
-											<Modal.Root>
-												<Modal.Trigger variant="ghost">
-													<Icon
-														className="text-red-400"
-														icon="lucide:trash-2"
-													/>
-												</Modal.Trigger>
-												<Modal.Content
-													fullScreen={false}
-												>
-													<Modal.Header>
-														<Modal.Title>
-															{t(
-																'admin.arts.deleteTitle'
-															)}
-														</Modal.Title>
-														<Modal.Description>
-															{t.rich(
-																'admin.arts.deleteDescription',
-																{
-																	title: art.title,
-																	strong: (
-																		chunks
-																	) => (
-																		<strong>
-																			{
-																				chunks
-																			}
-																		</strong>
-																	),
-																}
-															)}
-														</Modal.Description>
-													</Modal.Header>
-													<Modal.Footer>
-														<Modal.Close>
-															{t(
-																'clan.common.cancel'
-															)}
-														</Modal.Close>
-														<Modal.Action
-															closeOnClick
-															onClick={() =>
-																deleteMutation.mutate(
-																	art.id
-																)
-															}
-															variant="danger"
-														>
-															{t(
-																'clan.common.delete'
-															)}
-														</Modal.Action>
-													</Modal.Footer>
-												</Modal.Content>
-											</Modal.Root>
+											<AdminDeleteModal
+												cancelLabel={t(
+													'clan.common.cancel'
+												)}
+												confirmLabel={t(
+													'clan.common.delete'
+												)}
+												description={t.rich(
+													'admin.arts.deleteDescription',
+													{
+														title: art.title,
+														strong: (chunks) => (
+															<strong>
+																{chunks}
+															</strong>
+														),
+													}
+												)}
+												onConfirm={() =>
+													deleteMutation.mutate(
+														art.id
+													)
+												}
+												title={t(
+													'admin.arts.deleteTitle'
+												)}
+											/>
 										</div>
 									</Table.Cell>
 								</Table.Row>
 							))}
 							{arts.length === 0 && (
-								<Table.Row>
-									<Table.Cell>
-										<span className="text-neutral-400 text-sm">
-											{t('admin.arts.empty')}
-										</span>
-									</Table.Cell>
-									<Table.Cell />
-									<Table.Cell />
-									<Table.Cell />
-									<Table.Cell />
-									<Table.Cell />
-									<Table.Cell />
-									<Table.Cell />
-								</Table.Row>
+								<AdminEmptyRow
+									colCount={8}
+									message={t('admin.arts.empty')}
+								/>
 							)}
 						</Table.Body>
 					</Table.Root>
 				</div>
 			</Card.Root>
 
-			{totalPages > 1 && (
-				<div className="flex items-center justify-center gap-2">
-					<Button
-						disabled={page <= 1}
-						onClick={() => setPage((p) => p - 1)}
-						size="sm"
-						variant="outline"
-					>
-						<Icon icon="lucide:chevron-left" />
-					</Button>
-					<span className="text-neutral-400 text-sm">
-						{page} / {totalPages}
-					</span>
-					<Button
-						disabled={page >= totalPages}
-						onClick={() => setPage((p) => p + 1)}
-						size="sm"
-						variant="outline"
-					>
-						<Icon icon="lucide:chevron-right" />
-					</Button>
-				</div>
-			)}
+			<Pagination
+				onPageChange={setPage}
+				page={page}
+				totalPages={totalPages}
+			/>
 
 			<AdminArtForm
 				onOpenChange={setIsCreateOpen}

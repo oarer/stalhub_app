@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 import Input from '@/components/ui/Input'
 import { GITHUB_RAW_BASE } from '@/constants/github.const'
+import { getItemIcon } from '@/lib/itemIcon'
 import type { Item } from '@/types/item.type'
 
 export function getItemName(item: Item, locale: string): string {
@@ -13,7 +14,7 @@ export function getItemName(item: Item, locale: string): string {
 }
 
 export function getItemIconUrl(item: Item): string {
-	return `${GITHUB_RAW_BASE}/icons/${item.category}/${item.id}.png`
+	return `${GITHUB_RAW_BASE}${getItemIcon(item)}`
 }
 
 export function ItemPicker({
@@ -43,7 +44,7 @@ export function ItemPicker({
 				onChange={(event) => setSearch(event.target.value)}
 				value={search}
 			/>
-			<div className="grid max-h-60 grid-cols-2 gap-1 overflow-y-auto rounded-lg border border-muted p-2 md:grid-cols-3">
+			<div className="border-muted grid max-h-60 grid-cols-2 gap-1 overflow-y-auto rounded-lg border p-2 md:grid-cols-3">
 				{filtered.map((item) => {
 					const name = getItemName(item, locale)
 					const added = existingIds.has(item.id)
@@ -67,7 +68,7 @@ export function ItemPicker({
 					)
 				})}
 				{filtered.length === 0 && (
-					<p className="col-span-full p-3 text-center text-foreground text-sm">
+					<p className="text-foreground col-span-full p-3 text-center text-sm">
 						{t('tierlists.empty')}
 					</p>
 				)}

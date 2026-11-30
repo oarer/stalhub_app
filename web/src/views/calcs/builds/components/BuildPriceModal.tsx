@@ -16,6 +16,8 @@ import {
 } from '@/hooks/useBuildPrices'
 import { formatDate } from '@/lib/date'
 import { getLocale } from '@/lib/getLocale'
+import { getItemIcon } from '@/lib/itemIcon'
+import { useVisibleItems } from '@/lib/unoItems'
 import { itemsQueries } from '@/queries/calcs/items.queries'
 import { useBuildStore } from '@/stores/useBuild.store'
 import type { Item } from '@/types/item.type'
@@ -30,32 +32,42 @@ export default function BuildPriceModal() {
 	const { priceMap, isLoading, isError, updatedAt } = useBuildPrices()
 
 	const { data: itemsData } = useQuery(itemsQueries.get({ type: 'artefact' }))
-	const items = (itemsData as Item[] | undefined) ?? []
+	const items = (useVisibleItems(itemsData as Item[] | undefined) ??
+		[]) as Item[]
 
 	const itemsMap = useMemo(
 		() => new Map(items.map((i) => [i.id, i])),
 		[items]
 	)
 
-	const rows = arts
-		.map((art) => {
-			const item = itemsMap.get(art.item_id)
-			if (!item) return null
+	const rows = useMemo(
+		() =>
+			arts
+				.map((art) => {
+					const item = itemsMap.get(art.item_id)
+					if (!item) return null
 
-			const key = artPriceKey(
-				art.item_id,
-				artQualityToQualityIndex[art.quality_class] ?? 0,
-				art.potential ?? 0
-			)
-			const price = priceMap[key]
+					const key = artPriceKey(
+						art.item_id,
+						artQualityToQualityIndex[art.quality_class] ?? 0,
+						art.potential ?? 0
+					)
+					const price = priceMap[key]
 
-			return { art, item, price }
-		})
-		.filter((r): r is NonNullable<typeof r> => r !== null)
+					return { art, item, price }
+				})
+				.filter((r): r is NonNullable<typeof r> => r !== null),
+		[arts, itemsMap, priceMap]
+	)
 
-	const total = rows.reduce(
-		(sum, r) => (r.price?.price != null ? sum + r.price.price : sum),
-		0
+	const total = useMemo(
+		() =>
+			rows.reduce(
+				(sum, r) =>
+					r.price?.price != null ? sum + r.price.price : sum,
+				0
+			),
+		[rows]
 	)
 
 	return (
@@ -74,15 +86,15 @@ export default function BuildPriceModal() {
 				</Modal.Header>
 				<Modal.Body>
 					{isLoading ? (
-						<p className="py-8 text-center text-muted-foreground">
+						<p className="text-muted-foreground py-8 text-center">
 							…
 						</p>
 					) : isError ? (
-						<p className="py-8 text-center text-muted-foreground">
+						<p className="text-muted-foreground py-8 text-center">
 							{t('build.price_unavailable')}
 						</p>
 					) : rows.length === 0 ? (
-						<p className="py-8 text-center text-foreground">
+						<p className="text-foreground py-8 text-center">
 							{t('build.price_empty')}
 						</p>
 					) : (
@@ -94,11 +106,10 @@ export default function BuildPriceModal() {
 
 								return (
 									<div
-										className="flex items-center justify-between gap-3 rounded-lg bg-accent/60 px-3 py-2"
+										className="bg-accent/60 flex items-center justify-between gap-3 rounded-lg px-3 py-2"
 										key={art.instance_id}
 										style={{
-											backgroundColor:
-												`${colorHex}22` || undefined,
+											backgroundColor: `${colorHex}22`,
 										}}
 									>
 										<div className="flex min-w-0 items-center gap-2">
@@ -108,12 +119,12 @@ export default function BuildPriceModal() {
 													locale
 												)}
 												height={28}
-												src={`https://cdn.stalhub.dev/db/icons/${item.category}/${item.id}.png`}
+												src={`https://cdn.stalhub.dev/db${getItemIcon(item)}`}
 												width={28}
 											/>
 											<div className="flex min-w-0 flex-col">
 												<p
-													className="truncate font-medium text-sm"
+													className="truncate text-sm font-medium"
 													style={{ color: colorHex }}
 												>
 													{messageToString(
@@ -122,7 +133,7 @@ export default function BuildPriceModal() {
 													)}
 												</p>
 												<p
-													className={`font-medium font-mono text-muted-foreground text-xs`}
+													className={`text-muted-foreground font-mono text-xs font-medium`}
 												>
 													{art.percent}%
 													{art.potential > 0
@@ -148,7 +159,7 @@ export default function BuildPriceModal() {
 														</Tooltip.Root>
 													)}
 													<span
-														className={`font-mono font-semibold text-primary text-sm`}
+														className={`text-primary font-mono text-sm font-semibold`}
 													>
 														{formatArtPrice(
 															price.price
@@ -178,14 +189,14 @@ export default function BuildPriceModal() {
 									{t('build.price_total')}
 								</p>
 								<p
-									className={`font-mono font-semibold text-primary text-xl`}
+									className={`text-primary font-mono text-xl font-semibold`}
 								>
 									{formatArtPrice(total)}₽
 								</p>
 							</div>
 							{updatedAt && (
 								<p
-									className={`font-medium font-mono text-foreground text-xs`}
+									className={`text-foreground font-mono text-xs font-medium`}
 								>
 									{t('build.price_updated')}{' '}
 									{formatDate(updatedAt, 'datetime')}

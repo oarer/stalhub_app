@@ -5,6 +5,7 @@ import { useSuspenseQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import ClanCard from '@/components/ui/clan/ClanCard'
 import { CLink } from '@/components/ui/Link'
+import { useVisibleItems } from '@/lib/unoItems'
 import { itemsQueries } from '@/queries/calcs/items.queries'
 import { loadoutQueries } from '@/queries/loadout/loadout.queries'
 import { tierListQueries } from '@/queries/tier-list/tier-list.queries'
@@ -12,9 +13,11 @@ import { userQueries } from '@/queries/user/user.queries'
 import type { Item } from '@/types/item.type'
 import { ItemCell } from '@/views/clan/components/squads/ItemCell'
 import UserCard from '@/views/me/components/UserCard'
+import ProfileMusic from '@/views/player/components/ProfileMedia'
 import { ArticleCard } from '../me/components/article/ArticleCard'
 import { BuildCard } from '../me/components/BuildCard'
 import { HoverBuildCard } from '../me/components/HoverBuildCard'
+import UserAchievements from './components/UserAchievements'
 import UserComments from './components/UserComments'
 import { tierlistHref } from '@/lib/desktop-href'
 
@@ -45,6 +48,10 @@ export default function UserProfileView({
 	const { data: weapons } = useSuspenseQuery(
 		itemsQueries.get({ type: 'weapons' })
 	)
+	const visibleArtifacts = useVisibleItems(artifacts)
+	const visibleArmorItems = useVisibleItems(armorItems)
+	const visibleContainers = useVisibleItems(containers)
+	const visibleWeapons = useVisibleItems(weapons)
 	const { data: loadouts } = useSuspenseQuery(
 		loadoutQueries.getMany([user.id])
 	)
@@ -56,7 +63,7 @@ export default function UserProfileView({
 	const bgVariant = user.customization?.card_background ?? 'NONE'
 	const bgColor = user.customization?.card_color ?? '#000000'
 
-	const allItems = [...(weapons ?? []), ...(armorItems ?? [])]
+	const allItems = [...(visibleWeapons ?? []), ...(visibleArmorItems ?? [])]
 	const renderItem = (itemId: string | null) => (
 		<ItemCell item={allItems.find((i: Item) => i.id === itemId)} />
 	)
@@ -70,55 +77,65 @@ export default function UserProfileView({
 					cardColor={bgColor}
 					user={user}
 				/>
+				{user.customization?.music_url && (
+					<ProfileMusic
+						music={{
+							artist: user.customization.music_artist,
+							cover: user.customization.music_cover,
+							title: user.customization.music_title,
+							url: user.customization.music_url,
+						}}
+					/>
+				)}
 				{user.clan && <ClanCard clan={user.clan} />}
 			</div>
 			<div className="flex flex-col gap-4">
 				{loadout?.data && (
 					<section className="flex flex-col gap-3">
-						<h2 className="font-semibold text-xl">
+						<h2 className="text-xl font-semibold">
 							{t('clan.squads.loadoutTitle')}
 						</h2>
 						<div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-							<div className="flex items-center justify-between rounded-lg bg-card p-3">
-								<span className="font-semibold text-foreground text-sm">
+							<div className="bg-card flex items-center justify-between rounded-lg p-3">
+								<span className="text-foreground text-sm font-semibold">
 									{t(
 										'clan.squads.loadoutFields.primaryWeapon'
 									)}
 								</span>
 								{renderItem(loadout.data.weapon_primary)}
 							</div>
-							<div className="flex items-center justify-between rounded-lg bg-card p-3">
-								<span className="font-semibold text-foreground text-sm">
+							<div className="bg-card flex items-center justify-between rounded-lg p-3">
+								<span className="text-foreground text-sm font-semibold">
 									{t('users.secondaryWeapon')}
 								</span>
 								{renderItem(loadout.data.weapon_secondary)}
 							</div>
-							<div className="flex items-center justify-between rounded-lg bg-card p-3">
-								<span className="font-semibold text-foreground text-sm">
+							<div className="bg-card flex items-center justify-between rounded-lg p-3">
+								<span className="text-foreground text-sm font-semibold">
 									{t('clan.squads.loadoutFields.pistol')}
 								</span>
 								{renderItem(loadout.data.weapon_pistol)}
 							</div>
-							<div className="flex items-center justify-between rounded-lg bg-card p-3">
-								<span className="font-semibold text-foreground text-sm">
+							<div className="bg-card flex items-center justify-between rounded-lg p-3">
+								<span className="text-foreground text-sm font-semibold">
 									{t('clan.squads.loadoutFields.meleeWeapon')}
 								</span>
 								{renderItem(loadout.data.weapon_melee)}
 							</div>
-							<div className="flex items-center justify-between rounded-lg bg-card p-3">
-								<span className="font-semibold text-foreground text-sm">
+							<div className="bg-card flex items-center justify-between rounded-lg p-3">
+								<span className="text-foreground text-sm font-semibold">
 									{t('clan.squads.loadoutFields.armor')}
 								</span>
 								{renderItem(loadout.data.armor)}
 							</div>
-							<div className="flex items-center justify-between rounded-lg bg-card p-3">
-								<span className="font-semibold text-foreground text-sm">
+							<div className="bg-card flex items-center justify-between rounded-lg p-3">
+								<span className="text-foreground text-sm font-semibold">
 									{t('users.bioArmor')}
 								</span>
 								{renderItem(loadout.data.bio_armor)}
 							</div>
-							<div className="flex items-center justify-between rounded-lg bg-card p-3">
-								<span className="font-semibold text-foreground text-sm">
+							<div className="bg-card flex items-center justify-between rounded-lg p-3">
+								<span className="text-foreground text-sm font-semibold">
 									{t('users.fatBuild')}
 								</span>
 								{loadout.data.build_fat != null &&
@@ -126,22 +143,22 @@ export default function UserProfileView({
 									String(loadout.data.build_fat)
 								) ? (
 									<HoverBuildCard
-										armorItems={armorItems}
-										artifacts={artifacts}
+										armorItems={visibleArmorItems}
+										artifacts={visibleArtifacts}
 										build={
 											buildById.get(
 												String(loadout.data.build_fat)
 											)!
 										}
-										containers={containers}
+										containers={visibleContainers}
 									>
-										<span className="cursor-pointer truncate font-semibold text-primary transition-colors hover:text-foreground">
+										<span className="text-primary hover:text-foreground cursor-pointer truncate font-semibold transition-colors">
 											{
 												buildById.get(
 													String(
 														loadout.data.build_fat
 													)
-												)!.title
+												)?.title
 											}
 										</span>
 									</HoverBuildCard>
@@ -151,8 +168,8 @@ export default function UserProfileView({
 									</span>
 								)}
 							</div>
-							<div className="flex items-center justify-between rounded-lg bg-card p-3">
-								<span className="font-semibold text-foreground text-sm">
+							<div className="bg-card flex items-center justify-between rounded-lg p-3">
+								<span className="text-foreground text-sm font-semibold">
 									{t('users.speedBuild')}
 								</span>
 								{loadout.data.build_speed != null &&
@@ -160,22 +177,22 @@ export default function UserProfileView({
 									String(loadout.data.build_speed)
 								) ? (
 									<HoverBuildCard
-										armorItems={armorItems}
-										artifacts={artifacts}
+										armorItems={visibleArmorItems}
+										artifacts={visibleArtifacts}
 										build={
 											buildById.get(
 												String(loadout.data.build_speed)
 											)!
 										}
-										containers={containers}
+										containers={visibleContainers}
 									>
-										<span className="cursor-pointer truncate font-semibold text-primary transition-colors hover:text-foreground">
+										<span className="text-primary hover:text-foreground cursor-pointer truncate font-semibold transition-colors">
 											{
 												buildById.get(
 													String(
 														loadout.data.build_speed
 													)
-												)!.title
+												)?.title
 											}
 										</span>
 									</HoverBuildCard>
@@ -191,17 +208,17 @@ export default function UserProfileView({
 
 				{user.clan_history?.length > 0 && (
 					<section className="flex flex-col gap-3">
-						<h2 className="font-semibold text-xl">
+						<h2 className="text-xl font-semibold">
 							{t('player.clanHistory.title')}
 						</h2>
 						<div className="flex flex-col gap-2">
 							{user.clan_history.map((h) => (
 								<div
-									className="flex items-center justify-between rounded-lg bg-card p-3"
+									className="bg-card flex items-center justify-between rounded-lg p-3"
 									key={h.id}
 								>
 									<div className="flex flex-col gap-0.5">
-										<span className="font-semibold text-sm">
+										<span className="text-sm font-semibold">
 											{h.clan_name}
 											{h.clan_tag
 												? ` [${h.clan_tag}]`
@@ -222,23 +239,23 @@ export default function UserProfileView({
 
 				<section className="flex flex-col gap-3">
 					<div className="flex items-center justify-between">
-						<h2 className="font-semibold text-xl">
+						<h2 className="text-xl font-semibold">
 							{t('me.builds.title')}
 						</h2>
 					</div>
 
 					{user.builds.length === 0 ? (
-						<p className="font-semibold text-foreground text-sm">
+						<p className="text-foreground text-sm font-semibold">
 							{t('me.builds.noBuilds')}
 						</p>
 					) : (
 						<div className="grid grid-cols-1 gap-2 md:grid-cols-2">
 							{user.builds.map((build) => (
 								<BuildCard
-									armorItems={armorItems}
-									artifacts={artifacts}
+									armorItems={visibleArmorItems}
+									artifacts={visibleArtifacts}
 									build={build}
-									containers={containers}
+									containers={visibleContainers}
 									key={build.id}
 								/>
 							))}
@@ -249,7 +266,7 @@ export default function UserProfileView({
 				{user.articles.length > 0 && (
 					<section className="flex flex-col gap-3">
 						<div className="flex items-center justify-between">
-							<h2 className="font-semibold text-xl">
+							<h2 className="text-xl font-semibold">
 								{t('me.home.publishedArticles')}
 							</h2>
 						</div>
@@ -268,7 +285,7 @@ export default function UserProfileView({
 				{tierLists && tierLists.data.length > 0 && (
 					<section className="flex flex-col gap-3">
 						<div className="flex items-center justify-between">
-							<h2 className="font-semibold text-xl">
+							<h2 className="text-xl font-semibold">
 								{t('tierlists.title')}
 							</h2>
 							<CLink
@@ -285,15 +302,15 @@ export default function UserProfileView({
 									href={tierlistHref(tl.external_id)}
 									key={tl.id}
 								>
-									<div className="flex items-center gap-3 rounded-lg border border-muted bg-card p-3 transition-colors hover:border-primary/30">
-										<div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 font-semibold text-lg text-primary">
+									<div className="border-muted bg-card hover:border-primary/30 flex items-center gap-3 rounded-lg border p-3 transition-colors">
+										<div className="bg-primary/10 text-primary flex size-10 shrink-0 items-center justify-center rounded-lg text-lg font-semibold">
 											<Icon
 												className="size-5"
 												icon="lucide:layout-list"
 											/>
 										</div>
 										<div className="min-w-0 flex-1">
-											<p className="truncate font-semibold text-sm">
+											<p className="truncate text-sm font-semibold">
 												{tl.title}
 											</p>
 											<p className="text-foreground text-xs">
@@ -310,6 +327,7 @@ export default function UserProfileView({
 					</section>
 				)}
 
+				<UserAchievements userId={user.id} />
 				<UserComments userId={user.id} />
 			</div>
 		</section>

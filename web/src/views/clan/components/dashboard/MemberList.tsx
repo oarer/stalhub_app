@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/Badge'
 import { Skeleton } from '@/components/ui/Skeleton'
 import Avatar from '@/components/ui/user/Avatar'
 import HoverUserCard from '@/components/ui/user/HoverUserCard'
+import Username from '@/components/ui/user/Username'
 import type { ClanMember } from '@/types/clan/clan.type'
 import { Section } from '../../../me/components/Section'
 import { RANK_COLORS } from '../../clan.const'
@@ -31,7 +32,7 @@ export function MemberList({ members, isLoading }: MemberListProps) {
 				<div className="flex flex-col">
 					{members.slice(0, 10).map((member) => (
 						<div
-							className="flex items-center justify-between border-primary/50 border-b py-2.5 last:border-b-0"
+							className="border-primary/50 flex items-center justify-between border-b py-2.5 last:border-b-0"
 							key={member.id}
 						>
 							<div className="flex items-center gap-3">
@@ -43,12 +44,12 @@ export function MemberList({ members, isLoading }: MemberListProps) {
 										width={32}
 									/>
 								) : (
-									<div className="flex size-8 items-center justify-center rounded-full bg-accent/50 font-semibold text-xs">
+									<div className="bg-accent/50 flex size-8 items-center justify-center rounded-full text-xs font-semibold">
 										{member.name.charAt(0).toUpperCase()}
 									</div>
 								)}
 								<div>
-									<p className="font-semibold text-sm">
+									<p className="text-sm font-semibold">
 										{member.name}
 									</p>
 									{member.user && (
@@ -57,7 +58,7 @@ export function MemberList({ members, isLoading }: MemberListProps) {
 												className={`font-mono font-semibold text-foreground text-xs`}
 												href={userHref(member.user.id)}
 											>
-												{member.user.name}
+												<Username user={member.user} />
 											</Link>
 										</HoverUserCard>
 									)}
@@ -73,7 +74,7 @@ export function MemberList({ members, isLoading }: MemberListProps) {
 					))}
 					{members.length > 10 && (
 						<p
-							className={`mt-2 text-center font-mono font-semibold text-foreground text-xs`}
+							className={`text-foreground mt-2 text-center font-mono text-xs font-semibold`}
 						>
 							{t('clan.members.more', {
 								count: members.length - 10,

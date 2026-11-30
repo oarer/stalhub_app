@@ -23,6 +23,15 @@
       "title_accent": "Stalhub",
       "subtitle": "빌드 계산기, TTK, 아스널, 아티클, 가이드 및 무료 클랜 분석"
     },
+    "awards_hero": {
+      "badge": "올해의 결산이 시작되었습니다",
+      "title": "StalZone 올해의 결산이 시작되었습니다",
+      "news": "투표가 열렸습니다. 시즌을 빛낸 최고의 플레이어, 클랜, 순간을 골라 주세요. 모든 결과는 하나의 시상식으로 모입니다.",
+      "cta": "결과 보기",
+      "status": "투표 진행 중",
+      "image_alt": "StalZone 세계의 밤 교실, 빈 책상 위로 따뜻한 조명",
+      "image_caption": "게임 세계의 한 장면"
+    },
     "footer": {
       "title": "경계 없는 행동",
       "subtitle": "활발한 커뮤니티에 참여하여 프로젝트에 기여하세요",
@@ -176,6 +185,32 @@
     "roadmap": {
       "title": "<primary>로드맵</primary>",
       "description": "첫 컨셉부터 앱 출시까지, 그리고 그 이후"
+    },
+    "sz_report": {
+      "title": "Telegram의 STALZONE",
+      "subscribe": "구독하기",
+      "cards": {
+        "promo": {
+          "label": "프로모 코드",
+          "title": "프로모 코드 바",
+          "desc": "모든 플레이어에게 가장 중요한 채널로, 게임 프로모 코드가 올라옵니다. 공식 채널에는 없는 코드가 정말 많아요!"
+        },
+        "news": {
+          "label": "뉴스",
+          "title": "들려오는 Stalzone",
+          "desc": "게임의 미래를 알아야 뒤처지지 않는 모든 소식을 쉽게 알려주는 뉴스 채널입니다."
+        },
+        "trading": {
+          "label": "거래",
+          "title": "«트레이딩» 바",
+          "desc": "게임 내 거래 게시판 - 빠르게 사고팔고 싶을 때 최고의 가격으로 장비를 거래할 수 있는 유용한 공간입니다."
+        },
+        "emissions": {
+          "label": "에미션",
+          "title": "에미션 알림",
+          "desc": "게임 내 에미션 알림 - 게임을 하지 않아도 가장 먼저 에미션 소식을 알 수 있는 유용한 기능입니다."
+        }
+      }
     }
   },
   "footer": {
@@ -217,6 +252,15 @@
     }
   },
   "nav": {
+    "home": "홈",
+    "settings": "설정",
+    "uno": "UNO 아이템",
+    "winter": {
+      "effects": "겨울 효과",
+      "hint": "가랜드와 눈. 몇 분 뒤 움직임이 자동으로 멈춥니다."
+    },
+    "collapse": "접기",
+    "expand": "펼치기",
     "articles": "게시글",
     "arts": "아트",
     "groups": {
@@ -326,6 +370,10 @@
           "modules": {
             "label": "모듈",
             "description": "무기 모듈 계산기"
+          },
+          "trading": {
+            "label": "거래",
+            "description": "경매 및 거래 가격"
           }
         }
       },
@@ -335,6 +383,19 @@
           "clanMaps": {
             "label": "CW 맵",
             "description": "클랜전 맵"
+          },
+          "uno": {
+            "label": "UNO leaderboard",
+            "description": "Public clan analytics"
+          },
+          "unoCalendar": {
+            "label": "UNO calendar"
+          },
+          "unoGrids": {
+            "label": "Tournament grids"
+          },
+          "unoSeasons": {
+            "label": "UNO seasons"
           },
           "clans": {
             "label": "클랜 목록"
@@ -350,10 +411,6 @@
           "dashboard": {
             "label": "대시보드",
             "description": "바로 그 위젯들"
-          },
-          "loot": {
-            "label": "Шансы",
-            "description": "Шансы на той или иной дроп"
           },
           "maps": {
             "label": "인터랙티브 지도"
@@ -452,10 +509,16 @@
         }
       }
     },
-    "settings": "설정",
-    "collapse": "접기",
-    "expand": "펼치기",
-    "home": "홈"
+    "userMenu": {
+      "profile": "프로필",
+      "logout": "로그아웃"
+    },
+    "sz_report": {
+      "news": "Stalzone 뉴스",
+      "promo": "Stalzone 프로모코드",
+      "trading": "Stalzone 트레이딩",
+      "emissions": "Stalzone 에미션"
+    }
   },
   "map": {
     "title": "맵 목록",
@@ -555,12 +618,44 @@
     "search": "검색",
     "popular_title": "인기 플레이어",
     "recent_title": "최근 본 항목",
-    "recent_tooltip": "전체 통계, 서버에서 가져옵니다"
+    "recent_tooltip": "전체 통계, 서버에서 가져옵니다",
+    "compare": "플레이어 비교"
   },
   "player": {
     "hero": {
       "ach": "업적",
       "ach_points": "업적 포인트:"
+    },
+    "music": {
+      "label": "프로필 음악",
+      "play": "재생",
+      "pause": "일시정지",
+      "open": "소스 열기",
+      "untitled": "제목 없음"
+    },
+    "gear": {
+      "title": "장비",
+      "description": "에서 제공하는 현재 플레이어 장비 및 부착물 (RU 전용)",
+      "upgrade": "강화",
+      "failed_attempts": "실패 시도: {count}",
+      "potential": "잠재력",
+      "percent": "퍼센트",
+      "quality": "품질",
+      "bonus": "보너스",
+      "attachments": "부착물",
+      "empty": "장비를 찾을 수 없습니다",
+      "empty_hint": "플레이어의 공개 장비가 없거나 데이터를 사용할 수 없습니다.",
+      "error": "장비를 불러오지 못했습니다",
+      "error_hint": "서비스를 일시적으로 사용할 수 없습니다. 나중에 다시 시도하세요.",
+      "retry": "다시 시도",
+      "slots": {
+        "armor": "방어구",
+        "skin": "스킨",
+        "primary_weapon": "주 무기",
+        "secondary_weapon": "보조 무기",
+        "backpack": "컨테이너",
+        "melee": "근접"
+      }
     },
     "stats": {
       "title": "통계",
@@ -632,6 +727,10 @@
       "scammer_desc": "이 플레이어는 사기꾼입니다",
       "more": "자세한 설명"
     },
+    "ban": {
+      "title": "차단됨",
+      "active": "플레이어 프로필이 차단되었습니다"
+    },
     "clanHistory": {
       "title": "클랜 이력"
     },
@@ -656,6 +755,42 @@
       "sessionKd": "세션 K/D",
       "colosseumKd": "콜로세움 K/D",
       "games": "게임"
+    },
+    "comparison": {
+      "button": "비교",
+      "title": "플레이어 비교",
+      "addPlayer": "플레이어 선택",
+      "removePlayer": "플레이어 제거",
+      "openPlayer": "프로필 열기",
+      "change": "변경",
+      "retry": "다시 시도",
+      "clear": "초기화",
+      "pickTitle": "플레이어 선택",
+      "pickSearch": "플레이어 닉네임",
+      "pickHint": "지역과 정확한 플레이어 닉네임을 입력하세요.",
+      "pickAction": "플레이어 추가",
+      "notFound": "플레이어를 찾을 수 없습니다",
+      "loadError": "플레이어를 불러오지 못했습니다",
+      "alreadyAdded": "이미 추가된 플레이어입니다",
+      "selectFirst": "첫 번째 플레이어를 선택하세요",
+      "selectSecond": "비교할 플레이어를 한 명 더 추가하세요",
+      "playerError": "플레이어를 불러오지 못했습니다",
+      "noStats": "비교할 통계를 찾을 수 없습니다",
+      "noDifferences": "모든 통계가 일치합니다",
+      "onlyDifferences": "차이점만",
+      "slotLabel": "플레이어 {index}",
+      "statsTitle": "통계",
+      "deltaHint": "다른 플레이어와의 차이",
+      "better": "더 좋음",
+      "worse": "더 나쁨",
+      "best": "최고",
+      "worst": "최저",
+      "summary": "요약",
+      "kd": "K/D",
+      "sessionKd": "세션 K/D",
+      "colosseumKd": "콜로세움 K/D",
+      "accuracy": "정확도",
+      "headshotAccuracy": "헤드샷 정확도"
     }
   },
   "time": {
@@ -771,7 +906,18 @@
       }
     },
     "input_label": "아이템 이름을 입력하세요",
-    "input_sharpening": "강화"
+    "input_sharpening": "강화",
+    "copy": "복사",
+    "all": "전체",
+    "cancel": "취소",
+    "create": "생성",
+    "delete": "삭제",
+    "download": "다운로드",
+    "edit": "수정",
+    "next": "다음",
+    "no": "아니오",
+    "save": "저장",
+    "yes": "예"
   },
   "arsenal": {
     "title": "아스널 평판 계산기",
@@ -845,13 +991,29 @@
       "consumables": {
         "title": "버프 선택",
         "header": "버프 선택",
-        "pick_boost": "선택"
+        "pick_boost": "선택",
+        "boost_list": "버프 목록",
+        "boost_info": "정보",
+        "sets": {
+          "title": "세트",
+          "empty": "아직 세트가 없습니다",
+          "save_current": "현재 세트 저장",
+          "save": "저장",
+          "cancel": "취소",
+          "name_placeholder": "세트 이름",
+          "default_name": "세트 {index}",
+          "apply": "적용",
+          "delete": "삭제",
+          "nothing_to_save": "먼저 버프를 선택하세요"
+        }
       },
       "settings": {
         "title": "설정",
         "auto_save": "자동 저장됩니다",
         "percent": "퍼센트",
-        "potential": "잠재력"
+        "potential": "잠재력",
+        "armor_level": "방어구 강화",
+        "sickness_legacy": "구방식 이상 표시"
       }
     },
     "search": {
@@ -1256,7 +1418,7 @@
     "contacts_title": "연락처",
     "thanks_title": "특별 감사",
     "developer_role": "메인 개발자",
-    "designer_role": "디자이너",
+    "old_designer_role": "디자이너",
     "contact_us": "문의하기",
     "useful_links": "유용한 링크",
     "contact_links": {
@@ -1290,7 +1452,8 @@
     "andcool_description": "코드 스니펫",
     "rashing_description": "UI/UX 개선 조언<br></br>",
     "flacee_description": "수식 지원",
-    "insideJoke": "ебал рот айсана"
+    "insideJoke": "ебал рот айсана",
+    "designer_role": "디자이너"
   },
   "region": {
     "RU": "RU",
@@ -1307,6 +1470,15 @@
     "pick_game": "게임 선택",
     "sens": "감도",
     "result": "결과"
+  },
+  "rpu": {
+    "title": "RPU 계산기",
+    "sub_title": "플레이 시간, K/D, 전시회 페널티 및 후원 금액으로 RPU 값을 계산하세요",
+    "hours": "시간",
+    "kd": "전체 K/D",
+    "fi": "페널티",
+    "donate": "월 후원 금액",
+    "result": "RPU 값"
   },
   "modules": {
     "title": "모듈 계산기",
@@ -1382,6 +1554,43 @@
     }
   },
   "admin": {
+    "metrics": {
+      "title": "메트릭",
+      "updatedAt": "업데이트: {date}",
+      "autoRefresh": "30초마다 자동 새로고침",
+      "refresh": "새로고침",
+      "requestsTotal": "HTTP 요청 수",
+      "fiveXX": "이 중 5xx: {count}",
+      "errorRate": "5xx 오류율",
+      "unoRequests": "UNO 업스트림 요청",
+      "upstreamErrors": "오류: {count}",
+      "unoErrors": "UNO 업스트림 오류",
+      "ipBlocks": "IP 차단",
+      "search": "메트릭 검색…",
+      "raw": "원본 텍스트",
+      "familiesTitle": "메트릭 패밀리",
+      "samplesCount": "샘플: {count}",
+      "sum": "합계",
+      "count": "개수",
+      "avg": "평균",
+      "showAll": "모두 표시 ({count})",
+      "empty": "메트릭을 찾을 수 없습니다",
+      "loadError": "메트릭을 불러오지 못했습니다",
+      "retry": "다시 시도",
+      "type": {
+        "counter": "카운터",
+        "gauge": "게이지",
+        "histogram": "히스토그램",
+        "summary": "서머리",
+        "untyped": "타입 없음"
+      },
+      "filter": {
+        "all": "전체",
+        "counter": "카운터",
+        "gauge": "게이지",
+        "histogram": "히스토그램"
+      }
+    },
     "permissions": {
       "title": "권한",
       "total": "전체",
@@ -1451,7 +1660,7 @@
       "providers": {
         "discord": "디스코드",
         "telegram": "텔레그램",
-        "exbo": "엑스보 (STALCRAFT)"
+        "exbo": "엑스보 (Stalzone)"
       },
       "customization": {
         "title": "프로필 사용자 지정",
@@ -1574,7 +1783,96 @@
       "builds": "빌드",
       "arts": "아트",
       "bans": "차단",
-      "scNodes": "SC 노드"
+      "scNodes": "SC 노드",
+      "feedSources": "피드 소스",
+      "dashboard": "대시보드",
+      "group": {
+        "overview": "개요",
+        "users": "사용자",
+        "content": "콘텐츠",
+        "game": "게임",
+        "system": "시스템"
+      },
+      "moderation": "모더레이션",
+      "audit": "감사 로그",
+      "health": "상태",
+      "metrics": "메트릭",
+      "uno": "UNO API",
+      "disputes": "분쟁",
+      "feedCategories": "피드 카테고리",
+      "hotAuction": "핫 경매"
+    },
+    "dashboard": {
+      "title": "대시보드",
+      "generatedAt": "업데이트: {date}",
+      "range": "{n}일",
+      "users": {
+        "total": "전체 사용자",
+        "newToday": "최근 24시간 신규",
+        "newPeriod": "{days}일간 +{count}",
+        "activeSessions": "활성 세션 (24시간)",
+        "banned": "차단됨",
+        "autoBannedShort": "자동 차단: {count}",
+        "autoWarnedShort": "자동 경고: {count}",
+        "onboarded": "온보딩 완료",
+        "dau": "활성 (DAU)",
+        "wau": "주간 {count}"
+      },
+      "content": {
+        "builds": "빌드",
+        "articles": "게시글",
+        "arts": "아트",
+        "tierLists": "티어 리스트",
+        "comments": "댓글",
+        "stars": "별점",
+        "new7d": "7일간 +{count}"
+      },
+      "viewsShort": "조회수 {count}",
+      "labels": {
+        "registrations": "가입",
+        "builds": "빌드",
+        "articles": "게시글",
+        "arts": "아트"
+      },
+      "clans": {
+        "title": "클랜",
+        "total": "전체 클랜",
+        "members": "전체 멤버",
+        "recruiting": "모집 중",
+        "blocked": "차단됨"
+      },
+      "moderation": {
+        "title": "관리",
+        "banLogs": "차단 로그",
+        "bans7d": "7일간 차단",
+        "warnings7d": "7일간 경고",
+        "byRule": "규칙별 발생"
+      },
+      "players": {
+        "title": "플레이어",
+        "popular": "인기 플레이어",
+        "blacklist": "블랙리스트",
+        "notes": "메모"
+      },
+      "system": {
+        "title": "시스템",
+        "roles": "역할",
+        "permissions": "권한",
+        "badges": "배지",
+        "notifications": "알림"
+      },
+      "status": {
+        "pending": "대기 중",
+        "approved": "승인됨",
+        "review": "검토",
+        "denied": "거부됨",
+        "banned": "차단됨"
+      },
+      "top": {
+        "untitled": "제목 없음",
+        "title": "조회수 상위"
+      },
+      "empty": "데이터 없음"
     },
     "roles": {
       "title": "역할",
@@ -1826,6 +2124,68 @@
         "broadcastSent": "{count, plural, one {사용자 #명에게} few {사용자 #명에게} many {사용자 #명에게} other {사용자 #명에게}}",
         "sent": "알림이 전송되었습니다",
         "sendError": "전송 오류"
+      },
+      "target": "필터별",
+      "sendToTarget": "그룹 전송",
+      "selectRole": "역할 선택…",
+      "selectClan": "클랜 선택…",
+      "recipients": "수신자: {count}",
+      "targetKind": {
+        "banned": "차단됨",
+        "all": "전체",
+        "role": "역할",
+        "clan": "클랜"
+      },
+      "global": {
+        "mode": "전체 공지",
+        "title": "전체 공지",
+        "description": "모든 방문자에게 표시되는 고정 공지입니다.",
+        "back": "알림으로 돌아가기",
+        "createTitle": "전체 공지 만들기",
+        "editTitle": "전체 공지 수정",
+        "titleLabel": "공지 제목",
+        "typeLabel": "중요도",
+        "types": {
+          "info": "정보",
+          "warning": "경고",
+          "danger": "위험"
+        },
+        "startsAt": "시작 시간",
+        "expiresAt": "종료 시간 (선택 사항)",
+        "active": "활성",
+        "inactive": "비활성",
+        "contentTitle": "공지 내용",
+        "contentDescription": "파트 순서를 유지하므로 텍스트 사이에 링크를 넣을 수 있습니다.",
+        "addText": "텍스트 추가",
+        "addLink": "링크 추가",
+        "partType": {
+          "text": "텍스트",
+          "link": "링크"
+        },
+        "moveUp": "파트 위로 이동",
+        "moveDown": "파트 아래로 이동",
+        "removePart": "파트 삭제",
+        "textPart": "텍스트 파트",
+        "textPlaceholder": "공지 내용을 입력하세요...",
+        "linkText": "링크 텍스트",
+        "linkHref": "링크 URL",
+        "create": "공지 만들기",
+        "save": "변경 사항 저장",
+        "cancel": "취소",
+        "listTitle": "기존 공지",
+        "loadError": "전체 공지를 불러올 수 없습니다.",
+        "empty": "아직 전체 공지가 없습니다.",
+        "edit": "공지 수정",
+        "delete": "공지 삭제",
+        "schedule": "{starts}부터 {expires}까지",
+        "confirmDelete": "‘{title}’ 공지를 삭제할까요?",
+        "toast": {
+          "created": "전체 공지가 생성되었습니다",
+          "updated": "전체 공지가 수정되었습니다",
+          "deleted": "전체 공지가 삭제되었습니다",
+          "saveError": "전체 공지를 저장할 수 없습니다",
+          "deleteError": "전체 공지를 삭제할 수 없습니다"
+        }
       }
     },
     "bans": {
@@ -1904,6 +2264,438 @@
         "bulkLoaded": "로드됨: {created}, 건너뜀: {skipped}",
         "pingFailed": "노드가 응답하지 않습니다"
       }
+    },
+    "feedSources": {
+      "title": "피드 소스",
+      "count": "소스 {count}개",
+      "form": {
+        "title": "소스 추가",
+        "description": "Telegram 또는 YouTube 채널을 피드에 연결합니다.",
+        "type": "유형",
+        "externalId": "외부 ID",
+        "externalIdHintTG": "@username 또는 숫자 Telegram ID",
+        "externalIdHintYOUTUBE": "YouTube 채널 URL 또는 UC… 채널 ID",
+        "label": "라벨 (선택 사항)",
+        "add": "소스 추가"
+      },
+      "types": {
+        "TG": "Telegram",
+        "YOUTUBE": "YouTube"
+      },
+      "table": {
+        "type": "유형",
+        "externalId": "외부 ID",
+        "label": "라벨",
+        "enabled": "활성화",
+        "lastSynced": "최근 동기화",
+        "createdAt": "생성일",
+        "toggle": "{label} 전환",
+        "on": "켬",
+        "off": "끔",
+        "never": "없음",
+        "sync": "소스 동기화",
+        "delete": "소스 삭제"
+      },
+      "empty": "피드 소스가 없습니다.",
+      "delete": {
+        "title": "소스를 삭제할까요?",
+        "confirm": "삭제"
+      },
+      "toast": {
+        "error": "오류가 발생했습니다",
+        "created": "소스가 추가되었습니다",
+        "deleted": "소스가 삭제되었습니다",
+        "synced": "게시물 {count}개 동기화됨",
+        "syncError": "소스를 동기화할 수 없습니다"
+      }
+    },
+    "health": {
+      "title": "시스템 상태",
+      "generatedAt": "{date} 기준",
+      "requestsTotal": "HTTP 요청",
+      "sinceStart": "시작 이후",
+      "errorRate": "5xx 오류",
+      "fiveXX": "총 {count}",
+      "p95": "p95 지연",
+      "scNodes": "SC 노드",
+      "scHealthy": "정상: {count}/{total}",
+      "dau": "활성 (DAU)",
+      "wau": "주간 {count}",
+      "runtime": "런타임",
+      "uptime": "가동 시간",
+      "memHeap": "메모리(heap)",
+      "dbSize": "DB 크기",
+      "onlineTitle": "지역별 온라인",
+      "topServers": "상위 서버",
+      "unresolved": "미처리",
+      "bans7d": "7일 차단",
+      "autoBanned": "자동 차단",
+      "queuePending": "대기 중 글",
+      "byStatus": "응답 상태",
+      "cronsTitle": "백그라운드 작업",
+      "cron": {
+        "ok": "정상",
+        "error": "오류",
+        "unknown": "실행 없음"
+      },
+      "scTitle": "SC 노드",
+      "scLastSeen": "마지막 성공 확인",
+      "nodeOk": "정상",
+      "nodeError": "오류"
+    },
+    "audit": {
+      "title": "관리자 감사 로그",
+      "total": "총 {count}건",
+      "search": "경로/관리자 검색…",
+      "all": "전체 섹션",
+      "status": "HTTP 상태",
+      "empty": "기록 없음"
+    },
+    "moderation": {
+      "title": "모더레이션",
+      "open": "열기",
+      "error": "작업 실패",
+      "empty": "결과 없음",
+      "tabs": {
+        "articles": "게시글",
+        "autoBans": "자동 차단",
+        "multiaccounts": "멀티 계정",
+        "comments": "댓글"
+      },
+      "autoBansHint": "24시간 내 임계치 초과 사용자: {count}. 자동 차단이 적용되며, 이 버튼은 표시를 해제합니다.",
+      "autoBanCleared": "자동 차단 해제됨",
+      "autoWarned": "자동 경고됨",
+      "clearAutoBan": "표시 해제",
+      "autoBansEmpty": "24시간 내 자동 차단 없음",
+      "multiaccountsHint": "IP가 겹치는 계정 (최근 {count}일).",
+      "multiaccountsEmpty": "일치 없음",
+      "searchComments": "본문/작성자 검색…",
+      "commentDeleted": "댓글 삭제됨"
+    },
+    "uno": {
+      "title": "UNO API",
+      "subtitle": "UNO API 보호: IP 활동 및 수동 차단",
+      "bans": {
+        "title": "수동 차단",
+        "empty": "수동 차단 내역이 없습니다",
+        "unban": "차단 해제",
+        "confirmTitle": "IP 차단 해제",
+        "confirmDescription": "{ip}의 수동 차단을 해제할까요?",
+        "table": {
+          "ip": "IP",
+          "reason": "사유",
+          "date": "날짜",
+          "bannedBy": "차단자"
+        },
+        "form": {
+          "ip": "IP 주소",
+          "reason": "사유 (선택)",
+          "submit": "차단",
+          "invalid": "올바른 IP 주소를 입력하세요"
+        }
+      },
+      "stats": {
+        "title": "IP 활동 (24시간)",
+        "total": "IP 수: {count}",
+        "updatedAt": "업데이트 {date}",
+        "ban": "차단",
+        "empty": "활동 데이터가 없습니다",
+        "table": {
+          "ip": "IP",
+          "hits": "요청",
+          "status": "상태"
+        },
+        "badge": {
+          "manual": "수동 차단",
+          "auto": "자동 차단"
+        }
+      },
+      "toast": {
+        "banned": "IP {ip}가 차단되었습니다",
+        "unbanned": "{ip} 차단이 해제되었습니다",
+        "error": "UNO API 오류"
+      }
+    },
+    "disputes": {
+      "title": "주문 분쟁",
+      "search": "주문, 참여자 또는 사유로 검색",
+      "empty": "분쟁이 없습니다",
+      "open": "열기",
+      "unassigned": "미배정",
+      "openedBy": "개설자",
+      "arbiter": "중재자",
+      "order": "주문",
+      "decisions": "결정",
+      "upfront": "선금",
+      "claimHint": "배정되지 않은 분쟁입니다. 결정을 내리려면 분쟁을 맡으세요.",
+      "assignedHint": "다른 중재자가 이미 이 분쟁을 맡았습니다. 볼 수는 있지만, 배정된 중재자만 조치할 수 있습니다.",
+      "actionError": "작업을 완료할 수 없습니다. 새로고침 후 다시 시도하세요.",
+      "stats": {
+        "open": "열림",
+        "resolved": "해결됨",
+        "unassigned": "미배정",
+        "assignedToMe": "내 분쟁"
+      },
+      "filter": {
+        "allKinds": "모든 유형",
+        "allStatuses": "모든 상태",
+        "all": "전체",
+        "unassigned": "미배정",
+        "me": "내 것"
+      },
+      "kind": {
+        "order": "주문",
+        "review": "리뷰"
+      },
+      "status": {
+        "open": "열림",
+        "resolved": "해결됨"
+      },
+      "table": {
+        "order": "주문",
+        "kind": "유형",
+        "status": "상태",
+        "arbiter": "중재자",
+        "created": "생성일"
+      },
+      "conflictHint": "이 주문의 참여자이므로 분쟁을 맡거나 결정을 내릴 수 없습니다.",
+      "takeOver": "인계받기",
+      "takeOverHint": "이 분쟁은 이미 다른 중재자에게 배정되어 있습니다. 인계받아 결정을 내릴 수 있습니다."
+    },
+    "feedCategories": {
+      "title": "피드 카테고리",
+      "count": "카테고리 {count}개",
+      "form": {
+        "title": "카테고리 추가",
+        "description": "카테고리를 만들고 피드 소스를 연결하세요.",
+        "name": "이름",
+        "position": "순서",
+        "enabled": "활성",
+        "sources": "소스",
+        "sourcesEmpty": "먼저 피드 소스를 추가하세요.",
+        "sourcesPlaceholder": "소스 선택",
+        "sourcesSearch": "소스 검색",
+        "add": "카테고리 추가"
+      },
+      "table": {
+        "name": "이름",
+        "position": "순서",
+        "sources": "소스",
+        "enabled": "활성",
+        "createdAt": "생성일",
+        "toggle": "{name} 전환",
+        "on": "켜짐",
+        "off": "꺼짐",
+        "edit": "카테고리 편집",
+        "delete": "카테고리 삭제"
+      },
+      "empty": "아직 피드 카테고리가 없습니다.",
+      "edit": {
+        "title": "카테고리 편집",
+        "save": "저장"
+      },
+      "delete": {
+        "title": "카테고리를 삭제할까요?",
+        "confirm": "삭제"
+      },
+      "toast": {
+        "error": "문제가 발생했습니다",
+        "created": "카테고리가 생성되었습니다",
+        "updated": "카테고리가 업데이트되었습니다",
+        "deleted": "카테고리가 삭제되었습니다"
+      }
+    },
+    "awards": {
+      "title": "어워드",
+      "metrics": {
+        "title": "지표",
+        "summary": "요약",
+        "totalVotes": "총 투표수",
+        "uniqueVoters": "고유 투표자",
+        "exboUsers": "EXBO 사용자",
+        "turnout": "투표율",
+        "excludedVotes": "제외된 투표",
+        "excluded": "제외",
+        "timeline": "투표 추이",
+        "byHour": "시간별",
+        "byDay": "일별",
+        "votes": "표",
+        "loading": "불러오는 중...",
+        "noData": "데이터 없음"
+      },
+      "campaigns": "캠페인",
+      "campaignContext": "캠페인 컨텍스트",
+      "campaignTitle": "캠페인 제목",
+      "campaignYear": "연도",
+      "campaignStatus": "상태",
+      "createCampaign": "캠페인 만들기",
+      "editCampaign": "캠페인 수정",
+      "selectCampaign": "캠페인 선택",
+      "categories": "카테고리",
+      "selectCategory": "카테고리 선택",
+      "nominees": "후보자",
+      "nominee": "후보",
+      "select": "선택",
+      "name": "이름",
+      "description": "설명",
+      "image": "이미지",
+      "imageRequired": "이미지는 필수입니다",
+      "avatar": "아바타",
+      "uploadError": "업로드 오류",
+      "kind": "유형",
+      "user": "사용자",
+      "clan": "클랜",
+      "clanMembers": "클랜 멤버",
+      "date": "날짜",
+      "created": "생성됨",
+      "createdAt": "생성 날짜",
+      "endsAt": "종료 날짜",
+      "saved": "저장됨",
+      "votes": "투표",
+      "noVotes": "투표 없음",
+      "results": "결과",
+      "position": "위치",
+      "place": "장소",
+      "manualPlaceInvalid": "잘못된 장소 값",
+      "saveError": "순위를 저장하지 못했습니다",
+      "publishError": "결과를 게시하지 못했습니다",
+      "tie": "무승부",
+      "excluded": "제외됨",
+      "excludeVote": "투표 제외",
+      "restoreVote": "투표 복원",
+      "reason": "이유",
+      "nominatedBy": "지명자",
+      "publish": "게시",
+      "publishConfirm": "결과를 게시하시겠습니까?",
+      "publishSuccess": "결과 게시됨",
+      "publishBlockedTie": "게시할 수 없음: 결과에 무승부가 있습니다",
+      "readOnlyAfterPublish": "게시 후 읽기 전용",
+      "additionalSettings": "추가 설정",
+      "optional": "선택 사항",
+      "otherLocales": "다른 언어",
+      "titleLocale": {
+        "ru": "제목 (RU)"
+      },
+      "slugHint": "URL 식별자",
+      "socialLinks": "소셜 링크",
+      "addSocial": "링크 추가",
+      "patchUrl": "패치 URL",
+      "invalidUrl": "잘못된 URL",
+      "finishVoting": "투표 종료",
+      "startVoting": "투표 시작",
+      "resumeVoting": "투표 재개",
+      "replaceImage": "이미지 교체",
+      "uploadImage": "이미지 업로드",
+      "dropImage": "여기에 놓기",
+      "imageHint": "PNG, JPG, WEBP 또는 GIF",
+      "uploadingImage": "이미지 업로드 중...",
+      "manualPlace": "수동 순위",
+      "socialLabel": "라벨",
+      "socialUrl": "URL",
+      "slug": "슬러그",
+      "testCampaign": "테스트 캠페인",
+      "testCampaignHint": "한 해에 여러 캠페인을 만들 수 있습니다. 공개되지 않습니다.",
+      "testBadge": "테스트",
+      "allowSuggestions": "플레이어 추천 허용",
+      "status": "상태",
+      "statusAll": "전체",
+      "statusPending": "대기",
+      "statusApproved": "승인됨",
+      "statusRejected": "거부됨",
+      "approve": "승인",
+      "reject": "거부",
+      "importJson": "JSON 가져오기",
+      "importJsonHint": "base64 아바타가 포함된 JSON을 업로드하세요. 후보자는 slug 또는 제목이 일치하는 카테고리에 추가됩니다.",
+      "importJsonProgress": "{total}개 중 {current}개 가져오는 중",
+      "importJsonSuccess": "가져오기 완료: 생성 {created}, 업데이트 {updated}, 건너뜀 {skipped}, 실패 {failed}",
+      "importJsonError": "JSON을 읽을 수 없습니다",
+      "importJsonEmpty": "JSON에 후보자가 없습니다",
+      "importJsonMissingCategories": "카테고리를 찾을 수 없음: {slugs}"
+    },
+    "hotAuction": {
+      "title": "핫 경매",
+      "subtitle": "라이브 연결 모니터링 및 hot-auction 채널 설정",
+      "enabled": "채널 활성화",
+      "disabled": "채널 비활성화",
+      "limits": "제한",
+      "regionsTitle": "지역 및 접근",
+      "health": {
+        "title": "오류 및 드롭"
+      },
+      "stats": {
+        "connections": "연결",
+        "uniqueUsers": "고유 사용자 {count}명",
+        "channels": "활성 채널",
+        "limit": "한도: {count}",
+        "upstreamRpm": "분당 UNO 요청",
+        "avgLatency": "평균 지연: {ms} ms",
+        "cacheHitRate": "캐시 적중률",
+        "cacheCounts": "{hits} / {misses}",
+        "errors": "업스트림 오류",
+        "dropped": "드롭됨 (backpressure)"
+      },
+      "filters": {
+        "allRegions": "모든 지역"
+      },
+      "config": {
+        "title": "채널 설정",
+        "enabled": "활성화",
+        "auth": "인증 사용자만",
+        "authOn": "예",
+        "authOff": "아니오",
+        "ttl": "TTL, ms",
+        "jitter": "지터",
+        "jitterMin": "지터 최소, ms",
+        "jitterMax": "지터 최대, ms",
+        "maxItems": "연결당 아이템",
+        "maxConnsPerUser": "사용자당 연결",
+        "maxConnections": "총 연결",
+        "maxChannels": "채널 (0 = 무제한)",
+        "allowedItems": "허용할 카탈로그 ID (비워 두면 모두 허용)",
+        "regions": "허용 지역",
+        "regionsPlaceholder": "지역",
+        "updated": "업데이트",
+        "hint": "변경 사항은 즉시 적용되며 채널 폴링이 재시작됩니다",
+        "save": "저장",
+        "reset": "초기화"
+      },
+      "validation": {
+        "ttl": "TTL은 1000~120000 ms 여야 합니다",
+        "jitterMin": "최소 지터는 0 이상이어야 합니다",
+        "jitterMax": "최대 지터는 0 이상이어야 합니다",
+        "jitterRange": "최소 지터는 최대 지터보다 클 수 없습니다",
+        "maxChannels": "채널 제한을 0~100,000 사이로 입력하세요",
+        "allowedItems": "유효한 카탈로그 ID를 최대 1,000개 입력하세요",
+        "maxItems": "아이템 한도는 1~50 이어야 합니다",
+        "regions": "지역을 하나 이상 선택하세요"
+      },
+      "connections": {
+        "topic": "토픽",
+        "region": "지역",
+        "user": "사용자 ID",
+        "id": "ID",
+        "subscriptions": "구독",
+        "connectedAt": "연결 시간",
+        "lastMessage": "마지막 메시지",
+        "messages": "메시지",
+        "empty": "활성 연결이 없습니다",
+        "total": "총 {count}",
+        "kick": "연결 해제",
+        "kickTitle": "연결 해제",
+        "kickDescription": "연결 {id}이(가) 코드 4403으로 닫힙니다.",
+        "kickReason": "사유 (감사 로그)",
+        "kickReasonPlaceholder": "예: 의심스러운 활동",
+        "cancel": "취소"
+      },
+      "toast": {
+        "saved": "설정이 저장되었습니다",
+        "kicked": "연결이 해제되었습니다",
+        "error": "작업을 완료할 수 없습니다"
+      },
+      "unavailable": {
+        "forbidden": "라이브 연결에 접근할 수 없습니다",
+        "backend": "hot-auction 엔드포인트가 응답하지 않습니다 — 백엔드가 업데이트되었는지 확인하세요"
+      }
     }
   },
   "test": {
@@ -1960,6 +2752,10 @@
     "metaDescription": "StalHub 커뮤니티 공개 게시글",
     "byAuthor": "{author}님의 게시글",
     "notFound": "게시글을 찾을 수 없습니다",
+    "toc": {
+      "title": "목차",
+      "collapse": "접기"
+    },
     "comments": {
       "title": "댓글 ({count})",
       "placeholder": "댓글 작성...",
@@ -2086,7 +2882,10 @@
         "desc": "현재 클랜이 동결되어 관리 기능을 사용할 수 없습니다.\n액세스를 얻으려면 아래 버튼을 누르세요.",
         "activate": "활성화",
         "titleMember": "클랜 <span>[{tag}] {name}</span>이(가) 동결되었습니다",
-        "descMember": "현재 클랜이 동결되어 관리 기능을 사용할 수 없습니다."
+        "descMember": "현재 클랜이 동결되어 관리 기능을 사용할 수 없습니다.\n리더만 클랜 동결을 해제할 수 있습니다 — 리더에게 «활성화»를 눌러 달라고 요청하세요.",
+        "demoBadge": "데모",
+        "demoTitle": "클랜 분석 화면 미리보기",
+        "demoDesc": "아래는 동일한 분석 UI를 무작위 데이터로 보여주는 미리보기입니다."
       }
     },
     "dashboard": {
@@ -2177,7 +2976,7 @@
       "noBuilds": "빌드 없음",
       "search": "검색",
       "noSquadsHere": "이 맵에는 아직 분대가 없습니다",
-      "createFirstHint": "«분대 생성»을 눌러 첫 분대를 만들어 보세요",
+      "createFirstHint": "«분대 만들기»나 아래 빈 카드를 누르세요",
       "png": {
         "previewTitle": "분대 미리보기",
         "title": "분대 · {map}",
@@ -2201,8 +3000,31 @@
         "moveError": "참가자를 이동하지 못했습니다",
         "pngError": "이미지를 저장하지 못했습니다",
         "pngCopied": "이미지가 복사되었습니다",
-        "copyError": "복사하지 못했습니다"
-      }
+        "copyError": "복사하지 못했습니다",
+        "renameError": "이름 변경 실패"
+      },
+      "autoName": "분대 {n}",
+      "quickCreateTitle": "이 맵에 분대 만들기",
+      "roster": {
+        "title": "멤버",
+        "search": "닉네임 검색",
+        "empty": "멤버 없음",
+        "pickHint": "빈 슬롯을 클릭한 뒤 왼쪽에서 멤버를 선택하세요",
+        "targetSet": "슬롯 {slot} · {squad}",
+        "absent": "오늘 불참",
+        "kdHint": "킬: {kills} · 데스: {deaths} · 게임: {games}"
+      },
+      "squadCount": "분대: {count} / {max}",
+      "squadCountHint": "이 맵의 분대",
+      "newSquad": "새 분대",
+      "squadSlot": "슬롯 {n} / {max}",
+      "freeSlot": "빈 슬롯",
+      "bench": {
+        "title": "대기 멤버",
+        "empty": "벤치가 비어 있음 — 전원 분대 배치됨"
+      },
+      "renameTitle": "분대 이름 변경",
+      "pickTargetTitle": "{name} 장비 — 분대 선택"
     },
     "sessions": {
       "title": "클랜전",
@@ -2235,6 +3057,7 @@
       "screenshotLabel": "스크린샷",
       "fileSelected": "선택됨: {name}",
       "selectFile": "파일 선택",
+      "fullscreenHint": "결과 표만이 아닌 전체 화면 스크린샷을 올려주세요",
       "screenshotId": "스크린샷 #{id}",
       "toasts": {
         "retrySuccess": "분석이 다시 시작되었습니다",
@@ -2486,6 +3309,16 @@
     "attendance": {
       "title": "출석",
       "member": "멤버",
+      "weekdaysFilter": "요일",
+      "weekday": {
+        "0": "일",
+        "1": "월",
+        "2": "화",
+        "3": "수",
+        "4": "목",
+        "5": "금",
+        "6": "토"
+      },
       "empty": "이번 달에 분석된 이벤트가 없습니다",
       "status": {
         "PRESENT": "참석",
@@ -2498,6 +3331,10 @@
         "BRAWL": "Потасовка",
         "BASE_CAPTURE": "Захват базы"
       }
+    },
+    "memberCard": {
+      "noGear": "장비 데이터 없음",
+      "editGear": "장비 편집"
     }
   },
   "me": {
@@ -2657,6 +3494,17 @@
       "bannerModeImage": "이미지",
       "bannerTypeBackground": "배경",
       "bannerTypeHeader": "헤더",
+      "profileMusic": "프로필 음악",
+      "profileMusicDesc": "트랙 링크를 추가하거나(사운드클라우드/유튜브/스포티파이는 제목, 아티스트, 커버가 자동으로 채워짐) 직접 파일을 업로드하세요.",
+      "musicUrl": "트랙 URL",
+      "musicTitle": "트랙 제목",
+      "musicArtist": "아티스트",
+      "musicCover": "커버",
+      "musicSave": "음악 저장",
+      "musicUploadTitle": "직접 파일 업로드",
+      "musicUploadDesc": "MP3/WAV/OGG/M4A/FLAC, 최대 8MB — 파일이 프로필 페이지에서 바로 재생됩니다.",
+      "musicUploadButton": "파일 선택",
+      "musicRemoveButton": "파일 삭제",
       "linkAccounts": "계정 연결",
       "sessions": "세션",
       "endAll": "모두 종료",
@@ -2689,6 +3537,10 @@
       "toastLayoutSaved": "배치 설정이 업데이트되었습니다",
       "toastLayoutSaveError": "배치 저장 중 오류",
       "toastBannerUploaded": "배너가 업로드되었습니다",
+      "toastMusicUploaded": "음악이 업로드되었습니다",
+      "toastMusicUploadError": "오디오 업로드에 실패했습니다",
+      "toastMusicRemoved": "음악이 삭제되었습니다",
+      "toastMusicRemoveError": "음악 삭제에 실패했습니다",
       "toastBannerUploadError": "배너 업로드 중 오류",
       "toastLoadoutSaved": "장비가 저장되었습니다",
       "toastLoadoutSaveError": "장비 저장 중 오류",
@@ -2900,7 +3752,60 @@
     "compare": "비교",
     "compareStop": "비교 종료"
   },
+  "buildSync": {
+    "title": "빌드",
+    "open": "빌드 열기",
+    "current": "열림",
+    "delete": "빌드 삭제",
+    "enable": "클라우드에 동기화",
+    "cancel": "동기화 취소",
+    "linked": "동기화됨",
+    "limit": "클라우드: {limit}개 중 {count}개",
+    "limitReached": "클라우드 빌드 한도에 도달했습니다",
+    "conflictHint": "다른 기기에서 일부 빌드가 변경되었습니다. 유지할 버전을 선택하세요.",
+    "keepLocal": "로컬 사본 유지",
+    "takeCloud": "클라우드 사본 사용",
+    "restoreCloud": "로컬 사본 다시 업로드",
+    "unlinkKeepLocal": "로컬 사본만 유지",
+    "error": "빌드를 동기화하지 못했습니다",
+    "retry": "다시 시도",
+    "cloudOnly": "클라우드에만 있음",
+    "cloudOnlyHint": "이 기기에는 아직 없음",
+    "download": "이 기기로 다운로드",
+    "emptyLocal": "저장된 빌드가 없습니다",
+    "loginHint": "로그인하면 기기 간에 빌드를 동기화할 수 있습니다",
+    "unsavedDraft": "현재 빌드는 아직 저장되지 않았습니다"
+  },
   "items": {
+    "catalog": {
+      "title": "아이템",
+      "categoryHint": "카테고리를 선택해 원하는 아이템을 찾으세요",
+      "chooseItem": "카테고리에서 아이템을 선택하세요",
+      "backToCategories": "모든 카테고리",
+      "error": "아이템 카탈로그를 불러오지 못했습니다",
+      "retry": "다시 시도",
+      "itemsCount": "개",
+      "search": "모든 아이템 검색",
+      "empty": "결과가 없습니다",
+      "categories": {
+        "weapon": "무기",
+        "armor": "방어구",
+        "attachment": "부착물",
+        "artefact": "아티팩트",
+        "supply": "소모품",
+        "bullet": "탄약",
+        "grenade": "수류탄",
+        "containers": "컨테이너",
+        "backpacks": "백팩",
+        "weapon_modules": "무기 모듈",
+        "medicine": "의약품",
+        "device": "장치",
+        "misc": "잡화",
+        "custom": "커스텀",
+        "other": "기타"
+      },
+      "searchResults": "검색 결과"
+    },
     "auction": {
       "history": "판매 기록",
       "current": "현재 매물",
@@ -2916,17 +3821,93 @@
       "charts": "그래프",
       "sort": "정렬",
       "sort_default": "기본",
+      "sort_newest": "최신순",
       "sort_price": "가격",
       "sort_rarity": "희귀도",
+      "sort_direction": "정렬 방향",
+      "sort_asc": "오름차순",
+      "sort_desc": "내림차순",
       "range_from": "부터",
       "range_to": "까지",
       "autoRefresh": "자동 새로고침",
+      "autoRefreshEvery": "{interval}마다 갱신",
+      "autoRefreshOff": "업데이트 일시 중지됨",
+      "updateMode": "업데이트 소스",
+      "updateModeWs": "Live (WS)",
+      "updateModeRest": "일반",
+      "updateModeHint": "live 채널(WS)과 일반 요청 간 전환",
       "refreshNow": "지금 새로고침",
       "secondsShort": "초",
       "nextRefresh": "{sec}초 후",
       "lastUpdate": "업데이트: {time}",
       "minutesShort": "분",
-      "intervalHint": "10초 – 5분"
+      "intervalHint": "10초 – 5분",
+      "loadMore": "더 불러오기",
+      "live": {
+        "title": "Live",
+        "fresh": "데이터 최신",
+        "aging": "데이터 지연 중",
+        "stale": "데이터 만료",
+        "unknown": "데이터 대기 중",
+        "reconnecting": "재연결 중…",
+        "age": "{sec}초 전",
+        "next": "{sec}초 후 갱신",
+        "limitExceeded": "라이브 구독 한도: 연결당 {count}개 아이템",
+        "upstreamError": "UNO 경매를 일시적으로 사용할 수 없습니다 — 일반 경매 데이터를 표시합니다",
+        "upstreamStale": "마지막 라이브 데이터가 오래되었을 수 있습니다",
+        "autoRefresh": "라이브 갱신",
+        "autoRefreshHint": "라이브 채널에서 데이터가 자동으로 전송됩니다",
+        "tooltip": {
+          "title": "/ws 라이브 경매",
+          "ttl": "서버가 {sec}초마다 데이터를 갱신합니다",
+          "observed": "관측 시각: {time}",
+          "limit": "연결당 아이템 한도: {count}"
+        }
+      },
+      "title": "경매",
+      "cta": "현재 경매 물품, 판매 기록 및 가격 차트",
+      "open": "경매 보기",
+      "openItem": "아이템 보기",
+      "summary": {
+        "currentLots": "현재 물품",
+        "minCurrent": "최저 입찰",
+        "minBuyout": "최저 즉시 구매",
+        "lastSale": "최근 판매"
+      }
+    },
+    "comparison": {
+      "button": "비교",
+      "title": "아이템 비교",
+      "pickHint": "같은 최상위 카테고리의 아이템만 선택할 수 있습니다",
+      "change": "변경",
+      "retry": "다시 시도",
+      "catalogLoading": "아이템 목록을 불러오는 중...",
+      "catalogError": "아이템 목록을 불러오지 못했습니다",
+      "catalogEmpty": "비교할 같은 카테고리의 아이템이 없습니다",
+      "noResults": "검색 결과가 없습니다",
+      "itemError": "아이템을 불러오지 못했습니다",
+      "categoryMismatch": "이 아이템은 비교할 수 없습니다: 카테고리가 일치하지 않습니다",
+      "sharpeningNote": "강화는 선택한 모든 아이템에 적용됩니다. 부착물은 포함되지 않습니다.",
+      "statsTitle": "능력치",
+      "statsCount": "능력치: {count}",
+      "addItem": "아이템 선택",
+      "removeItem": "아이템 제거",
+      "openItem": "아이템 열기",
+      "clear": "초기화",
+      "pickSearch": "이름으로 검색",
+      "pickItem": "아이템 선택",
+      "onlyDifferences": "차이만 표시",
+      "differences": "차이: {count}",
+      "selectFirst": "첫 번째 아이템을 선택하세요",
+      "selectSecond": "비교할 아이템을 더 추가하세요",
+      "noStats": "비교할 능력치를 찾을 수 없습니다",
+      "noDifferences": "모든 능력치가 일치합니다",
+      "slotLabel": "아이템 {index}",
+      "deltaHint": "다른 아이템과의 차이",
+      "better": "더 좋음",
+      "worse": "더 나쁨",
+      "best": "최고",
+      "worst": "최저"
     }
   },
   "users": {
@@ -3050,7 +4031,16 @@
     "sort": "정렬",
     "sort_newest": "최신순",
     "sort_stars": "별점순",
-    "sort_price": "가격순"
+    "sort_price": "가격순",
+    "sort_armor": "방어구 ↑",
+    "sort_container": "컨테이너 ↑",
+    "sort_quality": "품질 ↑",
+    "filter_armor": "방어구",
+    "filter_container": "컨테이너",
+    "filter_arts": "아티팩트",
+    "quality": "품질",
+    "qualityFrom": "최소",
+    "qualityTo": "최대"
   },
   "toolsList": {
     "title": "도구",
@@ -3667,6 +4657,626 @@
       "preview": "미리보기"
     },
     "back": "전체 글"
+  },
+  "uno": {
+    "eyebrow": "UNO · public leaderboard",
+    "title": "UNO clans",
+    "description": "A public clan ranking with aggregated mode and map analytics — no personal data.",
+    "sectionNav": "UNO sections",
+    "nav": {
+      "calendar": "Calendar",
+      "grids": "Grids",
+      "seasons": "Seasons"
+    },
+    "modes": {
+      "brawl": "Brawl",
+      "tournament": "Tournament",
+      "baseCapture": "Base capture"
+    },
+    "calendar": {
+      "eyebrow": "UNO · calendar",
+      "title": "UNO calendar",
+      "description": "A safe view of days and modes without player lists.",
+      "empty": "No calendar data for the selected period.",
+      "dayNumber": "Day number",
+      "days": "{count, plural, one {day} other {days}}",
+      "gridsCount": "Grids"
+    },
+    "grids": {
+      "eyebrow": "UNO · tournament grids",
+      "title": "Tournament grids",
+      "description": "Read-only grid summaries and aggregated metadata only.",
+      "modeTitle": "Grids",
+      "empty": "No grids for the selected period.",
+      "total": "Total grids",
+      "date": "Date",
+      "time": "Time",
+      "number": "Number",
+      "groups": "Groups",
+      "detail": {
+        "back": "Back to grids",
+        "fullscreen": "Fullscreen",
+        "groupsTitle": "Grids",
+        "gridNumber": "Grid #{number}",
+        "group": "Grid",
+        "numberShort": "#{number}",
+        "place": "Place",
+        "rank": "Rank",
+        "clan": "Clan",
+        "score": "Score",
+        "result": "Result",
+        "wins": "Wins",
+        "losses": "Losses",
+        "share": "Share",
+        "sleeves": "Sleeves",
+        "coverageComplete": "All grids loaded",
+        "coverageIncomplete": "Loaded {downloaded} of {expected}",
+        "noClans": "No clans found",
+        "noBracket": "Grid layout is unavailable",
+        "stage": "Stage",
+        "rating": "Rating",
+        "missingCards": "Missing cards",
+        "tier": "Tier",
+        "winner": "Winner",
+        "clansTitle": "Grid clans",
+        "upper": "Upper",
+        "lower": "Lower",
+        "status": {
+          "completed": "Completed",
+          "live": "Live"
+        }
+      },
+      "maps": {
+        "smallBerdovka": "Small Berdovka",
+        "smallBerdovka2": "Small Berdovka 2",
+        "khvoiny": "Khvoiny",
+        "nizina": "Nizina",
+        "rozaVetrov": "Roza Vetrov",
+        "kvartaly": "Kvartaly"
+      }
+    },
+    "search": "Search clans",
+    "retry": "Try again",
+    "back": "Back",
+    "unknown": "Not available",
+    "stats": {
+      "clans": "Ranked clans",
+      "visible": "Visible",
+      "updated": "Updated",
+      "rating": "Rating",
+      "rank": "Rank",
+      "winRate": "Win rate",
+      "matches": "Matches",
+      "score": "Score"
+    },
+    "filters": {
+      "region": "Region",
+      "sort": "Sort by",
+      "all": "All regions",
+      "allFactions": "모든 세력",
+      "rating": "Rating",
+      "rank": "Rank",
+      "wins": "Wins",
+      "faction": "Faction",
+      "from": "From",
+      "to": "To",
+      "date": "Date",
+      "mode": "Mode",
+      "allModes": "All modes",
+      "season": "Season",
+      "seasonPlaceholder": "For example, season-1",
+      "timezone": "Timezone",
+      "timezonePlaceholder": "For example, Europe/Moscow",
+      "apply": "Apply"
+    },
+    "table": {
+      "rank": "Rank",
+      "clan": "Clan",
+      "rating": "Rating",
+      "winRate": "Win rate",
+      "matches": "Matches",
+      "faction": "Faction",
+      "tier": "티어",
+      "members": "Members"
+    },
+    "empty": {
+      "title": "No data yet",
+      "description": "Public UNO results are not available yet.",
+      "filtered": "No clans match these filters.",
+      "section": "There is no aggregated data for this view."
+    },
+    "error": {
+      "title": "UNO is temporarily unavailable",
+      "description": "Public results could not be loaded. Try again later."
+    },
+    "analytics": {
+      "modes": "By mode",
+      "maps": "By map"
+    },
+    "clan": {
+      "empty": "The clan was not found or its public data is unavailable.",
+      "history": {
+        "title": "경기 기록",
+        "description": "모든 경기의 결과, 상대 및 클랜 보상입니다.",
+        "allModes": "모든 모드",
+        "allMaps": "모든 맵",
+        "allResults": "모든 결과",
+        "win": "승리",
+        "loss": "패배",
+        "matches": "경기",
+        "winsLosses": "승리 / 패배",
+        "sleeves": "탄피",
+        "clanMoney": "클랜 자금",
+        "clanInfluence": "영향력",
+        "date": "날짜",
+        "mode": "모드",
+        "map": "맵",
+        "opponents": "상대",
+        "score": "점수",
+        "result": "결과",
+        "stage": "단계",
+        "bye": "상대 없음",
+        "empty": "아직 경기 기록이 없습니다.",
+        "byModes": "모드별",
+        "byMaps": "맵별",
+        "shownOf": "{total}개 중 {shown}개 표시"
+      }
+    },
+    "compare": {
+      "title": "Compare clans",
+      "description": "Enter two clan IDs to compare public aggregated metrics only.",
+      "leftLabel": "First clan ID",
+      "rightLabel": "Second clan ID",
+      "idPlaceholder": "For example, clan-01",
+      "run": "Compare",
+      "hint": "Add two clan IDs above or open this page with left and right query parameters.",
+      "empty": "A comparison is not available for these clans.",
+      "open": "Compare this clan",
+      "openClan": "Open clan",
+      "metric": "Metric",
+      "aggregateTitle": "Head-to-head totals",
+      "aggregateDescription": "Aggregated values returned by UNO for this clan pair.",
+      "metrics": {
+        "rating": "Rating",
+        "position": "Position",
+        "influence": "Influence",
+        "levelRaw": "Level",
+        "memberLimit": "Member limit",
+        "memberCount": "Members",
+        "fights": "Fights",
+        "wins": "Wins",
+        "losses": "Losses",
+        "win_rate": "Win rate",
+        "grids": "Grids",
+        "grids_won": "Grids won",
+        "best_client_place": "Best client place",
+        "average_client_place": "Average client place",
+        "monthly_grids": "Monthly grids"
+      }
+    },
+    "seasons": {
+      "title": "UNO seasons",
+      "description": "Current and archived periods of the public ranking.",
+      "empty": "No seasons found.",
+      "current": "Current",
+      "leaderboard": "상위 클랜",
+      "tiers": "티어 목록",
+      "tiersDescription": "공식 클랜 랭크를 기반으로 자동 생성된 시즌 티어 목록입니다.",
+      "tiersEmpty": "이 시즌의 티어 데이터가 없습니다.",
+      "tiersSelect": "티어 목록을 보려면 시즌을 선택하세요.",
+      "totalClans": "{count, plural, other {#개 클랜}}",
+      "downloadPng": "PNG 다운로드",
+      "pngTitle": "PNG 미리보기",
+      "pngAlt": "UNO 시즌 티어 목록",
+      "pngClose": "닫기",
+      "pngCopy": "복사",
+      "pngDownload": "다운로드",
+      "pngCopied": "이미지가 복사되었습니다",
+      "pngError": "PNG 내보내기에 실패했습니다",
+      "copyError": "이미지 복사에 실패했습니다",
+      "starts": "Starts",
+      "ends": "Ends",
+      "periodValues": "period values",
+      "interSeason": {
+        "title": "Off-season"
+      },
+      "november2023": {
+        "title": "November 2023"
+      },
+      "december2023": {
+        "title": "December 2023"
+      },
+      "january2024": {
+        "title": "January 2024"
+      },
+      "february2024": {
+        "title": "February 2024"
+      },
+      "march2024": {
+        "title": "March 2024"
+      },
+      "april2024": {
+        "title": "April 2024"
+      },
+      "may2024": {
+        "title": "May 2024"
+      },
+      "june2024": {
+        "title": "June"
+      },
+      "july-august2024": {
+        "title": "July-August"
+      },
+      "september-november2024": {
+        "title": "September-November"
+      },
+      "december-january2024": {
+        "title": "December-January"
+      },
+      "february-march2025": {
+        "title": "February-March '25"
+      },
+      "cw_chill_0": {
+        "title": "Off-season"
+      },
+      "april-may2025": {
+        "title": "April-May '25"
+      },
+      "may-june2025": {
+        "title": "May-June '25"
+      },
+      "july-august2025": {
+        "title": "July-August '25"
+      },
+      "cw_chill_1": {
+        "title": "Off-season"
+      },
+      "spring2025": {
+        "title": "Spring 2025"
+      },
+      "summer2025": {
+        "title": "Summer 2025"
+      },
+      "september2025": {
+        "title": "September 2025"
+      },
+      "october2025": {
+        "title": "October 2025"
+      },
+      "november2025": {
+        "title": "November 2025"
+      },
+      "december2025": {
+        "title": "December 2025"
+      },
+      "january2026": {
+        "title": "January 2026"
+      },
+      "february2026": {
+        "title": "February 2026"
+      },
+      "april2026": {
+        "title": "April 2026"
+      },
+      "may2026": {
+        "title": "May 2026"
+      },
+      "july2026": {
+        "title": "July 2026"
+      },
+      "august2026": {
+        "title": "August 2026"
+      },
+      "september2026": {
+        "title": "September 2026"
+      },
+      "november2026": {
+        "title": "November 2026"
+      },
+      "january2027": {
+        "title": "January 2027"
+      },
+      "february2027": {
+        "title": "February 2027"
+      }
+    }
+  },
+  "feed": {
+    "kicker": "공개 피드",
+    "title": "새 빌드와 티어 리스트",
+    "description": "열어 보고 저장하고 함께 이야기할 커뮤니티 작업입니다.",
+    "composer": {
+      "login": "게시글을 작성하려면 로그인하세요"
+    },
+    "filters": {
+      "title": "필터",
+      "label": "표시",
+      "build": "빌드",
+      "tier_list": "티어 리스트",
+      "post": "게시글",
+      "eforum": "포럼",
+      "art": "아트"
+    },
+    "sort": {
+      "label": "정렬",
+      "new": "최신",
+      "top": "인기"
+    },
+    "types": {
+      "build": "빌드",
+      "tier_list": "티어 리스트",
+      "post": "게시글",
+      "art": "아트"
+    },
+    "share": "공유",
+    "copyLink": "링크 복사",
+    "buildPreview": "빌드 미리보기",
+    "empty": "아직 아무것도 없습니다.",
+    "error": "피드를 불러오지 못했습니다.",
+    "comments": {
+      "title": "댓글 ({count})",
+      "placeholder": "댓글을 작성하세요…",
+      "empty": "아직 댓글이 없습니다.",
+      "reply": "답글",
+      "deleteTitle": "이 댓글을 삭제할까요?",
+      "cancel": "취소",
+      "deleteConfirm": "삭제",
+      "toast": {
+        "added": "댓글이 추가되었습니다",
+        "addError": "댓글을 추가하지 못했습니다",
+        "deleted": "댓글이 삭제되었습니다",
+        "deleteError": "댓글을 삭제하지 못했습니다"
+      }
+    },
+    "postUntitled": "제목 없는 게시글",
+    "artUntitled": "제목 없는 아트",
+    "contentLabel": "게시글 내용",
+    "preview": "미리보기",
+    "rendering": "렌더링 중…",
+    "attach": {
+      "image": "이미지",
+      "uploading": "업로드 중…",
+      "remove": "삭제",
+      "uploadError": "이미지를 업로드하지 못했습니다",
+      "attachments": "콘텐츠 첨부",
+      "builds": "빌드",
+      "tierLists": "티어 리스트",
+      "search": "검색"
+    },
+    "hide": {
+      "hide": "피드에서 숨기기",
+      "show": "피드에 표시",
+      "hideSuccess": "피드에서 숨겼습니다",
+      "showSuccess": "피드에 다시 표시했습니다"
+    },
+    "sources": {
+      "USER": "사용자",
+      "TG": "Telegram",
+      "YOUTUBE": "YouTube",
+      "EFORUM": "EForum"
+    },
+    "attachments": {
+      "build": "빌드",
+      "tier_list": "티어리스트"
+    },
+    "copied": "복사됨",
+    "noTypes": "콘텐츠 유형을 하나 이상 선택하세요.",
+    "categories": {
+      "label": "소스 카테고리",
+      "placeholder": "모든 소스",
+      "search": "카테고리 검색",
+      "empty": "카테고리를 찾을 수 없습니다"
+    }
+  },
+  "post": {
+    "write": "게시글 작성",
+    "createTitle": "새 게시글",
+    "editTitle": "게시글 수정",
+    "titlePlaceholder": "제목 (선택 사항)",
+    "contentPlaceholder": "무엇을 공유하고 싶나요?",
+    "publish": "게시",
+    "save": "저장",
+    "cancel": "취소",
+    "edit": "수정",
+    "delete": "삭제",
+    "actions": "추가 작업",
+    "deleteConfirm": "이 게시글을 삭제할까요?",
+    "untitled": "제목 없는 게시글",
+    "contentLabel": "게시글 내용",
+    "preview": "미리보기",
+    "rendering": "렌더링 중…",
+    "attach": {
+      "image": "이미지",
+      "uploading": "업로드 중…",
+      "remove": "삭제",
+      "uploadError": "이미지를 업로드하지 못했습니다",
+      "attachments": "콘텐츠 첨부",
+      "builds": "빌드",
+      "tierLists": "티어 리스트",
+      "search": "검색"
+    },
+    "poll": {
+      "add": "투표 추가",
+      "question": "투표 질문",
+      "single": "단일 선택",
+      "multiple": "복수 선택",
+      "option": "옵션 {number}",
+      "addOption": "옵션 추가",
+      "votes": "투표 수: {count}",
+      "vote": "투표",
+      "retract": "투표 취소"
+    },
+    "repost": {
+      "title": "리포스트",
+      "placeholder": "댓글 추가 (선택 사항)",
+      "action": "리포스트",
+      "toast": "리포스트가 게시되었습니다",
+      "error": "리포스트하지 못했습니다"
+    },
+    "toast": {
+      "created": "게시글이 게시되었습니다",
+      "createError": "게시글을 게시하지 못했습니다",
+      "updated": "게시글이 수정되었습니다",
+      "updateError": "게시글을 수정하지 못했습니다",
+      "deleted": "게시글이 삭제되었습니다",
+      "deleteError": "게시글을 삭제하지 못했습니다"
+    },
+    "editedBy": "@{username}이(가) 수정함"
+  },
+  "awards": {
+    "alreadyVoted": "이 카테고리에서 이미 투표했습니다",
+    "backToCategories": "후보 목록으로",
+    "authRequired": "투표하려면 로그인하세요",
+    "categories": "카테고리",
+    "categoriesCount": "카테고리",
+    "chooseCategory": "카테고리 선택",
+    "heroTagline": "올해의 최고 플레이어, 클랜 및 성과",
+    "heroTitle": "어워드",
+    "loadError": "어워드 데이터를 불러오지 못했습니다",
+    "loading": "로딩 중...",
+    "nominateClan": {
+      "ambiguous": "여러 클랜이 발견되었습니다. 더 구체적으로 입력하세요",
+      "cancel": "취소",
+      "capExceeded": "이 카테고리의 후보 한도에 도달했습니다",
+      "cooldown": "다시 지명하기 전에 기다려주세요",
+      "nominated": "클랜 지명됨",
+      "notFound": "클랜을 찾을 수 없습니다",
+      "placeholder": "클랜 태그 입력",
+      "search": "클랜 찾기",
+      "submit": "지명하기",
+      "title": "클랜 지명",
+      "tooMany": "한 사용자의 지명이 너무 많습니다",
+      "memberCount": "{count, plural, other {#명}}"
+    },
+    "notExbo": "EXBO 회원만 투표할 수 있습니다",
+    "noVote": "투표 없음",
+    "otherCategories": "다른 카테고리",
+    "participants": "참가자",
+    "pngCopied": "이미지 복사됨",
+    "pngCopyError": "복사 오류",
+    "results": {
+      "categoriesTitle": "카테고리별 결과",
+      "resultsTagline": "투표 결과",
+      "resultsTitle": "결과",
+      "title": "결과",
+      "winner": "우승자",
+      "votes": "{count, plural, other {#표}}",
+      "noWinner": "우승자 없음",
+      "topThree": "톱 3",
+      "tie": "무승부",
+      "showMore": "전체 보기",
+      "showLess": "접기",
+      "otherPlaces": "기타 순위",
+      "place": "{place}위",
+      "open": "열기",
+      "ceremony": "시상식",
+      "selectStart": "시작할 카테고리를 선택하세요",
+      "startFromLast": "마지막 순위부터 시작합니다",
+      "topThreeShuffled": "톱 3 무작위 순서",
+      "overall": "전체 결과",
+      "next": "다음",
+      "back": "뒤로",
+      "finish": "완료",
+      "progress": "{current} / {total}",
+      "watch": "결과 보기",
+      "images": "결과 이미지",
+      "imageCategory": "카테고리 결과",
+      "imageOverall": "전체 결과",
+      "generateImage": "이미지 생성"
+    },
+    "sharePng": "이미지 공유",
+    "vote": "투표",
+    "voteAccepted": "투표가 접수되었습니다",
+    "voteConfirm": "투표 확인",
+    "voteFor": "투표 대상",
+    "nextCategory": "다음 카테고리로 이동할까요?",
+    "stay": "머무르기",
+    "goToNext": "이동",
+    "voteUnavailable": "투표를 사용할 수 없습니다",
+    "yourVote": "당신의 투표",
+    "status": {
+      "draft": "초안",
+      "voting": "투표 중",
+      "ended": "종료됨",
+      "published": "게시됨"
+    },
+    "kind": {
+      "user": "최고의 플레이어",
+      "clan": "최고의 클랜",
+      "nominees": "후보",
+      "updates": "업데이트",
+      "player": "최고의 플레이어",
+      "weapon": "올해의 메타"
+    },
+    "voteForKind": {
+      "user": "플레이어에게 투표",
+      "clan": "클랜에게 투표",
+      "nominees": "후보에게 투표하세요",
+      "updates": "업데이트에 투표하세요",
+      "player": "플레이어에게 투표",
+      "weapon": "무기에 투표하세요"
+    },
+    "countdown": {
+      "label": "투표 종료까지",
+      "days": "일",
+      "hours": "시",
+      "minutes": "분",
+      "seconds": "초"
+    },
+    "selected": "선택됨",
+    "select": "선택",
+    "empty": "아직 후보가 없습니다",
+    "pngError": "이미지를 생성하지 못했습니다",
+    "player": {
+      "searchLabel": "닉네임으로 플레이어 찾기",
+      "searchPlaceholder": "닉네임 입력",
+      "searchEmpty": "플레이어를 찾지 못했습니다. 게임에 존재하는 닉네임인지 확인하세요.",
+      "searchHint": "최소 2자 이상 입력하세요",
+      "searchError": "검색에 실패했습니다",
+      "topTitle": "투표 현황",
+      "topDescription": "순서는 무작위입니다. 결과 공개 전까지 순위와 투표 수는 숨겨집니다",
+      "alreadyVoted": "이미 투표했습니다",
+      "invalidPlayerName": "잘못된 닉네임",
+      "notFound": "플레이어를 찾지 못했습니다",
+      "capExceeded": "카테고리 후보 한도에 도달했습니다",
+      "openProfile": "프로필 열기",
+      "voted": "플레이어 투표가 접수되었습니다",
+      "voteUnavailable": "플레이어에게 투표하지 못했습니다"
+    },
+    "suggestNominee": {
+      "title": "후보 추천하기",
+      "hint": "후보를 추천하세요 — 관리자 검토 후 표시됩니다.",
+      "name": "이름 또는 제목",
+      "description": "설명 (선택)",
+      "descriptionPlaceholder": "이 후보가 왜 자격이 있나요?",
+      "links": "링크",
+      "addLink": "링크 추가",
+      "linkLabel": "이름",
+      "linkUrl": "링크",
+      "submit": "보내기",
+      "cancel": "취소",
+      "submitted": "검토를 위해 제출되었습니다",
+      "alreadyExists": "이미 있는 후보입니다",
+      "tooMany": "요청이 너무 많습니다",
+      "cooldown": "다음 요청까지 {seconds}초 기다려 주세요",
+      "capExceeded": "카테고리의 후보 한도에 도달했습니다",
+      "invalidUrl": "잘못된 링크입니다"
+    },
+    "suggestWeapon": {
+      "title": "무기 추천하기",
+      "hint": "게임 카탈로그에서 무기를 선택하세요. UNO 아이템은 사용할 수 없습니다.",
+      "placeholder": "무기 이름을 입력하세요",
+      "searching": "검색 중...",
+      "empty": "무기를 찾을 수 없습니다",
+      "submitted": "무기가 검토를 위해 제출되었습니다",
+      "alreadyExists": "이 무기는 이미 추천되었습니다",
+      "tooMany": "요청이 너무 많습니다",
+      "cooldown": "다음 요청까지 {seconds}초 기다려 주세요",
+      "capExceeded": "카테고리의 후보 한도에 도달했습니다",
+      "notFound": "무기를 찾을 수 없습니다",
+      "submit": "추천",
+      "cancel": "취소"
+    }
   },
   "trading": {
     "addPriceItem": "아이템 추가",

@@ -4,34 +4,22 @@ import Image from 'next/image'
 import { useLocale } from 'next-intl'
 import type React from 'react'
 import { HoverCard } from '@/components/ui/HoverCard'
-import type {
-	AddStatBlock,
-	ElementListBlock,
-	Item,
-	Locale,
-} from '@/types/item.type'
+import { getItemIcon } from '@/lib/itemIcon'
+import type { Item, Locale } from '@/types/item.type'
 import { type InfoColor, infoColorMap } from '@/types/item.type'
 import { TIER_RANK_COLORS, type TierRank } from '@/types/tier-list.type'
-import { messageToString } from '@/utils/itemUtils'
+import { collectListBlocks, messageToString } from '@/utils/itemUtils'
 import { ListBlock } from '@/views/items/components/blocks'
 import { formatTierTtk } from '../utils/tier-ttk'
 
 function getIconUrl(item: Item) {
-	return `https://cdn.stalhub.dev/db/icons/${item.category}/${item.id}.png`
-}
-
-const isStatList = (b: unknown): b is AddStatBlock | ElementListBlock => {
-	if (!b || typeof b !== 'object') return false
-	const block = b as { type?: string; elements?: unknown[] }
-	return (
-		(block.type === 'list' || block.type === 'addStat') &&
-		Array.isArray(block.elements) &&
-		(block.elements?.length ?? 0) > 0
-	)
+	return `https://cdn.stalhub.dev/db${getItemIcon(item)}`
 }
 
 function ItemStats({ item, locale }: { item: Item; locale: Locale }) {
-	const statBlocks = item.infoBlocks.filter(isStatList)
+	const statBlocks = collectListBlocks(item.infoBlocks).filter(
+		(b) => Array.isArray(b.elements) && b.elements.length > 0
+	)
 
 	return (
 		<div className="max-h-72 space-y-1.5 overflow-y-auto pr-1">
@@ -85,7 +73,7 @@ export function ItemHoverCard({
 						width={32}
 					/>
 					<span
-						className={`truncate font-mono font-semibold text-sm`}
+						className={`truncate font-mono text-sm font-semibold`}
 						style={{ color: infoColorMap[item.color as InfoColor] }}
 					>
 						{name}
@@ -93,22 +81,22 @@ export function ItemHoverCard({
 				</div>
 
 				{ttk !== undefined && (
-					<div className="flex items-center justify-between rounded-md border border-primary/20 bg-primary/5 px-2 py-1 text-xs">
-						<span className="font-semibold text-foreground">
+					<div className="border-primary/20 bg-primary/5 flex items-center justify-between rounded-md border px-2 py-1 text-xs">
+						<span className="text-foreground font-semibold">
 							TTK
 						</span>
-						<span className="font-mono font-semibold text-primary">
+						<span className="text-primary font-mono font-semibold">
 							{ttkText} с
 						</span>
 					</div>
 				)}
 
 				{ammoName && (
-					<p className="mb-1 text-foreground text-xs">{ammoName}</p>
+					<p className="text-foreground mb-1 text-xs">{ammoName}</p>
 				)}
 
 				{rankChange && rankChange.prev !== rankChange.curr && (
-					<div className="flex items-center gap-2 rounded-md border border-muted bg-card/60 px-2 py-1 text-xs">
+					<div className="border-muted bg-card/60 flex items-center gap-2 rounded-md border px-2 py-1 text-xs">
 						<span className="text-foreground">Tier</span>
 						<span
 							className={`inline-flex h-5 w-7 items-center justify-center rounded font-semibold ${TIER_RANK_COLORS[rankChange.prev].bg} ${TIER_RANK_COLORS[rankChange.prev].text}`}

@@ -7,7 +7,11 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
-import { NAV_STRUCTURE, type NavItem } from '@/constants/nav.const'
+import {
+	getGroupItems,
+	NAV_STRUCTURE,
+	type NavItem,
+} from '@/constants/nav.const'
 import { cn } from '@/lib/cn'
 import { userQueries } from '@/queries/user/user.queries'
 import { filterTabsByRoles, tabGroups } from '@/types/me.types'
@@ -306,7 +310,7 @@ export default function MobileNavbar() {
 												<p className="px-3 pt-1 font-semibold text-[10px] text-muted-foreground uppercase tracking-[0.2em]">
 													{t(group.titleKey)}
 												</p>
-												{group.items.map((item) => (
+												{getGroupItems(group).map((item) => (
 													<SheetSubmenu
 														depth={0}
 														item={item}

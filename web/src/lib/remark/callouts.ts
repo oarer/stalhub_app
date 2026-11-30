@@ -1,7 +1,5 @@
 import type { Paragraph, Root, RootContent, Text } from 'mdast'
 
-/// Узел directive-дерева (containerDirective/mdxJsx): точных типов
-/// mdast под них нет, структура зафиксирована минимальным интерфейсом.
 type DirectiveNode = {
 	type: string
 	name?: string

@@ -14,10 +14,12 @@ export interface AuctionParams {
 	limit?: number
 	offset?: number
 	additional?: boolean
+	uno?: boolean
 }
 export interface ItemListing {
 	data: string
-	icon: string
+	icon?: string
+	uno?: boolean
 	name: ItemName
 	color: InfoColor
 }

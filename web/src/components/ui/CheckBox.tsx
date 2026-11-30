@@ -72,6 +72,7 @@ function CheckBox({
 
 	const checkboxElement = (
 		<button
+			aria-checked={checked}
 			className={cn(
 				checkboxVariants({ size, variant }),
 				checked &&
@@ -86,6 +87,7 @@ function CheckBox({
 			id={id}
 			onClick={handleToggle}
 			onKeyDown={handleKeyDown}
+			role="checkbox"
 			type="button"
 			{...props}
 		>
@@ -129,25 +131,21 @@ function CheckBox({
 
 	if (label || description) {
 		return (
-			<div className="flex items-center gap-3">
+			<div
+				className={cn(
+					'flex cursor-pointer items-center gap-3',
+					disabled && 'cursor-not-allowed opacity-50'
+				)}
+			>
 				{checkboxElement}
-				<div
-					className="flex flex-col gap-1"
-					onClick={!disabled ? handleToggle : undefined}
-				>
+				<div className="flex flex-col gap-1">
 					{label && (
-						<label
-							className={cn(
-								'cursor-pointer select-none font-medium text-sm',
-								disabled && 'cursor-not-allowed opacity-50'
-							)}
-							htmlFor={id}
-						>
+						<span className="text-sm font-medium select-none">
 							{label}
-						</label>
+						</span>
 					)}
 					{description && (
-						<p className={`font-medium text-[11px] text-muted-foreground`}>
+						<p className="text-muted-foreground text-[11px] font-medium">
 							{description}
 						</p>
 					)}

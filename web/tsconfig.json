@@ -1,7 +1,11 @@
 {
 	"compilerOptions": {
 		"target": "ES2017",
-		"lib": ["dom", "dom.iterable", "esnext"],
+		"lib": [
+			"dom",
+			"dom.iterable",
+			"esnext"
+		],
 		"allowJs": true,
 		"skipLibCheck": true,
 		"strict": true,
@@ -14,13 +18,16 @@
 		"jsx": "react-jsx",
 		"incremental": true,
 		"paths": {
-			"@/*": ["./src/*"]
+			"@/*": [
+				"./src/*"
+			]
 		},
 		"plugins": [
 			{
 				"name": "next"
 			}
-		]
+		],
+		"allowImportingTsExtensions": true
 	},
 	"include": [
 		"next-env.d.ts",
@@ -30,5 +37,11 @@
 		".next/dev/types/**/*.ts",
 		"src/app/indev/model.tsx"
 	],
-	"exclude": ["node_modules", "tests"]
+	"exclude": [
+		"node_modules",
+		"tests",
+		".next",
+		"out",
+		".desktop-excluded"
+	]
 }

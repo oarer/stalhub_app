@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/Button'
 import Input from '@/components/ui/Input'
 import { Modal } from '@/components/ui/Modal'
 import { toast } from '@/components/ui/Toast'
+import { useVisibleItems } from '@/lib/unoItems'
 import { getQueryClient } from '@/providers/QueryProvider'
 import { itemsQueries } from '@/queries/calcs/items.queries'
 import { buildApiService } from '@/services/build-api/build-api.service'
@@ -17,20 +18,18 @@ import { useBuildStore } from '@/stores/useBuild.store'
 import StatsTabs from '@/views/calcs/builds/components/StatsTabs'
 import BuildPriceModal from '../components/BuildPriceModal'
 import BuildSelector from '../components/BuildSelector'
-import DefaultsSettings from '../components/DefaultsSettings'
+import Settings from '../components/Settings'
 import { SicknessSelector } from '../model/components/stats/SicknessSelector'
 import { publicWebsiteUrl } from '@/lib/publicWebsiteUrl'
 
 export default function BuildsView() {
-	const {
-		savedBuilds,
-		currentBuildId,
-		resetBuild,
-		updateBuild,
-		exportBuild,
-		importBuild,
-		build,
-	} = useBuildStore()
+	const savedBuilds = useBuildStore((s) => s.savedBuilds)
+	const currentBuildId = useBuildStore((s) => s.currentBuildId)
+	const resetBuild = useBuildStore((s) => s.resetBuild)
+	const updateBuild = useBuildStore((s) => s.updateBuild)
+	const exportBuild = useBuildStore((s) => s.exportBuild)
+	const importBuild = useBuildStore((s) => s.importBuild)
+	const build = useBuildStore((s) => s.build)
 
 	const [showRenameModal, setShowRenameModal] = useState(false)
 	const [buildName, setBuildName] = useState('')
@@ -46,8 +45,8 @@ export default function BuildsView() {
 		itemsQueries.get({ type: 'containers' })
 	)
 
-	const armors = armorsQuery.data ?? []
-	const containers = containersQuery.data ?? []
+	const armors = useVisibleItems(armorsQuery.data) ?? []
+	const containers = useVisibleItems(containersQuery.data) ?? []
 
 	const armorItem = armors.find((a) => a.id === build.armor?.id)
 	const containerItem = containers.find((c) => c.id === build.container?.id)
@@ -137,18 +136,26 @@ export default function BuildsView() {
 	)
 
 	useEffect(() => {
-		if (imported) return
-		const params = new URLSearchParams(window.location.search)
-		const shareCode = params.get('share')
-		if (shareCode) {
-			setTimeout(() => {
-				importBuild(shareCode).then((success) => {
-					if (success) {
-						setImported(true)
-						window.history.replaceState({}, '', '/calcs/builds')
-					}
-				})
-			}, 100)
+		let cancelled = false
+		let timer: ReturnType<typeof setTimeout> | undefined
+		if (!imported) {
+			const params = new URLSearchParams(window.location.search)
+			const shareCode = params.get('share')
+			if (shareCode) {
+				timer = setTimeout(() => {
+					importBuild(shareCode).then((success) => {
+						if (cancelled) return
+						if (success) {
+							setImported(true)
+							window.history.replaceState({}, '', '/calcs/builds')
+						}
+					})
+				}, 100)
+			}
+		}
+		return () => {
+			cancelled = true
+			clearTimeout(timer)
 		}
 	}, [importBuild, imported])
 
@@ -165,9 +172,9 @@ export default function BuildsView() {
 				<div className="flex flex-col gap-4">
 					<div className="flex flex-col gap-2">
 						<div className="flex items-center gap-2">
-							<div className="w-1 shrink-0 self-stretch bg-primary" />
+							<div className="bg-primary w-1 shrink-0 self-stretch" />
 							<h1
-								className={`${mtsExtended.className} font-semibold text-[28px] text-primary leading-none`}
+								className={`${mtsExtended.className} text-primary text-[28px] leading-none font-semibold`}
 							>
 								{currentBuild
 									? currentBuild.name
@@ -301,7 +308,7 @@ export default function BuildsView() {
 										</Modal.Header>
 
 										<Modal.Body className="py-2 pb-6">
-											<DefaultsSettings />
+											<Settings />
 										</Modal.Body>
 									</Modal.Content>
 								</Modal.Root>

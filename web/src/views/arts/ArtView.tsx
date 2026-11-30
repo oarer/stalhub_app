@@ -12,6 +12,8 @@ import { Button } from '@/components/ui/Button'
 import { CopyButton } from '@/components/ui/CopyButton'
 import { Divider } from '@/components/ui/Divider'
 import HoverUserCard from '@/components/ui/user/HoverUserCard'
+import { SocialLinks } from '@/components/ui/user/SocialLinks'
+import Username from '@/components/ui/user/Username'
 import { Gallery } from '@/components/wiki/gallery'
 import { cn } from '@/lib/cn'
 import { formatDate } from '@/lib/date'
@@ -23,22 +25,8 @@ import { artQueries } from '@/queries/art/art.queries'
 import { artService } from '@/services/art/art.service'
 import { useAuthStore } from '@/stores/useAuth.store'
 import { ArtType, getArtImages } from '@/types/art.type'
+import ArtistOrderLink from '@/views/commissions/components/ArtistOrderLink'
 import ArtComments from './ArtComments'
-
-const SOCIAL_ICONS: Record<string, string> = {
-	telegram: 'lucide:send',
-	discord: 'lucide:message-circle',
-	twitter: 'lucide:twitter',
-	x: 'prime:twitter',
-	youtube: 'lucide:youtube',
-	twitch: 'lucide:twitch',
-	boosty: 'simple-icons:boosty',
-	tiktok: 'simple-icons:tiktok',
-}
-
-function socialIcon(network: string) {
-	return SOCIAL_ICONS[network.toLowerCase()] ?? 'lucide:link'
-}
 
 interface ArtViewProps {
 	artId: string
@@ -53,6 +41,9 @@ export default function ArtView({ artId }: ArtViewProps) {
 	const [revealed, setRevealed] = useState(false)
 	const [downloading, setDownloading] = useState(false)
 	const [activeIndex, setActiveIndex] = useState(0)
+	const [pageUrl] = useState(() =>
+		typeof window === 'undefined' ? '' : window.location.href
+	)
 
 	// Соседи из списка (кладёт ArtsView): стрелки ←/→ без выхода в список.
 	const [neighborIds, setNeighborIds] = useState<{
@@ -105,6 +96,7 @@ export default function ArtView({ artId }: ArtViewProps) {
 		setDownloading(true)
 		try {
 			const res = await fetch(url)
+			if (!res.ok) return
 			const blob = await res.blob()
 			const extension =
 				blob.type.split('/')[1]?.replace('+xml', '') ?? 'png'
@@ -177,7 +169,7 @@ export default function ArtView({ artId }: ArtViewProps) {
 				)}
 			</div>
 			<div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-				<div className="min-w-0 overflow-hidden rounded-xl bg-card ring-2 ring-primary/40">
+				<div className="bg-card ring-primary/40 min-w-0 overflow-hidden rounded-xl ring-2">
 					{artImages.length > 0 ? (
 						<Gallery
 							alt={art.title || 'art'}
@@ -194,7 +186,7 @@ export default function ArtView({ artId }: ArtViewProps) {
 					) : (
 						<div className="flex aspect-square items-center justify-center">
 							<Icon
-								className="size-12 text-foreground"
+								className="text-foreground size-12"
 								icon="lucide:image-off"
 							/>
 						</div>
@@ -206,14 +198,14 @@ export default function ArtView({ artId }: ArtViewProps) {
 						<div className="flex flex-col gap-0">
 							{art.title && (
 								<h1
-									className={`${mtsExtended.className} min-w-0 font-semibold text-2xl text-primary`}
+									className={`${mtsExtended.className} text-primary min-w-0 text-2xl font-semibold`}
 								>
 									{art.title}
 								</h1>
 							)}
 							{art.description && (
 								<h2
-									className={`min-w-0 font-medium font-mono text-sm`}
+									className={`min-w-0 font-mono text-sm font-medium`}
 								>
 									{art.description}
 								</h2>
@@ -267,25 +259,26 @@ export default function ArtView({ artId }: ArtViewProps) {
 						)}
 					</div>
 
-					<div className="flex flex-col gap-2 rounded-xl bg-card p-4 ring-2 ring-primary/40">
+					{art.author.id !== null && art.author.username && (
+						<ArtistOrderLink username={art.author.username} />
+					)}
+					<div className="bg-card ring-primary/40 flex flex-col gap-2 rounded-xl p-4 ring-2">
 						<div className="flex items-center justify-between">
-							<span className="font-medium text-foreground text-sm">
+							<span className="text-foreground text-sm font-medium">
 								{t('arts.author')}
 							</span>
 							{art.author.id !== null ? (
 								<HoverUserCard id={art.author.id}>
-									<span
-										className={`cursor-pointer font-medium font-mono text-sm`}
-									>
-										{art.author.username}
-									</span>
+									<Username
+										className={`cursor-pointer font-mono text-sm font-medium`}
+										user={art.author}
+									/>
 								</HoverUserCard>
 							) : (
-								<span
-									className={`font-medium font-mono text-sm`}
-								>
-									{art.author.name}
-								</span>
+								<Username
+									className={`font-mono text-sm font-medium`}
+									user={art.author}
+								/>
 							)}
 						</div>
 
@@ -293,84 +286,61 @@ export default function ArtView({ artId }: ArtViewProps) {
 
 						<div className="grid grid-cols-3 gap-4">
 							<div>
-								<p className="font-medium text-foreground text-xs">
+								<p className="text-foreground text-xs font-medium">
 									{t('arts.stars')}
 								</p>
 								<p
-									className={`font-medium font-mono text-foreground text-sm`}
+									className={`text-foreground font-mono text-sm font-medium`}
 								>
 									{art.stars_count}
 								</p>
 							</div>
 
 							<div>
-								<p className="font-medium text-foreground text-xs">
+								<p className="text-foreground text-xs font-medium">
 									{t('arts.views')}
 								</p>
 								<p
-									className={`font-medium font-mono text-foreground text-sm`}
+									className={`text-foreground font-mono text-sm font-medium`}
 								>
 									{art.views}
 								</p>
 							</div>
 
 							<div>
-								<p className="font-medium text-foreground text-xs">
+								<p className="text-foreground text-xs font-medium">
 									{t('arts.comments.aside')}
 								</p>
 								<p
-									className={`font-medium font-mono text-foreground text-sm`}
+									className={`text-foreground font-mono text-sm font-medium`}
 								>
 									{art.comments_count ?? 0}
 								</p>
 							</div>
 
 							<div className="col-span-2">
-								<p className="font-medium text-foreground text-xs">
+								<p className="text-foreground text-xs font-medium">
 									{t('arts.publishedAt')}
 								</p>
 								<p
-									className={`font-medium font-mono text-foreground text-sm`}
+									className={`text-foreground font-mono text-sm font-medium`}
 								>
 									{formatDate(art.created_at)}
 								</p>
 							</div>
 						</div>
 
-						{art.author.social_links &&
-							Object.keys(art.author.social_links).length > 0 && (
-								<>
-									<Divider />
-									<div className="flex flex-wrap gap-2">
-										{Object.entries(
-											art.author.social_links
-										).map(([network, url]) => (
-											<a
-												className="flex items-center gap-1.5 rounded-md bg-card px-2 py-1 font-medium text-xs transition-colors duration-500 hover:bg-border/50"
-												href={url}
-												key={network}
-												rel="noopener noreferrer"
-												target="_blank"
-											>
-												<Icon
-													className="text-sm"
-													icon={socialIcon(network)}
-												/>
-												<span className="capitalize">
-													{network}
-												</span>
-											</a>
-										))}
-									</div>
-								</>
-							)}
+						<SocialLinks
+							links={art.author.social_links}
+							withDivider
+						/>
 					</div>
 
 					{art.tags.length > 0 && (
 						<div className="flex flex-wrap gap-1.5">
 							{art.tags.map((tag) => (
 								<Link
-									className="rounded-md bg-border-secondary px-2 py-0.5 font-medium text-foreground text-xs transition-colors hover:text-primary"
+									className="bg-border-secondary text-foreground hover:text-primary rounded-md px-2 py-0.5 text-xs font-medium transition-colors"
 									href={`/arts?search=${encodeURIComponent(tag)}`}
 									key={tag}
 								>
@@ -396,7 +366,7 @@ export default function ArtView({ artId }: ArtViewProps) {
 			</div>
 
 			<div
-				className="flex scroll-mt-28 flex-col gap-4 border-primary border-t pt-6"
+				className="border-primary flex scroll-mt-28 flex-col gap-4 border-t pt-6"
 				id="art-comments"
 			>
 				<ArtComments artId={artId} />

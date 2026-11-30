@@ -2,14 +2,18 @@ import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
+import {
+	articleJsonLd,
+	breadcrumbJsonLd,
+	JsonLd,
+} from '@/components/seo/JsonLd'
+import { SITE_META } from '@/constants/meta'
+import { dynamicAlternates, dynamicTwitter } from '@/lib/seo'
 import { getQueryClient } from '@/providers/QueryProvider'
 import { articleQueries } from '@/queries/article/article.queries'
 import { articleService } from '@/services/article/article.service'
-import ArticleView from '@/views/articles/ArticleView'
 import { articleImageUrl } from '@/types/article.type'
-import { dynamicAlternates, dynamicTwitter } from '@/lib/seo'
-import { JsonLd, articleJsonLd, breadcrumbJsonLd } from '@/components/seo/JsonLd'
-import { SITE_META } from '@/constants/meta'
+import ArticleView from '@/views/articles/ArticleView'
 
 type PageProps = {
 	params: Promise<{ id: string }>
@@ -21,7 +25,8 @@ export async function generateMetadata({
 	const { id } = await params
 	const t = await getTranslations()
 
-	const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'
+	const baseUrl =
+		process.env.NEXT_PUBLIC_BASE_URL || 'https://stalhub.dev'
 	const ogImageUrl = `${baseUrl}/api/og/${id}`
 
 	try {
@@ -39,7 +44,7 @@ export async function generateMetadata({
 						url: ogImageUrl,
 						width: 1200,
 						height: 630,
-						type: 'image/svg+xml' as const,
+						type: 'image/png' as const,
 					},
 				]
 
@@ -88,9 +93,9 @@ export default async function ArticlePage({ params }: PageProps) {
 		notFound()
 	}
 
-	const article = queryClient.getQueryData<Awaited<
-		ReturnType<typeof articleService.get>
-	>>(articleQueries.get(id).queryKey)
+	const article = queryClient.getQueryData<
+		Awaited<ReturnType<typeof articleService.get>>
+	>(articleQueries.get(id).queryKey)
 
 	return (
 		<HydrationBoundary state={dehydrate(queryClient)}>

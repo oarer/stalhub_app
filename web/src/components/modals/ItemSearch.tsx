@@ -14,6 +14,7 @@ import { usePreparedSearch } from '@/hooks/usePreparedSearch'
 import type { SitePage } from '@/hooks/useSearchSitePages'
 import { formatDate } from '@/lib/date'
 import { getLocale } from '@/lib/getLocale'
+import { getItemIcon } from '@/lib/itemIcon'
 import type { ItemListing } from '@/types/api.type'
 import type { Article } from '@/types/article.type'
 import { infoColorMap } from '@/types/item.type'
@@ -23,10 +24,23 @@ import { articleHref } from '@/lib/desktop-href'
 
 const PAGE_STEP = 15
 
+const EASE_OUT = [0.22, 0.61, 0.36, 1] as const
+
+const cardSpring = {
+	type: 'spring',
+	stiffness: 420,
+	damping: 34,
+} as const
+
+const sectionTransition = {
+	duration: 0.22,
+	ease: EASE_OUT,
+} as const
+
 const cardVariants = {
-	initial: { opacity: 0, y: 8 },
+	initial: { opacity: 0, y: 6 },
 	animate: { opacity: 1, y: 0 },
-	exit: { opacity: 0 },
+	exit: { opacity: 0, y: -4 },
 }
 
 const sectionVariants = {
@@ -44,7 +58,8 @@ const ItemCard = React.memo(function ItemCard({
 }) {
 	const locale = getLocale()
 	const name = item.name?.[locale] ?? item.data ?? '—'
-	const iconPath = `https://cdn.stalhub.dev/db${item.icon}`
+	const icon = getItemIcon(item)
+	const iconPath = icon ? `https://cdn.stalhub.dev/db${icon}` : ''
 
 	return (
 		<Card.Link
@@ -52,12 +67,12 @@ const ItemCard = React.memo(function ItemCard({
 			href={item.data.replace(/\.json$/, '')}
 			onClick={close}
 		>
-			<Card.Header className="flex flex-row items-center gap-4 transition-all hover:brightness-75">
+			<Card.Header className="flex flex-row items-center gap-3 transition-all hover:brightness-75">
 				{iconPath && (
 					<Card.Title>
 						<Image
 							alt={name}
-							className="size-12 object-contain"
+							className="size-12 shrink-0 object-contain"
 							height={44}
 							loading="lazy"
 							quality={80}
@@ -67,7 +82,7 @@ const ItemCard = React.memo(function ItemCard({
 					</Card.Title>
 				)}
 				<p
-					className="font-semibold text-lg"
+					className="min-w-0 flex-1 truncate text-base font-semibold"
 					style={{ color: infoColorMap[item.color] }}
 				>
 					{name}
@@ -86,21 +101,21 @@ const PageCard = React.memo(function PageCard({
 }) {
 	return (
 		<Card.Link
-			className="py-2 transition-all hover:brightness-75 md:dark:bg-accent/70"
+			className="md:dark:bg-accent/70 py-2 transition-all hover:brightness-75"
 			href={page.href}
 			onClick={close}
 		>
 			<Card.Header className="flex flex-row items-center gap-4">
 				<Icon
-					className="shrink-0 text-foreground text-xl"
+					className="text-foreground shrink-0 text-xl"
 					icon={page.icon}
 				/>
 				<div className="flex min-w-0 flex-col gap-1">
-					<p className="truncate font-semibold text-lg">
+					<p className="truncate text-lg font-semibold">
 						{page.title}
 					</p>
 					{(page.groupTitle || page.description) && (
-						<p className="line-clamp-1 font-semibold text-sm">
+						<p className="line-clamp-1 text-sm font-semibold">
 							{[page.groupTitle, page.description]
 								.filter(Boolean)
 								.join(' · ')}
@@ -127,14 +142,14 @@ const ArticleCard = React.memo(function ArticleCard({
 		>
 			<Card.Header className="flex flex-row items-center gap-4">
 				<Icon
-					className="shrink-0 text-foreground text-xl"
+					className="text-foreground shrink-0 text-xl"
 					icon="lucide:file-text"
 				/>
 				<div className="flex min-w-0 flex-col gap-1">
-					<p className="truncate font-semibold text-lg">
+					<p className="truncate text-lg font-semibold">
 						{article.title}
 					</p>
-					<p className="line-clamp-1 text-foreground text-sm">
+					<p className="text-foreground line-clamp-1 text-sm">
 						{article.author?.username}
 						{article.created_at && (
 							<>
@@ -169,6 +184,14 @@ export default function ItemSearchModal({
 	const onChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
 		setQuery(e.target.value)
 		setVisibleCount(PAGE_STEP)
+	}, [])
+
+	const handleOpenChange = useCallback((nextOpen: boolean) => {
+		setOpen(nextOpen)
+		if (!nextOpen) {
+			setQuery('')
+			setVisibleCount(PAGE_STEP)
+		}
 	}, [])
 
 	const handleClose = useCallback(() => {
@@ -206,9 +229,9 @@ export default function ItemSearchModal({
 		query.trim().length > 0
 
 	return (
-		<Modal.Root onOpenChange={setOpen} open={open}>
+		<Modal.Root onOpenChange={handleOpenChange} open={open}>
 			{trigger ? (
-				<Modal.Trigger asChild variant={'ghost'}>
+				<Modal.Trigger aria-label="Поиск" asChild variant={'ghost'}>
 					{trigger}
 				</Modal.Trigger>
 			) : (
@@ -217,7 +240,11 @@ export default function ItemSearchModal({
 					className="rounded-full p-2"
 					variant={'ghost'}
 				>
-					<Icon className="text-lg" icon="lucide:search" />
+					<Icon
+						aria-label="Поиск"
+						className="text-lg"
+						icon="lucide:search"
+					/>
 				</Modal.Trigger>
 			)}
 
@@ -228,6 +255,7 @@ export default function ItemSearchModal({
 
 				<Modal.Body className="grid gap-4">
 					<Input
+						autoFocus
 						className="p-2"
 						label="modals.search.label"
 						onChange={onChange}
@@ -235,21 +263,29 @@ export default function ItemSearchModal({
 						value={query}
 					/>
 
-					{loading && (
-						<div className="flex h-24 items-center justify-center gap-2 font-semibold text-foreground">
-							<Skeleton className="size-5" />
-							<p>{t('modals.search.loading')}</p>
-						</div>
-					)}
+					<AnimatePresence initial={false} mode="popLayout">
+						{loading && (
+							<motion.div
+								animate={{ opacity: 1 }}
+								className="text-foreground flex h-24 items-center justify-center gap-2 font-semibold"
+								exit={{ opacity: 0 }}
+								initial={{ opacity: 0 }}
+								transition={{ duration: 0.15, ease: 'easeOut' }}
+							>
+								<Skeleton className="size-5" />
+								<p>{t('modals.search.loading')}</p>
+							</motion.div>
+						)}
+					</AnimatePresence>
 
-					<AnimatePresence>
+					<AnimatePresence initial={false} mode="popLayout">
 						{isEmpty && (
 							<motion.p
 								animate="animate"
-								className="text-center font-semibold text-foreground"
+								className="text-foreground text-center font-semibold"
 								exit="exit"
 								initial="initial"
-								transition={{ duration: 0.18, ease: 'easeOut' }}
+								transition={sectionTransition}
 								variants={sectionVariants}
 							>
 								{t('modals.search.not_found')}
@@ -257,41 +293,45 @@ export default function ItemSearchModal({
 						)}
 					</AnimatePresence>
 
-					<AnimatePresence>
+					<AnimatePresence initial={false} mode="popLayout">
 						{displayedPages.length > 0 && (
 							<motion.div
 								animate="animate"
 								className="flex flex-col gap-4"
 								exit="exit"
 								initial="initial"
-								transition={{ duration: 0.18, ease: 'easeOut' }}
+								layout
+								transition={sectionTransition}
 								variants={sectionVariants}
 							>
 								<section className="flex flex-col gap-2">
 									<h3
-										className={`${unbounded.className} font-semibold text-foreground text-sm uppercase tracking-widest`}
+										className={`${unbounded.className} text-foreground text-sm font-semibold tracking-widest uppercase`}
 									>
 										{t('modals.search.pages')}
 									</h3>
-									<ul className="mask-y-from-95% mask-y-to-100% flex max-h-66 flex-col gap-3 overflow-y-auto p-0.5">
-										{displayedPages.map((page, i) => (
-											<motion.li
-												animate="animate"
-												initial="initial"
-												key={page.key + i}
-												layout
-												transition={{
-													duration: 0.2,
-													ease: 'easeOut',
-												}}
-												variants={cardVariants}
-											>
-												<PageCard
-													close={handleClose}
-													page={page}
-												/>
-											</motion.li>
-										))}
+									<ul className="flex max-h-66 flex-col gap-3 overflow-y-auto mask-y-from-95% mask-y-to-100% p-0.5">
+										<AnimatePresence
+											initial={false}
+											mode="popLayout"
+										>
+											{displayedPages.map((page) => (
+												<motion.li
+													animate="animate"
+													exit="exit"
+													initial="initial"
+													key={page.key}
+													layout
+													transition={cardSpring}
+													variants={cardVariants}
+												>
+													<PageCard
+														close={handleClose}
+														page={page}
+													/>
+												</motion.li>
+											))}
+										</AnimatePresence>
 									</ul>
 								</section>
 								<Divider />
@@ -299,65 +339,79 @@ export default function ItemSearchModal({
 						)}
 					</AnimatePresence>
 
-					{displayed.length > 0 && (
-						<ul
-							className="mask-y-from-95% mask-y-to-100% flex max-h-66 flex-col gap-3 overflow-y-auto p-0.5"
-							onScroll={onScroll}
-							ref={scrollRef}
-						>
-							{displayed.map((item) => (
-								<motion.li
-									animate="animate"
-									initial="initial"
-									key={item.key}
-									layout
-									transition={{
-										duration: 0.2,
-										ease: 'easeOut',
-									}}
-									variants={cardVariants}
+					<AnimatePresence initial={false} mode="popLayout">
+						{displayed.length > 0 && (
+							<motion.ul
+								animate={{ opacity: 1 }}
+								className="grid max-h-[55dvh] grid-cols-2 gap-3 overflow-y-auto mask-y-from-95% mask-y-to-100% p-0.5 sm:grid-cols-3"
+								exit={{ opacity: 0 }}
+								initial={{ opacity: 0 }}
+								layout
+								onScroll={onScroll}
+								ref={scrollRef}
+								transition={{ duration: 0.15, ease: 'easeOut' }}
+							>
+								<AnimatePresence
+									initial={false}
+									mode="popLayout"
 								>
-									<ItemCard close={handleClose} item={item} />
-								</motion.li>
-							))}
-						</ul>
-					)}
+									{displayed.map((item) => (
+										<motion.li
+											animate="animate"
+											exit="exit"
+											initial="initial"
+											key={item.key}
+											layout
+											transition={cardSpring}
+											variants={cardVariants}
+										>
+											<ItemCard
+												close={handleClose}
+												item={item}
+											/>
+										</motion.li>
+									))}
+								</AnimatePresence>
+							</motion.ul>
+						)}
+					</AnimatePresence>
 
-					<AnimatePresence>
+					<AnimatePresence initial={false} mode="popLayout">
 						{displayedArticles.length > 0 && (
 							<motion.section
 								animate="animate"
 								className="flex flex-col gap-2"
 								exit="exit"
 								initial="initial"
-								transition={{
-									duration: 0.18,
-									ease: 'easeOut',
-								}}
+								layout
+								transition={sectionTransition}
 								variants={sectionVariants}
 							>
-								<h3 className="font-semibold text-foreground text-sm uppercase">
+								<h3 className="text-foreground text-sm font-semibold uppercase">
 									{t('modals.search.articles')}
 								</h3>
 								<ul className="flex flex-col gap-3">
-									{displayedArticles.map((article) => (
-										<motion.li
-											animate="animate"
-											initial="initial"
-											key={article.key}
-											layout
-											transition={{
-												duration: 0.2,
-												ease: 'easeOut',
-											}}
-											variants={cardVariants}
-										>
-											<ArticleCard
-												article={article}
-												close={handleClose}
-											/>
-										</motion.li>
-									))}
+									<AnimatePresence
+										initial={false}
+										mode="popLayout"
+									>
+										{displayedArticles.map((article) => (
+											<motion.li
+												animate="animate"
+												exit="exit"
+												initial="initial"
+												key={article.key}
+												layout
+												transition={cardSpring}
+												variants={cardVariants}
+											>
+												<ArticleCard
+													article={article}
+													close={handleClose}
+												/>
+											</motion.li>
+										))}
+									</AnimatePresence>
 								</ul>
 							</motion.section>
 						)}

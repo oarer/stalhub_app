@@ -1,3 +1,5 @@
+import type { Author } from './common.type'
+
 export enum ArticleStatus {
 	PENDING = 'PENDING',
 	REVIEW = 'REVIEW',
@@ -126,9 +128,8 @@ export interface Article {
 	updated_at: string
 }
 
-interface ArticleAuthor {
+export interface ArticleAuthor extends Author {
 	id: number
-	username: string
 	avatar: string | null
 }
 
@@ -181,9 +182,8 @@ export interface ArticleComment {
 	created_at: string
 }
 
-interface ArticleCommentAuthor {
+export interface ArticleCommentAuthor extends Author {
 	id: number
-	username: string
 	name: string
 	avatar: string | null
 }

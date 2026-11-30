@@ -1,3 +1,5 @@
+import type { Author } from './common.type'
+
 export enum ArtType {
 	DEFAULT = 'DEFAULT',
 	NSFW = 'NSFW',
@@ -23,9 +25,8 @@ export interface Art {
 	updated_at: string
 }
 
-export interface ArtAuthor {
+export interface ArtAuthor extends Author {
 	id: number | null
-	username: string
 	name: string
 	social_links?: Record<string, string> | null
 }
@@ -83,9 +84,8 @@ export interface ArtComment {
 	created_at: string
 }
 
-export interface ArtCommentAuthor {
+export interface ArtCommentAuthor extends Author {
 	id: number
-	username: string
 	name: string
 }
 

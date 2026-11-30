@@ -19,7 +19,7 @@ export function BarterUsedIn({ items, locale }: Props) {
 		<>
 			<Divider />
 			<section className="flex flex-col gap-3">
-				<h2 className="font-semibold text-sm">
+				<h2 className="text-sm font-semibold">
 					{t('barter.used_in')}:
 				</h2>
 
@@ -32,14 +32,14 @@ export function BarterUsedIn({ items, locale }: Props) {
 						>
 							<Image
 								alt={messageToString(item.lines, locale)}
-								className="transition-transform group-hover:-rotate-5 group-hover:scale-110"
+								className="transition-transform group-hover:scale-110 group-hover:-rotate-5"
 								height={52}
 								src={`https://cdn.stalhub.dev/db/icons${item.category}.png`}
 								width={52}
 							/>
 
 							<p
-								className="max-w-24 truncate font-semibold text-sm"
+								className="max-w-24 truncate text-sm font-semibold"
 								style={{
 									color:
 										infoColorMap[

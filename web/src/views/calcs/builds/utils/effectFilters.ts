@@ -1,6 +1,6 @@
 import type { ComboboxOption } from '@/components/ui/Combobox'
 import type { Item, Locale } from '@/types/item.type'
-import { messageToString } from '@/utils/itemUtils'
+import { collectListElements, messageToString } from '@/utils/itemUtils'
 import { HIDDEN_STAT_KEYS } from '../model/components/hooks/itemStatsUtils'
 import { isDebuffColor } from './artCalculations'
 
@@ -37,47 +37,56 @@ function isStatElement(el: unknown): boolean {
 	return type === 'numeric' || type === 'range' || type === 'numericVariants'
 }
 
+const effectsStatsCache = new WeakMap<
+	Item,
+	Map<Locale, Record<string, ColoredStat>>
+>()
+
 export function getEffectsStats(
 	item: Item,
 	locale: Locale
 ): Record<string, ColoredStat> {
+	let byLocale = effectsStatsCache.get(item)
+	if (byLocale) {
+		const cached = byLocale.get(locale)
+		if (cached) return cached
+	} else {
+		byLocale = new Map()
+		effectsStatsCache.set(item, byLocale)
+	}
+
 	const result: Record<string, ColoredStat> = {}
 
-	for (const block of item.infoBlocks ?? []) {
-		if (block.type !== 'list' && block.type !== 'addStat') continue
-		if (!Array.isArray((block as { elements?: unknown[] }).elements))
-			continue
+	for (const el of collectListElements(item.infoBlocks)) {
+		if (!el || !isStatElement(el)) continue
 
-		for (const el of (block as { elements: unknown[] }).elements) {
-			if (!el || !isStatElement(el)) continue
+		const key = getElementKey(el)
+		if (!key) continue
+		if (HIDDEN_STAT_KEYS.has(key)) continue
 
-			const key = getElementKey(el)
-			if (!key) continue
-			if (HIDDEN_STAT_KEYS.has(key)) continue
+		if (!(key in result)) {
+			const colorRaw = (el as { formatted?: { valueColor?: string } })
+				?.formatted?.valueColor
+			const color = colorRaw ? String(colorRaw).replace(/^#/, '') : ''
 
-			if (!(key in result)) {
-				const colorRaw = (el as { formatted?: { valueColor?: string } })
-					?.formatted?.valueColor
-				const color = colorRaw ? String(colorRaw).replace(/^#/, '') : ''
+			let displayName = key
+			try {
+				const name = (el as { name?: unknown })?.name
+				const s = messageToString(name as never, locale)
+				if (s && s.trim().length > 0) displayName = s
+			} catch {
+				// ignore
+			}
 
-				let displayName = key
-				try {
-					const name = (el as { name?: unknown })?.name
-					const s = messageToString(name as never, locale)
-					if (s && s.trim().length > 0) displayName = s
-				} catch {
-					// ignore
-				}
-
-				result[key] = {
-					color,
-					displayName,
-					magnitude: getStatMagnitude(el),
-				}
+			result[key] = {
+				color,
+				displayName,
+				magnitude: getStatMagnitude(el),
 			}
 		}
 	}
 
+	byLocale.set(locale, result)
 	return result
 }
 
@@ -116,12 +125,24 @@ export function buildEffectOptions(
 	items: Item[],
 	locale: Locale
 ): ComboboxOption[] {
-	const { posSet, negSet } = buildEffectFilterMap(items, locale)
+	const effectsMap = buildEffectsMap(items, locale)
+	const posSet = new Set<string>()
+	const negSet = new Set<string>()
+
+	for (const effects of effectsMap.values()) {
+		for (const [key, val] of Object.entries(effects)) {
+			if (isDebuffColor(val.color)) {
+				negSet.add(key)
+			} else {
+				posSet.add(key)
+			}
+		}
+	}
 
 	const posLabels = new Map<string, string>()
 	const negLabels = new Map<string, string>()
 
-	for (const effects of buildEffectsMap(items, locale).values()) {
+	for (const effects of effectsMap.values()) {
 		for (const [key, val] of Object.entries(effects)) {
 			if (negSet.has(key)) {
 				negLabels.set(key, val.displayName)

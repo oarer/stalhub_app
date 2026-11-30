@@ -98,6 +98,14 @@ out/
 # Normally removed by restore(); stays only if a build is interrupted.
 /web/.desktop-excluded/
 
+# Test/E2E artifacts
+playwright-report/
+test-results/
+__pycache__/
+
+# Turbopack cache
+.turbo/
+
 # Tauri
 /src-tauri/target/
 /src-tauri/gen/schemas/

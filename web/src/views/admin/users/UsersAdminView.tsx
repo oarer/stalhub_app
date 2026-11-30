@@ -8,14 +8,20 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import Input from '@/components/ui/Input'
-import { Modal } from '@/components/ui/Modal'
+import { Pagination } from '@/components/ui/Pagination'
 import { Table } from '@/components/ui/Table'
 import { toast } from '@/components/ui/Toast'
+import Username from '@/components/ui/user/Username'
 import { useDebounce } from '@/hooks/useDebounce'
 import { getQueryClient } from '@/providers/QueryProvider'
 import { adminUserQueries } from '@/queries/admin/user.queries'
 import { adminUserService } from '@/services/admin/user.service'
 import { adminUserHref } from '@/lib/desktop-href'
+
+import {
+	AdminDeleteModal,
+	AdminTableHeader,
+} from '../components/AdminTable'
 
 export default function UsersAdminView() {
 	const t = useTranslations()
@@ -49,10 +55,10 @@ export default function UsersAdminView() {
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h1 className="font-semibold text-2xl">
+				<h1 className="text-2xl font-semibold">
 					{t('admin.users.title')}
 				</h1>
-				<span className="text-neutral-400 text-sm">
+				<span className="text-sm text-neutral-400">
 					{data?.total_count ?? 0} {t('admin.users.total')}
 				</span>
 			</div>
@@ -73,29 +79,31 @@ export default function UsersAdminView() {
 			<Card.Root className="overflow-hidden p-0">
 				<div className="overflow-x-auto">
 					<Table.Root>
-						<Table.Header>
-							<Table.Row>
-								<Table.Head>ID</Table.Head>
-								<Table.Head>
-									{t('admin.users.table.username')}
-								</Table.Head>
-								<Table.Head>
-									{t('admin.users.table.name')}
-								</Table.Head>
-								<Table.Head>
-									{t('admin.users.table.roles')}
-								</Table.Head>
-								<Table.Head>
-									{t('admin.users.table.status')}
-								</Table.Head>
-								<Table.Head />
-							</Table.Row>
-						</Table.Header>
+						<AdminTableHeader
+							columns={[
+								{
+									key: 'username',
+									label: t('admin.users.table.username'),
+								},
+								{
+									key: 'name',
+									label: t('admin.users.table.name'),
+								},
+								{
+									key: 'roles',
+									label: t('admin.users.table.roles'),
+								},
+								{
+									key: 'status',
+									label: t('admin.users.table.status'),
+								},
+							]}
+						/>
 						<Table.Body>
 							{data?.data.map((user) => (
 								<Table.Row key={user.id}>
 									<Table.Cell>
-										<span className="font-mono text-neutral-400 text-xs">
+										<span className="font-mono text-xs text-neutral-400">
 											{user.id}
 										</span>
 									</Table.Cell>
@@ -104,7 +112,10 @@ export default function UsersAdminView() {
 											className="font-semibold text-sky-400 hover:underline"
 											href={adminUserHref(user.id)}
 										>
-											{user.username}
+											<Username
+												roles={user.roles}
+												username={user.username}
+											/>
 										</Link>
 									</Table.Cell>
 									<Table.Cell>{user.name ?? '—'}</Table.Cell>
@@ -112,7 +123,7 @@ export default function UsersAdminView() {
 										<div className="flex flex-wrap gap-1">
 											{user.roles.map((role) => (
 												<span
-													className="rounded-full bg-sky-400/10 px-2 py-0.5 font-semibold text-sky-400 text-xs"
+													className="rounded-full bg-sky-400/10 px-2 py-0.5 text-xs font-semibold text-sky-400"
 													key={role.id}
 												>
 													{role.name}
@@ -122,11 +133,11 @@ export default function UsersAdminView() {
 									</Table.Cell>
 									<Table.Cell>
 										{user.banned ? (
-											<span className="rounded-full bg-red-500/10 px-2 py-0.5 font-semibold text-red-400 text-xs">
+											<span className="rounded-full bg-red-500/10 px-2 py-0.5 text-xs font-semibold text-red-400">
 												{t('admin.users.status.banned')}
 											</span>
 										) : (
-											<span className="rounded-full bg-green-500/10 px-2 py-0.5 font-semibold text-green-400 text-xs">
+											<span className="rounded-full bg-green-500/10 px-2 py-0.5 text-xs font-semibold text-green-400">
 												{t('admin.users.status.active')}
 											</span>
 										)}
@@ -143,53 +154,28 @@ export default function UsersAdminView() {
 													<Icon icon="lucide:eye" />
 												</Button>
 											</Link>
-											<Modal.Root>
-												<Modal.Trigger variant="ghost">
-													<Icon
-														className="text-red-400"
-														icon="lucide:trash-2"
-													/>
-												</Modal.Trigger>
-												<Modal.Content
-													fullScreen={false}
-												>
-													<Modal.Header>
-														<Modal.Title>
-															{t(
-																'admin.users.deleteTitle'
-															)}
-														</Modal.Title>
-														<Modal.Description>
-															{t(
-																'admin.users.deleteDescription',
-																{
-																	name: user.username,
-																}
-															)}
-														</Modal.Description>
-													</Modal.Header>
-													<Modal.Footer>
-														<Modal.Close>
-															{t(
-																'admin.users.cancel'
-															)}
-														</Modal.Close>
-														<Modal.Action
-															closeOnClick
-															onClick={() =>
-																deleteMutation.mutate(
-																	user.id
-																)
-															}
-															variant="danger"
-														>
-															{t(
-																'admin.users.deleteConfirm'
-															)}
-														</Modal.Action>
-													</Modal.Footer>
-												</Modal.Content>
-											</Modal.Root>
+											<AdminDeleteModal
+												cancelLabel={t(
+													'admin.users.cancel'
+												)}
+												confirmLabel={t(
+													'admin.users.deleteConfirm'
+												)}
+												description={t(
+													'admin.users.deleteDescription',
+													{
+														name: user.username,
+													}
+												)}
+												onConfirm={() =>
+													deleteMutation.mutate(
+														user.id
+													)
+												}
+												title={t(
+													'admin.users.deleteTitle'
+												)}
+											/>
 										</div>
 									</Table.Cell>
 								</Table.Row>
@@ -199,29 +185,11 @@ export default function UsersAdminView() {
 				</div>
 			</Card.Root>
 
-			{totalPages > 1 && (
-				<div className="flex items-center justify-center gap-2">
-					<Button
-						disabled={page <= 1}
-						onClick={() => setPage((p) => p - 1)}
-						size="sm"
-						variant="outline"
-					>
-						<Icon icon="lucide:chevron-left" />
-					</Button>
-					<span className="text-neutral-400 text-sm">
-						{page} / {totalPages}
-					</span>
-					<Button
-						disabled={page >= totalPages}
-						onClick={() => setPage((p) => p + 1)}
-						size="sm"
-						variant="outline"
-					>
-						<Icon icon="lucide:chevron-right" />
-					</Button>
-				</div>
-			)}
+			<Pagination
+				onPageChange={setPage}
+				page={page}
+				totalPages={totalPages}
+			/>
 		</div>
 	)
 }

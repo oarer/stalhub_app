@@ -14,7 +14,12 @@ import {
 	useState,
 } from 'react'
 import { createPortal } from 'react-dom'
+import { Button } from '@/components/ui/Button'
 import { cn } from '@/lib/cn'
+import {
+	type FavoriteType,
+	useFavoritesStore,
+} from '@/stores/useFavorites.store'
 
 export interface ComboboxOption {
 	value: string
@@ -29,6 +34,7 @@ interface ComboboxBaseProps {
 	searchPlaceholder?: string
 	emptyText?: string
 	translateOptions?: boolean
+	favoriteType?: FavoriteType
 	className?: string
 	disabled?: boolean
 	zIndex?: number
@@ -45,6 +51,7 @@ interface ComboboxMultipleProps extends ComboboxBaseProps {
 	values?: string[]
 	onValuesChange?: (values: string[]) => void
 	maxSelected?: number
+	maxTagCount?: number
 }
 
 export type ComboboxProps = ComboboxSingleProps | ComboboxMultipleProps
@@ -69,12 +76,26 @@ export function Combobox(props: ComboboxProps) {
 		searchPlaceholder = 'ui.combobox.default.search.button',
 		emptyText = 'ui.combobox.default.search.notFound',
 		translateOptions = true,
+		favoriteType,
 		className,
 		disabled = false,
 	} = props
 
+	const favorites = useFavoritesStore((state) => state.favorites)
+	const toggleFavorite = useFavoritesStore((state) => state.toggleFavorite)
+	const favoriteValues = useMemo(
+		() =>
+			new Set(
+				favorites
+					.filter((favorite) => favorite.type === favoriteType)
+					.map((favorite) => favorite.itemId)
+			),
+		[favorites, favoriteType]
+	)
+
 	const isMultiple = props.multiple === true
 	const maxSelected = isMultiple ? props.maxSelected : undefined
+	const maxTagCount = isMultiple ? (props.maxTagCount ?? 3) : 0
 
 	const selectedSet = useMemo(() => {
 		if (props.multiple) {
@@ -99,14 +120,41 @@ export function Combobox(props: ComboboxProps) {
 	const dropdownRef = useRef<HTMLDivElement>(null)
 	const parentRef = useRef<HTMLDivElement>(null)
 
+	const sortedOptions = useMemo(() => {
+		if (!favoriteType) return options
+
+		const result: ComboboxOption[] = []
+		let group: ComboboxOption[] = []
+		const appendGroup = () => {
+			group.sort(
+				(a, b) =>
+					Number(favoriteValues.has(b.value)) -
+					Number(favoriteValues.has(a.value))
+			)
+			result.push(...group)
+			group = []
+		}
+
+		for (const option of options) {
+			if (option.type === 'header') {
+				appendGroup()
+				result.push(option)
+			} else {
+				group.push(option)
+			}
+		}
+		appendGroup()
+		return result
+	}, [options, favoriteType, favoriteValues])
+
 	const filtered = useMemo(() => {
-		if (!search) return options
+		if (!search) return sortedOptions
 		const lower = search.toLowerCase()
-		return options.filter((o) => {
+		return sortedOptions.filter((o) => {
 			const label = translateOptions ? t(o.label) : o.label
 			return label.toLowerCase().includes(lower)
 		})
-	}, [options, search, translateOptions, t])
+	}, [sortedOptions, search, translateOptions, t])
 
 	const selectedCount = isMultiple
 		? (props.values?.length ?? 0)
@@ -198,13 +246,15 @@ export function Combobox(props: ComboboxProps) {
 
 		function handleKey(e: KeyboardEvent) {
 			if (e.key === 'Escape') {
+				e.preventDefault()
+				e.stopPropagation()
 				setOpen(false)
 				triggerRef.current?.focus()
 			}
 		}
 
-		document.addEventListener('keydown', handleKey)
-		return () => document.removeEventListener('keydown', handleKey)
+		document.addEventListener('keydown', handleKey, true)
+		return () => document.removeEventListener('keydown', handleKey, true)
 	}, [open])
 
 	const select = useCallback(
@@ -305,41 +355,59 @@ export function Combobox(props: ComboboxProps) {
 
 	const selectedLabels = options.filter((o) => selectedSet.has(o.value))
 	const hasSelection = selectedLabels.length > 0
+	const visibleTags = selectedLabels.slice(0, maxTagCount)
+	const hiddenCount = selectedLabels.length - visibleTags.length
 
 	return (
 		<div className={cn('relative w-full', className)} ref={wrapperRef}>
 			<button
-				className="flex min-h-10 w-full cursor-pointer items-center justify-between rounded-lg border-2 border-primary/40 bg-card px-3 py-2 font-medium text-[13px]"
+				className="border-primary/40 bg-card flex min-h-10 w-full cursor-pointer items-center justify-between gap-1 overflow-hidden rounded-lg border-2 px-3 py-2 text-[13px] font-medium"
 				disabled={disabled}
 				onClick={() => setOpen((prev) => !prev)}
 				ref={triggerRef}
 				type="button"
 			>
 				{isMultiple ? (
-					<div className="flex w-0 flex-1 gap-1 overflow-hidden">
+					<div
+						className="flex min-w-0 flex-1 flex-nowrap items-center gap-1 overflow-hidden"
+						title={
+							hasSelection
+								? selectedLabels
+										.map((opt) => optionLabel(opt.label))
+										.join(', ')
+								: undefined
+						}
+					>
 						{hasSelection ? (
-							selectedLabels.map((opt) => (
-								<div
-									className="flex min-w-0 shrink items-center gap-1 rounded bg-muted px-1.5 py-0.5 text-xs"
-									key={opt.value}
-								>
-									<p className="min-w-0 flex-1 truncate">
-										{optionLabel(opt.label)}
-									</p>
-
-									<span
-										className="shrink-0 cursor-pointer"
-										onClick={(e) => {
-											e.stopPropagation()
-											removeTag(opt.value)
-										}}
+							<>
+								{visibleTags.map((opt) => (
+									<div
+										className="bg-muted flex max-w-30 min-w-0 shrink items-center gap-1 rounded px-1.5 py-0.5 text-xs"
+										key={opt.value}
 									>
-										<Icon icon="lucide:x" />
-									</span>
-								</div>
-							))
+										<p className="min-w-0 flex-1 truncate">
+											{optionLabel(opt.label)}
+										</p>
+
+										<span
+											className="shrink-0 cursor-pointer"
+											onClick={(e) => {
+												e.stopPropagation()
+												removeTag(opt.value)
+											}}
+										>
+											<Icon icon="lucide:x" />
+										</span>
+									</div>
+								))}
+								{hiddenCount > 0 && (
+									<div className="bg-muted shrink-0 rounded px-1.5 py-0.5 text-xs">
+										+{hiddenCount}
+									</div>
+								)}
+							</>
 						) : (
-							<span>{t(placeholder)}</span>
+							<span className="truncate">{t(placeholder)}</span>
 						)}
 					</div>
 				) : (
@@ -352,7 +420,7 @@ export function Combobox(props: ComboboxProps) {
 
 				<Icon
 					className={cn(
-						'ml-1 transition-transform',
+						'shrink-0 transition-transform',
 						open && 'rotate-90'
 					)}
 					icon="lucide:chevron-right"
@@ -364,17 +432,17 @@ export function Combobox(props: ComboboxProps) {
 						{open && (
 							<motion.div
 								animate="visible"
-								className="overflow-hidden rounded-lg border-2 border-primary/40 bg-card shadow-xl"
+								className="border-primary/40 bg-card overflow-hidden rounded-lg border-2 shadow-xl"
 								exit="hidden"
 								initial="hidden"
 								ref={dropdownRef}
 								style={dropdownStyle}
 								variants={dropdownVariants}
 							>
-								<div className="flex items-center gap-2 border-primary/40 border-b-2 px-3 py-2">
+								<div className="border-primary/40 flex items-center gap-2 border-b-2 px-3 py-2">
 									<Icon icon="lucide:search" />
 									<input
-										className="w-full bg-transparent font-medium text-sm outline-none"
+										className="w-full bg-transparent text-sm font-medium outline-none"
 										onChange={(e) =>
 											setSearch(e.target.value)
 										}
@@ -386,7 +454,7 @@ export function Combobox(props: ComboboxProps) {
 								</div>
 
 								{filtered.length === 0 ? (
-									<div className="px-3 py-6 text-center font-medium text-sm">
+									<div className="px-3 py-6 text-center text-sm font-medium">
 										{t(emptyText)}
 									</div>
 								) : (
@@ -414,7 +482,7 @@ export function Combobox(props: ComboboxProps) {
 													) {
 														return (
 															<div
-																className="pointer-events-none absolute top-0 left-0 flex w-full items-center px-3 font-medium text-[13px] text-muted-foreground uppercase tracking-wide"
+																className="text-muted-foreground pointer-events-none absolute top-0 left-0 flex w-full items-center px-3 text-[13px] font-medium tracking-wide uppercase"
 																key={
 																	option.value
 																}
@@ -443,9 +511,9 @@ export function Combobox(props: ComboboxProps) {
 													return (
 														<div
 															className={cn(
-																'absolute top-0 left-0 flex w-full cursor-pointer items-center gap-2 rounded px-2 py-1.5 font-medium text-[13px] transition-colors hover:bg-muted/50',
+																'hover:bg-muted/50 absolute top-0 left-0 flex w-full cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-[13px] font-medium transition-colors',
 																optionDisabled &&
-																	'cursor-not-allowed text-muted-foreground opacity-50',
+																	'text-muted-foreground cursor-not-allowed opacity-50',
 																highlightedIndex ===
 																	virtualItem.index &&
 																	'bg-muted/50'
@@ -474,11 +542,47 @@ export function Combobox(props: ComboboxProps) {
 																icon="lucide:check"
 															/>
 
-															<span className="truncate text-left">
+															<span className="min-w-0 flex-1 truncate text-left">
 																{optionLabel(
 																	option.label
 																)}
 															</span>
+
+															{favoriteType && (
+																<Button
+																	aria-label={`${t('me.nav.stars')}: ${optionLabel(option.label)}`}
+																	aria-pressed={favoriteValues.has(
+																		option.value
+																	)}
+																	className={cn(
+																		'focus-visible:outline-primary h-7 w-7 shrink-0 p-0 focus-visible:outline-2',
+																		favoriteValues.has(
+																			option.value
+																		) &&
+																			'text-warning hover:text-warning'
+																	)}
+																	onClick={(event) => {
+																		event.stopPropagation()
+																		toggleFavorite(
+																			favoriteType,
+																			option.value
+																		)
+																	}}
+																	onKeyDown={(event) => {
+																		if (
+																			event.key ===
+																				'Enter' ||
+																			event.key === ' '
+																		) {
+																			event.stopPropagation()
+																		}
+																	}}
+																	type="button"
+																	variant="ghost"
+																>
+																	<Icon icon="lucide:star" />
+																</Button>
+															)}
 														</div>
 													)
 												})}
