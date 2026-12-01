@@ -47,14 +47,14 @@ export function AssignMemberModal({
 										onClick={() => onAssign(m.id)}
 										variant={'secondary'}
 									>
-										<div className="bg-card flex size-8 items-center justify-center rounded-full text-sm font-semibold">
+										<div className="flex size-8 items-center justify-center rounded-full bg-card font-semibold text-sm">
 											{m.name.charAt(0)}
 										</div>
 										<div className="flex flex-col text-left">
-											<p className="text-sm font-semibold">
+											<p className="font-semibold text-sm">
 												{m.name}
 											</p>
-											<p className="text-muted-foreground text-xs font-semibold">
+											<p className="font-semibold text-muted-foreground text-xs">
 												{m.user?.name ?? m.rank}
 											</p>
 										</div>

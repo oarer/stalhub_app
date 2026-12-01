@@ -35,7 +35,7 @@ export function VoteConfirmDialog({
 					<Modal.Title>{t('awards.voteConfirm')}</Modal.Title>
 				</Modal.Header>
 				<Modal.Body className="flex flex-col gap-1.5">
-					<p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+					<p className="font-semibold text-muted-foreground text-xs uppercase tracking-wide">
 						{t('awards.voteFor')}
 					</p>
 					<p

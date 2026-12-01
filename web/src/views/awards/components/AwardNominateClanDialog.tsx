@@ -162,7 +162,7 @@ export default function AwardNominateClanDialog({
 						{selected && (
 							<motion.div
 								animate={{ opacity: 1, y: 0 }}
-								className="border-primary/30 bg-primary/5 rounded-xl border p-3"
+								className="rounded-xl border border-primary/30 bg-primary/5 p-3"
 								exit={{ opacity: 0, y: -4 }}
 								initial={{ opacity: 0, y: -4 }}
 								key={selected.id}
@@ -215,7 +215,7 @@ export default function AwardNominateClanDialog({
 								layout
 								transition={{ duration: 0.2 }}
 							>
-								<p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+								<p className="font-semibold text-muted-foreground text-xs uppercase tracking-wide">
 									{candidates.length > 0
 										? t('awards.nominateClan.ambiguous')
 										: t('awards.nominateClan.search')}
@@ -235,7 +235,7 @@ export default function AwardNominateClanDialog({
 														opacity: 1,
 														y: 0,
 													}}
-													className="group bg-card/60 hover:border-primary/40 hover:bg-accent rounded-xl border p-3 text-left transition-colors"
+													className="group rounded-xl border bg-card/60 p-3 text-left transition-colors hover:border-primary/40 hover:bg-accent"
 													exit={{ opacity: 0, y: -4 }}
 													initial={{
 														opacity: 0,
@@ -266,7 +266,7 @@ export default function AwardNominateClanDialog({
 															)}
 															{option.name}
 														</p>
-														<div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+														<div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground text-xs">
 															<UnoFaction
 																faction={
 																	option.faction

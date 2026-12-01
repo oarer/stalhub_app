@@ -22,11 +22,11 @@ export function ResultsCategorySelect({
 	return (
 		<div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
 			<div className="flex flex-col gap-2 text-center">
-				<span className="text-primary text-xs font-semibold tracking-[0.24em] uppercase">
+				<span className="font-semibold text-primary text-xs uppercase tracking-[0.24em]">
 					{t('results.ceremony')}
 				</span>
 				<h2
-					className={`${mtsExtended.className} text-3xl font-semibold tracking-tight sm:text-4xl`}
+					className={`${mtsExtended.className} font-semibold text-3xl tracking-tight sm:text-4xl`}
 				>
 					{t('results.selectStart')}
 				</h2>
@@ -38,12 +38,12 @@ export function ResultsCategorySelect({
 
 					return (
 						<button
-							className="group border-border/70 bg-card/60 hover:border-primary/50 flex flex-col overflow-hidden rounded-2xl border text-left transition-colors"
+							className="group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card/60 text-left transition-colors hover:border-primary/50"
 							key={category.id}
 							onClick={() => onStartCategory(category.slug)}
 							type="button"
 						>
-							<div className="bg-muted relative aspect-video w-full overflow-hidden">
+							<div className="relative aspect-video w-full overflow-hidden bg-muted">
 								{image ? (
 									<Image
 										alt={category.title}
@@ -55,18 +55,18 @@ export function ResultsCategorySelect({
 								) : (
 									<div className="flex size-full items-center justify-center">
 										<Icon
-											className="text-primary text-4xl"
+											className="text-4xl text-primary"
 											icon="lucide:trophy"
 										/>
 									</div>
 								)}
 							</div>
 							<div className="flex items-center justify-between gap-3 p-4">
-								<p className="truncate text-sm font-medium">
+								<p className="truncate font-medium text-sm">
 									{category.title}
 								</p>
 								<Icon
-									className="text-muted-foreground shrink-0 transition-transform group-hover:translate-x-0.5"
+									className="shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5"
 									icon="lucide:chevron-right"
 								/>
 							</div>

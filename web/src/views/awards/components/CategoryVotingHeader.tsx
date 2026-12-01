@@ -23,18 +23,17 @@ export function CategoryVotingHeader({
 	onShare: () => void
 }) {
 	const t = useTranslations()
-	const selected = category.my_vote_nominee_id
 
 	return (
-		<div className="border-border/50 flex flex-col gap-4 border-b pb-2 md:flex-row md:items-center">
+		<div className="flex flex-col gap-4 border-border/50 border-b pb-2 md:flex-row md:items-center">
 			<div className="flex flex-1 flex-col gap-1">
-				<span className="text-primary text-xs font-semibold tracking-[0.2em] uppercase">
+				<span className="font-semibold text-primary text-xs uppercase tracking-[0.2em]">
 					{published
 						? t('awards.results.resultsTagline')
 						: t(`awards.voteForKind.${category.kind}`)}
 				</span>
 				<h2
-					className={`${mtsExtended.className} text-2xl font-semibold tracking-tight`}
+					className={`${mtsExtended.className} font-semibold text-2xl tracking-tight`}
 				>
 					{category.title}
 				</h2>

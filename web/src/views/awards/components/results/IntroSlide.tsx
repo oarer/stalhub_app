@@ -18,7 +18,7 @@ export function IntroSlide({ category }: { category: AwardResultsCategory }) {
 		<div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-6 text-center">
 			<motion.div
 				animate={{ opacity: 1, rotate: 0, scale: 1 }}
-				className="bg-muted ring-primary/40 relative flex size-32 items-center justify-center overflow-hidden rounded-3xl ring-2 sm:size-40"
+				className="relative flex size-32 items-center justify-center overflow-hidden rounded-3xl bg-muted ring-2 ring-primary/40 sm:size-40"
 				initial={{ opacity: 0, rotate: -8, scale: 0.7 }}
 				transition={{
 					damping: 16,
@@ -36,7 +36,7 @@ export function IntroSlide({ category }: { category: AwardResultsCategory }) {
 					/>
 				) : (
 					<Icon
-						className="text-primary text-5xl"
+						className="text-5xl text-primary"
 						icon="lucide:trophy"
 					/>
 				)}
@@ -47,17 +47,17 @@ export function IntroSlide({ category }: { category: AwardResultsCategory }) {
 				initial={{ opacity: 0, y: 20 }}
 				transition={{ delay: 0.15, duration: 0.4 }}
 			>
-				<span className="text-primary text-xs font-semibold tracking-[0.24em] uppercase">
+				<span className="font-semibold text-primary text-xs uppercase tracking-[0.24em]">
 					{t('results.ceremony')}
 				</span>
 				<h2
-					className={`${mtsExtended.className} text-3xl font-semibold tracking-tight sm:text-4xl`}
+					className={`${mtsExtended.className} font-semibold text-3xl tracking-tight sm:text-4xl`}
 				>
 					{category.title}
 				</h2>
 				{category.description &&
 					category.description !== category.title && (
-						<p className="text-muted-foreground text-balance">
+						<p className="text-balance text-muted-foreground">
 							{category.description}
 						</p>
 					)}

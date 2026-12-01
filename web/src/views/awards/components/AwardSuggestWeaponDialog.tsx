@@ -104,7 +104,7 @@ export default function AwardSuggestWeaponDialog({
 						{selected && (
 							<motion.div
 								animate={{ opacity: 1, y: 0 }}
-								className="border-primary/30 bg-primary/5 flex items-center gap-3 rounded-xl border p-3"
+								className="flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/5 p-3"
 								exit={{ opacity: 0, y: -4 }}
 								initial={{ opacity: 0, y: -4 }}
 								key={selected.id}
@@ -138,7 +138,7 @@ export default function AwardSuggestWeaponDialog({
 						<div className="flex max-h-64 flex-col gap-2 overflow-y-auto pr-1">
 							{options.map((option) => (
 								<button
-									className="bg-card/60 hover:border-primary/40 hover:bg-accent flex items-center gap-3 rounded-xl border p-3 text-left transition-colors"
+									className="flex items-center gap-3 rounded-xl border bg-card/60 p-3 text-left transition-colors hover:border-primary/40 hover:bg-accent"
 									key={option.id}
 									onClick={() => {
 										setSelected(option)

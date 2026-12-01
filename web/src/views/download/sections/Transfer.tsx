@@ -58,29 +58,29 @@ export default function Transfer() {
 	return (
 		<section className="flex flex-col gap-4">
 			<h1
-				className={`${mtsExtended.className} text-[22px] leading-none font-medium`}
+				className={`${mtsExtended.className} font-medium text-[22px] leading-none`}
 			>
 				{t('download.title')}
 			</h1>
 
 			<Card.Root className="gap-5">
-				<p className="text-foreground font-medium">
+				<p className="font-medium text-foreground">
 					{t('download.description')}
 				</p>
 
 				<div className="flex flex-col gap-1">
-					<span className="text-sm font-semibold">
+					<span className="font-semibold text-sm">
 						{t('download.include')}
 					</span>
 					{entriesList.length === 0 ? (
-						<p className="text-foreground text-sm font-semibold">
+						<p className="font-semibold text-foreground text-sm">
 							{t('download.empty')}
 						</p>
 					) : (
 						<ul className="flex flex-wrap gap-2">
 							{entriesList.map(([key, value]) => (
 								<li
-									className="bg-accent/50 flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold"
+									className="flex items-center gap-1.5 rounded-lg bg-accent/50 px-2.5 py-1 font-semibold text-xs"
 									key={key}
 								>
 									<Icon
@@ -89,7 +89,7 @@ export default function Transfer() {
 									/>
 									<span>{key}</span>
 									<span
-										className={`text-foreground font-mono`}
+										className={`font-mono text-foreground`}
 									>
 										{formatBytes(value.length)}
 									</span>
@@ -98,7 +98,7 @@ export default function Transfer() {
 						</ul>
 					)}
 					<p
-						className={`text-foreground font-mono text-xs font-semibold`}
+						className={`font-mono font-semibold text-foreground text-xs`}
 					>
 						{t('download.total', {
 							count: entriesList.length,
@@ -124,7 +124,7 @@ export default function Transfer() {
 					<div className="flex flex-col gap-2">
 						<div className="flex items-center gap-2">
 							<input
-								className={`border-muted bg-card/50 w-full rounded-lg border-2 px-3 py-2 font-mono text-xs font-semibold`}
+								className={`w-full rounded-lg border-2 border-muted bg-card/50 px-3 py-2 font-mono font-semibold text-xs`}
 								readOnly
 								value={link}
 							/>
@@ -145,13 +145,13 @@ export default function Transfer() {
 								{t('download.open')}
 							</a>
 							{oversize && (
-								<span className="text-destructive flex items-center gap-1.5 text-sm font-semibold">
+								<span className="flex items-center gap-1.5 font-semibold text-destructive text-sm">
 									<Icon icon="lucide:triangle-alert" />
 									{t('download.oversize')}
 								</span>
 							)}
 						</div>
-						<p className="text-foreground text-xs font-semibold">
+						<p className="font-semibold text-foreground text-xs">
 							{t('download.hint')}
 						</p>
 					</div>

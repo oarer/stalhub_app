@@ -40,7 +40,7 @@ export function CategoryNominees({
 
 	if (category.nominees.length === 0) {
 		return (
-			<p className="text-muted-foreground py-8 text-center">
+			<p className="py-8 text-center text-muted-foreground">
 				{t('empty')}
 			</p>
 		)

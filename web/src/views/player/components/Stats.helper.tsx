@@ -22,13 +22,13 @@ export function StatsSection({ title, icon, stats }: StatsSectionProps) {
 	return (
 		<section aria-labelledby={`stats-${title}`} className="space-y-3">
 			<div className="flex items-center gap-2">
-				<div className="bg-primary/15 text-primary rounded-lg p-1.5">
+				<div className="rounded-lg bg-primary/15 p-1.5 text-primary">
 					<Icon aria-hidden="true" icon={icon} />
 				</div>
-				<h3 className="text-lg font-semibold" id={`stats-${title}`}>
+				<h3 className="font-semibold text-lg" id={`stats-${title}`}>
 					{t(`player.category.${title}`)}
 				</h3>
-				<span className={`text-muted-foreground font-mono text-xs`}>
+				<span className={`font-mono text-muted-foreground text-xs`}>
 					{stats.length}
 				</span>
 			</div>
@@ -38,23 +38,23 @@ export function StatsSection({ title, icon, stats }: StatsSectionProps) {
 						messageToString(stat.meta?.name, locale) || stat.id
 					return (
 						<div
-							className="border-muted bg-card/60 hover:border-primary/40 min-w-0 rounded-lg border px-3 py-2.5 transition-colors"
+							className="min-w-0 rounded-lg border border-muted bg-card/60 px-3 py-2.5 transition-colors hover:border-primary/40"
 							key={stat.id}
 						>
 							<p
-								className="text-muted-foreground truncate text-sm font-semibold"
+								className="truncate font-semibold text-muted-foreground text-sm"
 								title={name}
 							>
 								{name}
 							</p>
 							<p
-								className={`font-mono text-base font-semibold wrap-break-word`}
+								className={`wrap-break-word font-mono font-semibold text-base`}
 							>
 								{formatStatValue(stat, locale, t)}
 							</p>
 							{!stat.meta && (
 								<code
-									className="text-muted-foreground block truncate text-xs"
+									className="block truncate text-muted-foreground text-xs"
 									title={stat.id}
 								>
 									{stat.id}

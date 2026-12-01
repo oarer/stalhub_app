@@ -41,10 +41,10 @@ export function PostPoll({
 
 	return (
 		<div
-			className="border-primary/25 bg-card/60 flex flex-col gap-3 rounded-lg border p-4"
+			className="flex flex-col gap-3 rounded-lg border border-primary/25 bg-card/60 p-4"
 			onClick={(event) => event.stopPropagation()}
 		>
-			<div className="text-primary flex items-center gap-2 font-semibold">
+			<div className="flex items-center gap-2 font-semibold text-primary">
 				<Icon icon="lucide:bar-chart-3" />
 				{poll.question}
 			</div>
@@ -56,18 +56,18 @@ export function PostPoll({
 					const checked = selected.includes(option.id)
 					return (
 						<label
-							className="border-primary/20 relative flex cursor-pointer items-center gap-3 overflow-hidden rounded-md border px-3 py-2 text-sm"
+							className="relative flex cursor-pointer items-center gap-3 overflow-hidden rounded-md border border-primary/20 px-3 py-2 text-sm"
 							key={option.id}
 						>
 							{(hasVoted || poll.total_votes > 0) && (
 								<span
-									className="bg-primary/10 absolute inset-y-0 left-0"
+									className="absolute inset-y-0 left-0 bg-primary/10"
 									style={{ width: `${percent}%` }}
 								/>
 							)}
 							<input
 								checked={checked}
-								className="accent-primary relative z-1"
+								className="relative z-1 accent-primary"
 								name={`poll-${postId}`}
 								onChange={() =>
 									setSelected((current) =>
@@ -100,7 +100,7 @@ export function PostPoll({
 					)
 				})}
 			</div>
-			<div className="text-foreground flex items-center justify-between gap-2 text-xs">
+			<div className="flex items-center justify-between gap-2 text-foreground text-xs">
 				<span>{t('post.poll.votes', { count: poll.total_votes })}</span>
 				<div className="flex gap-2">
 					{hasVoted && (

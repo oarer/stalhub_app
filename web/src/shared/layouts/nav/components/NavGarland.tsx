@@ -27,7 +27,6 @@ function waveY(t: number) {
 
 export default function NavGarland() {
 	const paused = useWinterStore((s) => s.paused)
-	const autoPause = useWinterStore((s) => s.autoPause)
 	const winterEnabled = useWinterEnabled()
 
 	const [visible, setVisible] = useState(false)

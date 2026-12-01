@@ -23,7 +23,7 @@ export function BarterItem({ item, amount, locale }: Props) {
 		>
 			<Image
 				alt={messageToString(item.lines, locale)}
-				className="transition-transform group-hover:scale-110 group-hover:-rotate-5"
+				className="transition-transform group-hover:-rotate-5 group-hover:scale-110"
 				height={52}
 				src={`https://cdn.stalhub.dev/db/icons${item.category}.png`}
 				width={52}

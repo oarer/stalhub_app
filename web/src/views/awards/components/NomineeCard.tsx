@@ -25,7 +25,7 @@ export function NomineeCard({
 
 	return (
 		<article className="group flex h-full flex-col gap-2">
-			<div className="bg-muted relative aspect-square overflow-hidden rounded-lg transition-transform duration-300 group-hover:scale-[1.02]">
+			<div className="relative aspect-square overflow-hidden rounded-lg bg-muted transition-transform duration-300 group-hover:scale-[1.02]">
 				{avatar ? (
 					<Image
 						alt={candidate.name}
@@ -35,16 +35,16 @@ export function NomineeCard({
 						src={avatar}
 					/>
 				) : (
-					<div className="from-primary/25 via-card to-primary/10 flex h-full items-center justify-center bg-linear-to-br">
+					<div className="flex h-full items-center justify-center bg-linear-to-br from-primary/25 via-card to-primary/10">
 						<Icon
-							className="text-primary/70 text-4xl"
+							className="text-4xl text-primary/70"
 							icon="lucide:sparkles"
 						/>
 					</div>
 				)}
 			</div>
 
-			<h3 className="line-clamp-2 text-center text-sm font-semibold tracking-tight sm:text-base">
+			<h3 className="line-clamp-2 text-center font-semibold text-sm tracking-tight sm:text-base">
 				{candidate.name}
 			</h3>
 

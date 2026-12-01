@@ -142,9 +142,9 @@ export function BuildLiteHeader({
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="flex items-center gap-2">
-				<div className="bg-primary w-1 shrink-0 self-stretch" />
+				<div className="w-1 shrink-0 self-stretch bg-primary" />
 				<h1
-					className={`${mtsExtended.className} text-primary text-[28px] leading-none font-semibold`}
+					className={`${mtsExtended.className} font-semibold text-[28px] text-primary leading-none`}
 				>
 					{currentBuild ? currentBuild.name : t('build.new_build')}
 				</h1>
@@ -276,7 +276,7 @@ export function BuildLiteHeader({
 									</div>
 									<Divider className="my-1" />
 									<div className="flex flex-col gap-2">
-										<p className="text-foreground text-sm font-medium">
+										<p className="font-medium text-foreground text-sm">
 											{t('buildsLite.tagsLabel')}
 										</p>
 										<div className="flex flex-wrap gap-2">

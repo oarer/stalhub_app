@@ -176,7 +176,7 @@ export default function ItemsView({ path, id, githubUrl }: ItemsViewProps) {
 
 						<div className="space-y-2 text-center">
 							<h1
-								className={`${mtsExtended.className} text-xl font-semibold`}
+								className={`${mtsExtended.className} font-semibold text-xl`}
 								style={{
 									color:
 										infoColorMap[data.color as InfoColor] ||
@@ -185,7 +185,7 @@ export default function ItemsView({ path, id, githubUrl }: ItemsViewProps) {
 							>
 								{messageToString(data.name, locale) || data.id}
 							</h1>
-							<p className="text-foreground text-sm font-medium">
+							<p className="font-medium text-foreground text-sm">
 								{categoryLabel}
 							</p>
 						</div>
@@ -208,20 +208,20 @@ export default function ItemsView({ path, id, githubUrl }: ItemsViewProps) {
 				</Card.Root>
 
 				<div className="flex flex-col gap-4">
-					<Card.Root className="border-primary/20 relative overflow-hidden">
+					<Card.Root className="relative overflow-hidden border-primary/20">
 						<Card.Content className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
 							<div className="flex items-center gap-3">
-								<span className="bg-primary/15 text-primary flex size-11 shrink-0 items-center justify-center rounded-xl">
+								<span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
 									<Icon
 										className="text-2xl"
 										icon="lucide:gavel"
 									/>
 								</span>
 								<div>
-									<p className="text-muted-foreground text-xs font-semibold tracking-widest uppercase">
+									<p className="font-semibold text-muted-foreground text-xs uppercase tracking-widest">
 										{t('items.auction.title')}
 									</p>
-									<p className="text-foreground text-sm font-medium">
+									<p className="font-medium text-foreground text-sm">
 										{t('items.auction.cta')}
 									</p>
 								</div>
@@ -243,7 +243,7 @@ export default function ItemsView({ path, id, githubUrl }: ItemsViewProps) {
 
 					{barter && hasBarter && (
 						<div className="space-y-3">
-							<h2 className="text-foreground text-lg font-semibold">
+							<h2 className="font-semibold text-foreground text-lg">
 								{t('barter.currency_options.barter')}
 							</h2>
 							<Barter data={barter} />

@@ -21,7 +21,7 @@ export default function SupportText({
 	const t = useTranslations()
 
 	return (
-		<p className="dark:text-muted-foreground text-center text-xs font-semibold tracking-widest uppercase">
+		<p className="text-center font-semibold text-xs uppercase tracking-widest dark:text-muted-foreground">
 			{identifierLabel} <br />
 			{t('errors.support.thenContact')}{' '}
 			<Link
@@ -36,7 +36,7 @@ export default function SupportText({
 			{identifierPrefix.toLowerCase()} <br />
 			{identifierValue ? (
 				<button
-					className="text-muted-foreground cursor-pointer tracking-widest uppercase"
+					className="cursor-pointer text-muted-foreground uppercase tracking-widest"
 					onClick={() =>
 						navigator.clipboard.writeText(identifierValue)
 					}

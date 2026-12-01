@@ -55,7 +55,7 @@ export function PaymentStagesEditor({
 					)
 				return (
 					<Card.Root
-						className="ring-border/40 gap-3 ring-1"
+						className="gap-3 ring-1 ring-border/40"
 						key={stage.id}
 					>
 						<Field

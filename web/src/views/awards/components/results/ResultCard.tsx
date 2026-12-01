@@ -55,12 +55,12 @@ export function ResultCard({
 			initial={{ opacity: 0, y: 16 }}
 			transition={{ delay, duration: 0.35, ease: 'easeOut' }}
 		>
-			<div className="bg-muted relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl sm:size-24">
+			<div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-muted sm:size-24">
 				{hidden ? (
 					<>
-						<div className="from-muted via-card to-muted absolute inset-0 bg-gradient-to-br" />
-						<div className="bg-background/40 absolute inset-0 backdrop-blur-sm" />
-						<span className="text-primary/60 relative text-2xl font-semibold">
+						<div className="absolute inset-0 bg-gradient-to-br from-muted via-card to-muted" />
+						<div className="absolute inset-0 bg-background/40 backdrop-blur-sm" />
+						<span className="relative font-semibold text-2xl text-primary/60">
 							?
 						</span>
 					</>
@@ -73,7 +73,7 @@ export function ResultCard({
 						src={avatar}
 					/>
 				) : (
-					<span className="text-primary text-2xl font-semibold">
+					<span className="font-semibold text-2xl text-primary">
 						{name.slice(0, 1).toUpperCase()}
 					</span>
 				)}
@@ -81,10 +81,10 @@ export function ResultCard({
 
 			<div className="flex min-w-0 flex-1 flex-col justify-center gap-1">
 				{hidden ? (
-					<div className="bg-muted-foreground/20 h-5 w-1/2 max-w-48 rounded" />
+					<div className="h-5 w-1/2 max-w-48 rounded bg-muted-foreground/20" />
 				) : (
 					<>
-						<p className="truncate text-sm font-semibold sm:text-base">
+						<p className="truncate font-semibold text-sm sm:text-base">
 							{name}
 						</p>
 						{nominee?.description && (
@@ -99,7 +99,7 @@ export function ResultCard({
 								</p>
 								{nominee.description.length > 80 && (
 									<button
-										className="text-primary w-fit text-xs hover:underline"
+										className="w-fit text-primary text-xs hover:underline"
 										onClick={() =>
 											setExpanded((value) => !value)
 										}
@@ -120,7 +120,7 @@ export function ResultCard({
 				{showPlace ? (
 					<span
 						className={cn(
-							'text-sm font-semibold',
+							'font-semibold text-sm',
 							highlight ? 'text-primary' : 'text-foreground'
 						)}
 					>

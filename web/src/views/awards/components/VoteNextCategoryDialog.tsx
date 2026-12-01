@@ -31,7 +31,7 @@ export function VoteNextCategoryDialog({
 					<p className="text-muted-foreground">
 						{t('awards.nextCategory')}
 					</p>
-					<p className="text-base font-semibold">
+					<p className="font-semibold text-base">
 						{category.title}
 					</p>
 				</Modal.Body>

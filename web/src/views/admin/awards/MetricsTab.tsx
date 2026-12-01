@@ -121,7 +121,7 @@ export default function MetricsTab({
 						>
 							<div className="flex items-start justify-between gap-2">
 								<div className="flex flex-col">
-									<p className="text-sm font-semibold">
+									<p className="font-semibold text-sm">
 										{title(
 											category.title_i18n as Record<
 												string,
@@ -135,7 +135,7 @@ export default function MetricsTab({
 									</span>
 								</div>
 								<div className="text-right">
-									<p className="text-sm font-semibold">
+									<p className="font-semibold text-sm">
 										{category.votes_count}
 									</p>
 									<span className="text-muted-foreground text-xs">
@@ -146,15 +146,15 @@ export default function MetricsTab({
 							<div className="grid max-h-80 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
 								{category.nominees.map((nominee) => (
 									<div
-										className="border-border/60 flex min-w-0 items-center gap-2 rounded-lg border p-2"
+										className="flex min-w-0 items-center gap-2 rounded-lg border border-border/60 p-2"
 										key={nominee.id}
 									>
 										<DonutChart percent={nominee.share} />
 										<div className="flex min-w-0 flex-col">
-											<span className="truncate text-xs font-medium">
+											<span className="truncate font-medium text-xs">
 												{nominee.name}
 											</span>
-											<span className="text-muted-foreground text-[11px] tabular-nums">
+											<span className="text-[11px] text-muted-foreground tabular-nums">
 												{nominee.votes_count}{' '}
 												{t(
 													'admin.awards.metrics.votes'
@@ -226,7 +226,7 @@ function DonutChart({
 				/>
 			</g>
 			<text
-				className="text-foreground fill-current text-[10px] font-semibold tabular-nums"
+				className="fill-current font-semibold text-[10px] text-foreground tabular-nums"
 				dominantBaseline="central"
 				textAnchor="middle"
 				x={size / 2}
@@ -328,7 +328,7 @@ function Timeline({ data }: { data: AdminAwardMetrics | undefined }) {
 
 	if (buckets.length === 0)
 		return (
-			<p className="text-muted-foreground py-6 text-center text-sm">
+			<p className="py-6 text-center text-muted-foreground text-sm">
 				{t('admin.awards.metrics.noData')}
 			</p>
 		)

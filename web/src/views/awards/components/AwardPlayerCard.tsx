@@ -44,14 +44,14 @@ export function AwardPlayerCard({
 	return (
 		<article
 			className={cn(
-				'bg-card ring-primary/20 relative flex w-full items-center gap-3 rounded-2xl p-3 shadow-lg ring-2 transition-all duration-300',
+				'relative flex w-full items-center gap-3 rounded-2xl bg-card p-3 shadow-lg ring-2 ring-primary/20 transition-all duration-300',
 				selected
 					? 'bg-primary/10 ring-primary'
 					: 'hover:ring-primary/40'
 			)}
 		>
 			{avatar ? (
-				<div className="bg-muted ring-primary/30 relative size-12 shrink-0 overflow-hidden rounded-full ring-2">
+				<div className="relative size-12 shrink-0 overflow-hidden rounded-full bg-muted ring-2 ring-primary/30">
 					<Image
 						alt={name}
 						className="object-cover"
@@ -63,7 +63,7 @@ export function AwardPlayerCard({
 			) : (
 				<div
 					className={cn(
-						'flex size-12 shrink-0 items-center justify-center rounded-full text-lg font-semibold ring-2',
+						'flex size-12 shrink-0 items-center justify-center rounded-full font-semibold text-lg ring-2',
 						factionColor ?? 'text-primary',
 						selected ? 'ring-primary' : 'ring-primary/30'
 					)}
@@ -74,7 +74,7 @@ export function AwardPlayerCard({
 
 			<div className="flex min-w-0 flex-1 flex-col">
 				<span className="truncate font-semibold">{name}</span>
-				<span className="text-muted-foreground flex items-center gap-2 truncate text-xs">
+				<span className="flex items-center gap-2 truncate text-muted-foreground text-xs">
 					{region && <span>{region}</span>}
 					{faction && (
 						<>

@@ -6,7 +6,6 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { mtsExtended, mtsWide } from '@/app/fonts'
 import { CLink } from '@/components/ui/Link'
-import { useWinterEnabled } from '@/stores/useWinter.store'
 import styles from '../../../shared/styles/Hero.module.css'
 
 const CHIBIS = [
@@ -21,7 +20,6 @@ const CHIBIS = [
 export default function Hero() {
 	const t = useTranslations('landing.awards_hero')
 	const shouldReduceMotion = useReducedMotion()
-	const winterEnabled = useWinterEnabled()
 
 	const rise = (delay: number) => ({
 		initial: {
@@ -44,7 +42,7 @@ export default function Hero() {
 			<div className="mx-auto grid w-full items-center gap-14 lg:grid-cols-[1.1fr_0.95fr] lg:gap-16">
 				<div className="flex min-w-0 flex-col gap-6">
 					<motion.h1
-						className={`${mtsWide.className} text-foreground text-[34px] leading-[1.06] font-semibold tracking-tight text-balance sm:text-5xl xl:text-[56px]`}
+						className={`${mtsWide.className} text-balance font-semibold text-[34px] text-foreground leading-[1.06] tracking-tight sm:text-5xl xl:text-[56px]`}
 						{...rise(0.06)}
 					>
 						{t.rich('title', {
@@ -55,7 +53,7 @@ export default function Hero() {
 					</motion.h1>
 
 					<motion.p
-						className={`${mtsExtended.className} text-muted-foreground max-w-xl text-[15px] leading-relaxed font-medium sm:text-base`}
+						className={`${mtsExtended.className} max-w-xl font-medium text-[15px] text-muted-foreground leading-relaxed sm:text-base`}
 						{...rise(0.14)}
 					>
 						{t('news')}

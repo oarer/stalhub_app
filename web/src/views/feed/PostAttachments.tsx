@@ -24,19 +24,19 @@ export function PostAttachments({
 				(build) =>
 					build && (
 						<Link
-							className="border-primary/20 hover:border-primary/40 hover:bg-muted/20 flex flex-col gap-2 rounded-2xl border p-3 transition-colors"
+							className="flex flex-col gap-2 rounded-2xl border border-primary/20 p-3 transition-colors hover:border-primary/40 hover:bg-muted/20"
 							href={`/builds/${build.external_id ?? build.id}`}
 							key={`build-${build.id}`}
 						>
 							<span className="flex items-center gap-2">
 								<Icon
-									className="text-primary/70 size-4 shrink-0"
+									className="size-4 shrink-0 text-primary/70"
 									icon="lucide:boxes"
 								/>
-								<span className="truncate text-sm font-semibold">
+								<span className="truncate font-semibold text-sm">
 									{build.title}
 								</span>
-								<span className="text-foreground ml-auto shrink-0 text-[11px]">
+								<span className="ml-auto shrink-0 text-[11px] text-foreground">
 									{t('feed.attachments.build')}
 								</span>
 							</span>
@@ -48,19 +48,19 @@ export function PostAttachments({
 				(list) =>
 					list && (
 						<Link
-							className="border-primary/20 hover:border-primary/40 hover:bg-muted/20 flex flex-col gap-2 rounded-2xl border p-3 transition-colors"
+							className="flex flex-col gap-2 rounded-2xl border border-primary/20 p-3 transition-colors hover:border-primary/40 hover:bg-muted/20"
 							href={`/tierlists/${list.external_id ?? list.id}`}
 							key={`tier-${list.id}`}
 						>
 							<span className="flex items-center gap-2">
 								<Icon
-									className="text-primary/70 size-4 shrink-0"
+									className="size-4 shrink-0 text-primary/70"
 									icon="lucide:layout-list"
 								/>
-								<span className="truncate text-sm font-semibold">
+								<span className="truncate font-semibold text-sm">
 									{list.title}
 								</span>
-								<span className="text-foreground ml-auto shrink-0 text-[11px]">
+								<span className="ml-auto shrink-0 text-[11px] text-foreground">
 									{t('feed.attachments.tier_list')}
 								</span>
 							</span>

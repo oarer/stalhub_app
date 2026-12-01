@@ -99,7 +99,7 @@ export default function AuctionTabs({
 			<Tabs.Root className="w-full" defaultValue="current">
 				<Tabs.List className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
 					<Tabs.Trigger
-						className="gap-1.5 px-1.5 text-[11px] whitespace-nowrap sm:gap-2 sm:px-2 sm:text-base"
+						className="gap-1.5 whitespace-nowrap px-1.5 text-[11px] sm:gap-2 sm:px-2 sm:text-base"
 						value="current"
 					>
 						<Icon
@@ -111,7 +111,7 @@ export default function AuctionTabs({
 					</Tabs.Trigger>
 
 					<Tabs.Trigger
-						className="gap-1.5 px-1.5 text-[11px] whitespace-nowrap sm:gap-2 sm:px-2 sm:text-base"
+						className="gap-1.5 whitespace-nowrap px-1.5 text-[11px] sm:gap-2 sm:px-2 sm:text-base"
 						value="history"
 					>
 						<Icon
@@ -123,7 +123,7 @@ export default function AuctionTabs({
 					</Tabs.Trigger>
 
 					<Tabs.Trigger
-						className="col-span-2 gap-1.5 px-1.5 text-[11px] whitespace-nowrap sm:col-span-1 sm:gap-2 sm:px-2 sm:text-base"
+						className="col-span-2 gap-1.5 whitespace-nowrap px-1.5 text-[11px] sm:col-span-1 sm:gap-2 sm:px-2 sm:text-base"
 						value="charts"
 					>
 						<Icon
@@ -153,9 +153,9 @@ export default function AuctionTabs({
 				<Tabs.Content value="charts">
 					<div className="flex flex-col gap-4">
 						<section className="flex flex-col gap-2">
-							<h3 className="text-foreground flex items-center gap-2 text-sm font-semibold">
+							<h3 className="flex items-center gap-2 font-semibold text-foreground text-sm">
 								<Icon
-									className="text-primary text-lg"
+									className="text-lg text-primary"
 									icon="lucide:landmark"
 								/>
 								{t('items.auction.current')}
@@ -164,9 +164,9 @@ export default function AuctionTabs({
 						</section>
 
 						<section className="flex flex-col gap-2">
-							<h3 className="text-foreground flex items-center gap-2 text-sm font-semibold">
+							<h3 className="flex items-center gap-2 font-semibold text-foreground text-sm">
 								<Icon
-									className="text-primary text-lg"
+									className="text-lg text-primary"
 									icon="lucide:book-open-text"
 								/>
 								{t('items.auction.history')}
@@ -184,7 +184,7 @@ function CountBadge({ value }: { value: number }) {
 	if (value <= 0) return null
 
 	return (
-		<span className="bg-primary/15 text-primary rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums sm:text-[11px]">
+		<span className="rounded-full bg-primary/15 px-1.5 py-0.5 font-bold font-mono text-[10px] text-primary tabular-nums sm:text-[11px]">
 			{value}
 		</span>
 	)

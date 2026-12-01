@@ -41,7 +41,7 @@ export function DeleteAccountModal({
 						{t.rich('me.settings.deleteConfirmDesc', {
 							username,
 							bold: (chunks) => (
-								<span className="text-destructive font-semibold">
+								<span className="font-semibold text-destructive">
 									{chunks}
 								</span>
 							),
@@ -50,7 +50,7 @@ export function DeleteAccountModal({
 				</Modal.Header>
 				<Modal.Body>
 					<Input
-						className="border-destructive/20 bg-card focus:border-destructive/50 w-full rounded-lg border px-3 py-2 text-sm outline-none"
+						className="w-full rounded-lg border border-destructive/20 bg-card px-3 py-2 text-sm outline-none focus:border-destructive/50"
 						onChange={(e) => setConfirmNickname(e.target.value)}
 						placeholder={t('me.settings.deletePlaceholder')}
 						value={confirmNickname}

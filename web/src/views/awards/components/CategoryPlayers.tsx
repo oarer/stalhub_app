@@ -70,7 +70,7 @@ export function CategoryPlayers({
 	return (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-col gap-3 rounded-2xl border p-4 sm:p-5">
-				<p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">
+				<p className="font-semibold text-primary text-xs uppercase tracking-[0.18em]">
 					{t('player.searchLabel')}
 				</p>
 				<div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -86,9 +86,9 @@ export function CategoryPlayers({
 					</div>
 					<button
 						className={cn(
-							'flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors',
+							'flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg px-4 font-semibold text-sm transition-colors',
 							voted || !name.trim() || !canVote
-								? 'bg-muted text-muted-foreground cursor-not-allowed'
+								? 'cursor-not-allowed bg-muted text-muted-foreground'
 								: 'bg-primary text-primary-foreground hover:opacity-90'
 						)}
 						disabled={voted || !name.trim() || !canVote}
@@ -166,7 +166,7 @@ export function CategoryPlayers({
 			<div className="flex flex-col gap-2">
 				<div className="flex items-center gap-2">
 					<Icon className="text-primary" icon="lucide:flame" />
-					<p className="text-xs font-semibold tracking-[0.18em] uppercase">
+					<p className="font-semibold text-xs uppercase tracking-[0.18em]">
 						{t('player.topTitle')}
 					</p>
 				</div>
@@ -174,7 +174,7 @@ export function CategoryPlayers({
 					{t('player.topDescription')}
 				</p>
 				{top.length === 0 ? (
-					<p className="text-muted-foreground py-4 text-center text-sm">
+					<p className="py-4 text-center text-muted-foreground text-sm">
 						{t('empty')}
 					</p>
 				) : (

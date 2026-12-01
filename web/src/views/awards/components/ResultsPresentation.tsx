@@ -71,7 +71,7 @@ export default function ResultsPresentation({
 							{t('results.back')}
 						</Button>
 					)}
-					<span className="text-muted-foreground truncate text-xs font-semibold tracking-[0.2em] uppercase">
+					<span className="truncate font-semibold text-muted-foreground text-xs uppercase tracking-[0.2em]">
 						{pageTitle ?? t('results.ceremony')}
 					</span>
 				</div>
@@ -118,7 +118,7 @@ export default function ResultsPresentation({
 			</div>
 
 			{started && (
-				<div className="border-border/60 flex items-center justify-between gap-3 border-t pt-3">
+				<div className="flex items-center justify-between gap-3 border-border/60 border-t pt-3">
 					<Button
 						className="gap-2"
 						onClick={previous}
@@ -143,7 +143,7 @@ export default function ResultsPresentation({
 	if (mode === 'page') {
 		return (
 			<div className="relative flex min-h-dvh flex-col">
-				<div className="bg-primary/15 pointer-events-none absolute inset-x-0 top-0 mx-auto h-96 max-w-4xl rounded-full blur-[140px]" />
+				<div className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-96 max-w-4xl rounded-full bg-primary/15 blur-[140px]" />
 				<div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col">
 					{content}
 				</div>

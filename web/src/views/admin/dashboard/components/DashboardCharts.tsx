@@ -39,12 +39,6 @@ interface ContentTrendPoint {
 	arts: number
 }
 
-interface OnlinePoint {
-	region: string
-	createdAt: string
-	online: number
-}
-
 const PALETTE = {
 	sky: '#0ea5e9',
 	emerald: '#10b981',
@@ -315,7 +309,7 @@ export function ArticleStatusesChart({
 
 function EmptyChart() {
 	return (
-		<div className="flex h-full items-center justify-center text-sm text-neutral-500">
+		<div className="flex h-full items-center justify-center text-neutral-500 text-sm">
 			—
 		</div>
 	)

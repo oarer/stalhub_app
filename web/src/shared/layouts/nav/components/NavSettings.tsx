@@ -57,7 +57,7 @@ export default function NavSettings() {
 		<div className="relative" ref={menuRef}>
 			<button
 				aria-label="Настройки"
-				className="hover:bg-muted/60 relative flex cursor-pointer items-center justify-center rounded-full p-5 opacity-70 duration-500 hover:opacity-100 active:opacity-50"
+				className="relative flex cursor-pointer items-center justify-center rounded-full p-5 opacity-70 duration-500 hover:bg-muted/60 hover:opacity-100 active:opacity-50"
 				onClick={() => setIsMenuOpen(!isMenuOpen)}
 			>
 				<div
@@ -80,7 +80,7 @@ export default function NavSettings() {
 				{isMenuOpen && (
 					<motion.div
 						animate={{ opacity: 1 }}
-						className="bg-card/95 ring-primary/30 absolute top-12 right-0 z-20 flex max-h-[calc(100dvh-6rem)] origin-top-right flex-row items-stretch gap-4 overflow-y-auto rounded-2xl p-4 shadow-lg ring-2 backdrop-blur-xl"
+						className="absolute top-12 right-0 z-20 flex max-h-[calc(100dvh-6rem)] origin-top-right flex-row items-stretch gap-4 overflow-y-auto rounded-2xl bg-card/95 p-4 shadow-lg ring-2 ring-primary/30 backdrop-blur-xl"
 						exit={{ opacity: 0 }}
 						initial={{ opacity: 0 }}
 						transition={{ duration: 0.2, ease: 'easeOut' }}
@@ -98,7 +98,7 @@ export default function NavSettings() {
 										icon={loc.iconName}
 									/>
 									<p
-										className={`text-sm font-semibold ${
+										className={`font-semibold text-sm ${
 											currentLocale === loc.code
 												? 'text-primary'
 												: ''
@@ -129,7 +129,7 @@ export default function NavSettings() {
 											icon={th.iconName}
 										/>
 										<p
-											className={`text-sm font-semibold ${
+											className={`font-semibold text-sm ${
 												theme === th.name
 													? 'text-primary'
 													: ''
@@ -149,15 +149,15 @@ export default function NavSettings() {
 						<Divider orientation="vertical" />
 
 						<div className="flex w-64 flex-col gap-1">
-							<p className="text-muted-foreground px-3 pb-1 text-xs font-semibold tracking-widest uppercase">
+							<p className="px-3 pb-1 font-semibold text-muted-foreground text-xs uppercase tracking-widest">
 								{t('nav.settings')}
 							</p>
-							<div className="hover:bg-muted/50 flex items-center gap-3 rounded-xl px-3 py-2">
+							<div className="flex items-center gap-3 rounded-xl px-3 py-2 hover:bg-muted/50">
 								<Icon
 									className="shrink-0 text-xl"
 									icon="lucide:radar"
 								/>
-								<p className="min-w-0 flex-1 text-sm font-semibold">
+								<p className="min-w-0 flex-1 font-semibold text-sm">
 									{t('nav.uno')}
 								</p>
 								<Switch

@@ -22,10 +22,10 @@ function WorkTile({
 		<LightBox.Root key={art.external_id}>
 			<LightBox.Trigger
 				asChild
-				className="focus-visible:outline-primary focus-visible:outline-2"
+				className="focus-visible:outline-2 focus-visible:outline-primary"
 			>
 				<button
-					className={`relative ${aspect} bg-muted w-full cursor-zoom-in overflow-hidden rounded-lg`}
+					className={`relative ${aspect} w-full cursor-zoom-in overflow-hidden rounded-lg bg-muted`}
 					type="button"
 				>
 					{src && (

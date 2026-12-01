@@ -42,13 +42,13 @@ export function AwardClanCard({
 				</span>
 			</p>
 			{typeof nominee.clan_member_count === 'number' && (
-				<div className="text-muted-foreground flex items-center gap-1 text-xs">
+				<div className="flex items-center gap-1 text-muted-foreground text-xs">
 					<Icon icon="lucide:users" />
 					<span>{nominee.clan_member_count}</span>
 				</div>
 			)}
 			{nominee.description && (
-				<p className="text-muted-foreground line-clamp-2 text-xs">
+				<p className="line-clamp-2 text-muted-foreground text-xs">
 					{nominee.description}
 				</p>
 			)}

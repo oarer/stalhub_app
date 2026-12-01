@@ -26,11 +26,11 @@ export default function OperationsSection({
 			<Card.Header>
 				<div className="flex items-center gap-2">
 					<Icon className="text-xl" icon="lucide:siren" />
-					<h1 className="text-xl font-semibold">
+					<h1 className="font-semibold text-xl">
 						{t('player.operations.title')}
 					</h1>
 					{data && data.total > 0 && (
-						<span className="bg-accent rounded-full px-2 py-0.5 text-xs font-semibold">
+						<span className="rounded-full bg-accent px-2 py-0.5 font-semibold text-xs">
 							{data.total}
 						</span>
 					)}
@@ -44,12 +44,12 @@ export default function OperationsSection({
 					</>
 				)}
 				{!isLoading && isError && (
-					<p className="text-foreground font-semibold">
+					<p className="font-semibold text-foreground">
 						{t('player.operations.error')}
 					</p>
 				)}
 				{!isLoading && data && data.sessions.length === 0 && (
-					<p className="text-foreground font-semibold">
+					<p className="font-semibold text-foreground">
 						{t('player.operations.empty')}
 					</p>
 				)}

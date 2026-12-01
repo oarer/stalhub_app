@@ -123,7 +123,7 @@ export default function BarterPickerModal({
 					/>
 
 					{loading && !items ? (
-						<div className="text-foreground flex h-24 items-center justify-center gap-2 font-semibold">
+						<div className="flex h-24 items-center justify-center gap-2 font-semibold text-foreground">
 							<Skeleton className="size-5" />
 							<p>{t('buy.loading')}</p>
 						</div>
@@ -131,7 +131,7 @@ export default function BarterPickerModal({
 						<AnimatePresence>
 							<motion.p
 								animate={{ opacity: 1, y: 0 }}
-								className="text-foreground py-6 text-center font-semibold"
+								className="py-6 text-center font-semibold text-foreground"
 								exit={{ opacity: 0 }}
 								initial={{ opacity: 0, y: 8 }}
 								transition={{ duration: 0.18 }}
@@ -140,12 +140,12 @@ export default function BarterPickerModal({
 							</motion.p>
 						</AnimatePresence>
 					) : displayed.length === 0 ? (
-						<p className="text-foreground py-6 text-center font-semibold">
+						<p className="py-6 text-center font-semibold text-foreground">
 							{t('buy.searchHint')}
 						</p>
 					) : (
 						<ul
-							className="flex max-h-110 flex-col gap-2 overflow-y-auto mask-y-from-95% mask-y-to-100% p-0.5"
+							className="mask-y-from-95% mask-y-to-100% flex max-h-110 flex-col gap-2 overflow-y-auto p-0.5"
 							onScroll={onScroll}
 						>
 							{displayed.map((item) => {
@@ -165,7 +165,7 @@ export default function BarterPickerModal({
 										transition={{ duration: 0.15 }}
 									>
 										<button
-											className="border-muted bg-card hover:border-primary/50 flex w-full cursor-pointer items-center gap-4 rounded-lg border-2 px-3 py-2 text-left transition-all duration-200 hover:brightness-125"
+											className="flex w-full cursor-pointer items-center gap-4 rounded-lg border-2 border-muted bg-card px-3 py-2 text-left transition-all duration-200 hover:border-primary/50 hover:brightness-125"
 											onClick={() => onSelect(item)}
 											type="button"
 										>
@@ -180,7 +180,7 @@ export default function BarterPickerModal({
 												/>
 											)}
 											<p
-												className="truncate text-sm font-semibold"
+												className="truncate font-semibold text-sm"
 												style={{
 													color:
 														infoColorMap[
@@ -192,7 +192,7 @@ export default function BarterPickerModal({
 											</p>
 											{isSelected && (
 												<Icon
-													className="text-primary ml-auto shrink-0 text-lg"
+													className="ml-auto shrink-0 text-lg text-primary"
 													icon="lucide:check"
 												/>
 											)}

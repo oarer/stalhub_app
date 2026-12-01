@@ -133,7 +133,7 @@ export default function ClanAdminDetailView({ clanId }: Props) {
 						<Icon icon="lucide:arrow-left" />
 					</Button>
 				</Link>
-				<h1 className="text-2xl font-semibold break-all">
+				<h1 className="break-all font-semibold text-2xl">
 					{clan?.name}
 					{clan?.tag && (
 						<span className="ml-2 text-lg text-neutral-400">
@@ -298,7 +298,7 @@ export default function ClanAdminDetailView({ clanId }: Props) {
 								</div>
 
 								{clan?.level ? (
-									<div className="flex flex-wrap gap-2 text-sm text-neutral-400">
+									<div className="flex flex-wrap gap-2 text-neutral-400 text-sm">
 										<span>
 											{t('admin.clans.detail.level')}:{' '}
 											<span className="font-semibold text-neutral-200">
@@ -361,7 +361,7 @@ export default function ClanAdminDetailView({ clanId }: Props) {
 								</Card.Title>
 							</Card.Header>
 							<Card.Content>
-								<p className="text-sm text-red-400">
+								<p className="text-red-400 text-sm">
 									{t('admin.clans.detail.block.reason')}:{' '}
 									{clan.block_reason || '—'}
 								</p>

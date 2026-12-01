@@ -136,7 +136,7 @@ export default function AwardSuggestNomineeDialog({
 						onChange={(e) => setName(e.target.value)}
 						value={name}
 					/>
-					<div className="flex flex-col gap-1 text-sm font-semibold">
+					<div className="flex flex-col gap-1 font-semibold text-sm">
 						<span>{t('awards.suggestNominee.description')}</span>
 						<Textarea
 							aria-label={t('awards.suggestNominee.description')}
@@ -151,7 +151,7 @@ export default function AwardSuggestNomineeDialog({
 					</div>
 					<div className="flex flex-col gap-2">
 						<div className="flex items-center justify-between gap-2">
-							<p className="text-sm font-semibold">
+							<p className="font-semibold text-sm">
 								{t('awards.suggestNominee.links')}
 							</p>
 							<Button

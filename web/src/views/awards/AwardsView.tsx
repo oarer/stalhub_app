@@ -159,9 +159,9 @@ export default function AwardsView({
 	if (isPending) {
 		return (
 			<section className="flex min-h-[60vh] items-center justify-center px-4 pt-32 pb-16">
-				<div className="text-muted-foreground flex items-center gap-3">
+				<div className="flex items-center gap-3 text-muted-foreground">
 					<Icon
-						className="text-primary animate-spin text-2xl"
+						className="animate-spin text-2xl text-primary"
 						icon="lucide:loader-circle"
 					/>
 					{t('awards.loading')}
@@ -173,7 +173,7 @@ export default function AwardsView({
 	if (isError || !campaign || !categoryFallback) {
 		return (
 			<section className="flex min-h-[60vh] flex-col items-center justify-center gap-3 px-4 pt-32 pb-16 text-center">
-				<Icon className="text-primary text-4xl" icon="lucide:trophy" />
+				<Icon className="text-4xl text-primary" icon="lucide:trophy" />
 				<p className="text-muted-foreground">{t('awards.loadError')}</p>
 			</section>
 		)
@@ -204,7 +204,7 @@ export default function AwardsView({
 
 	return (
 		<section className="relative mx-auto flex max-w-400 flex-col gap-12 px-4 pt-32 pb-16 sm:px-6 xl:pt-40">
-			<div className="bg-primary/15 pointer-events-none absolute inset-x-0 top-16 mx-auto h-80 max-w-4xl rounded-full blur-[120px]" />
+			<div className="pointer-events-none absolute inset-x-0 top-16 mx-auto h-80 max-w-4xl rounded-full bg-primary/15 blur-[120px]" />
 			<div className="flex flex-col gap-8">
 				<AwardsHero
 					campaign={campaign}

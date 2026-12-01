@@ -24,7 +24,7 @@ export function Top3Slide({
 			<div className="flex flex-col gap-2 text-center">
 				<motion.span
 					animate={{ opacity: 1, y: 0 }}
-					className="text-primary text-xs font-semibold tracking-[0.24em] uppercase"
+					className="font-semibold text-primary text-xs uppercase tracking-[0.24em]"
 					initial={{ opacity: 0, y: -12 }}
 					transition={{ duration: 0.35 }}
 				>
@@ -32,7 +32,7 @@ export function Top3Slide({
 				</motion.span>
 				<motion.h2
 					animate={{ opacity: 1, scale: 1 }}
-					className={`${mtsExtended.className} z-2 text-3xl font-semibold tracking-tight sm:text-4xl`}
+					className={`${mtsExtended.className} z-2 font-semibold text-3xl tracking-tight sm:text-4xl`}
 					initial={{ opacity: 0, scale: 0.9 }}
 					transition={{
 						damping: 14,
@@ -69,7 +69,7 @@ export function Top3Slide({
 						}}
 					>
 						<Avatar category={category} nominee={nominee} />
-						<p className="z-2 text-lg font-semibold text-balance">
+						<p className="z-2 text-balance font-semibold text-lg">
 							{nomineeName(nominee)}
 						</p>
 					</motion.div>

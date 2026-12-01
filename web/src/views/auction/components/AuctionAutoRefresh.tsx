@@ -67,8 +67,6 @@ export default function AuctionAutoRefresh({
 
 	const secShort = t('items.auction.secondsShort')
 	const minShort = t('items.auction.minutesShort')
-	const intervalLabel =
-		clamped < 60 ? `${clamped} ${secShort}` : `${clamped / 60} ${minShort}`
 
 	const intervalOptions = useMemo(() => {
 		const values = PRESETS.includes(clamped)
@@ -96,14 +94,14 @@ export default function AuctionAutoRefresh({
 			<div className="flex flex-wrap items-center gap-2 sm:ms-auto">
 				<div
 					aria-label={t('items.auction.updateMode')}
-					className="bg-background/50 ring-primary/15 flex items-center gap-0.5 rounded-lg p-0.5 ring-1 max-sm:flex-1"
+					className="flex items-center gap-0.5 rounded-lg bg-background/50 p-0.5 ring-1 ring-primary/15 max-sm:flex-1"
 					role="group"
 					title={t('items.auction.updateModeHint')}
 				>
 					<button
 						aria-pressed={isWs}
 						className={cn(
-							'flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-[11px] font-semibold transition-colors max-sm:flex-1 sm:px-2.5 sm:text-xs',
+							'flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 py-1.5 font-semibold text-[11px] transition-colors max-sm:flex-1 sm:px-2.5 sm:text-xs',
 							isWs
 								? 'bg-primary/20 text-foreground shadow-sm'
 								: 'text-muted-foreground hover:text-foreground'
@@ -117,7 +115,7 @@ export default function AuctionAutoRefresh({
 					<button
 						aria-pressed={!isWs}
 						className={cn(
-							'flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-[11px] font-semibold transition-colors max-sm:flex-1 sm:px-2.5 sm:text-xs',
+							'flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 py-1.5 font-semibold text-[11px] transition-colors max-sm:flex-1 sm:px-2.5 sm:text-xs',
 							!isWs
 								? 'bg-primary/20 text-foreground shadow-sm'
 								: 'text-muted-foreground hover:text-foreground'
@@ -131,7 +129,7 @@ export default function AuctionAutoRefresh({
 				</div>
 
 				<span
-					className="text-muted-foreground bg-background/40 ring-primary/10 hidden items-center gap-1.5 rounded-lg px-2.5 py-2 font-mono text-xs font-semibold tabular-nums ring-1 md:inline-flex"
+					className="hidden items-center gap-1.5 rounded-lg bg-background/40 px-2.5 py-2 font-mono font-semibold text-muted-foreground text-xs tabular-nums ring-1 ring-primary/10 md:inline-flex"
 					title={
 						lastUpdatedAt
 							? t('items.auction.lastUpdate', {

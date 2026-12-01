@@ -28,11 +28,11 @@ export function UpdateCard({
 	return (
 		<article
 			className={cn(
-				'bg-card ring-primary/20 grid overflow-hidden rounded-2xl shadow-lg ring-2 transition-all duration-300 md:grid-cols-[minmax(0,220px)_1fr]',
+				'grid overflow-hidden rounded-2xl bg-card shadow-lg ring-2 ring-primary/20 transition-all duration-300 md:grid-cols-[minmax(0,220px)_1fr]',
 				selected && 'bg-primary/10 ring-primary'
 			)}
 		>
-			<div className="bg-muted relative aspect-16/10 overflow-hidden md:aspect-auto md:min-h-44">
+			<div className="relative aspect-16/10 overflow-hidden bg-muted md:aspect-auto md:min-h-44">
 				{avatar ? (
 					<Image
 						alt={candidate.name}
@@ -42,15 +42,15 @@ export function UpdateCard({
 						src={avatar}
 					/>
 				) : (
-					<div className="bg-primary/10 flex h-full min-h-44 items-center justify-center">
+					<div className="flex h-full min-h-44 items-center justify-center bg-primary/10">
 						<Icon
-							className="text-primary text-4xl"
+							className="text-4xl text-primary"
 							icon="lucide:package-open"
 						/>
 					</div>
 				)}
-				<div className="from-card/70 absolute inset-0 bg-linear-to-t via-transparent to-transparent md:bg-linear-to-r" />
-				<span className="bg-background/80 absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium backdrop-blur">
+				<div className="absolute inset-0 bg-linear-to-t from-card/70 via-transparent to-transparent md:bg-linear-to-r" />
+				<span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-background/80 px-3 py-1 font-medium text-xs backdrop-blur">
 					<Icon
 						className="text-primary text-sm"
 						icon="lucide:package-open"
@@ -62,23 +62,23 @@ export function UpdateCard({
 			<div className="flex flex-col gap-2 p-4">
 				<div className="flex flex-wrap items-center gap-2">
 					{candidate.date && (
-						<span className="text-muted-foreground inline-flex items-center gap-1 text-xs font-medium">
+						<span className="inline-flex items-center gap-1 font-medium text-muted-foreground text-xs">
 							<Icon className="text-sm" icon="lucide:calendar" />
 							{candidate.date}
 						</span>
 					)}
 					{selected && (
-						<span className="bg-primary text-primary-foreground inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold">
+						<span className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 font-semibold text-primary-foreground text-xs">
 							<Icon className="text-sm" icon="lucide:check" />
 							{t('alreadyVoted')}
 						</span>
 					)}
 				</div>
 
-				<h3 className="text-lg font-semibold tracking-tight">
+				<h3 className="font-semibold text-lg tracking-tight">
 					{candidate.name}
 				</h3>
-				<p className="text-muted-foreground line-clamp-3 max-w-2xl text-xs">
+				<p className="line-clamp-3 max-w-2xl text-muted-foreground text-xs">
 					{candidate.description}
 				</p>
 

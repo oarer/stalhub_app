@@ -274,7 +274,9 @@ export class PacketCache {
 						} catch {
 							try {
 								tx.abort()
-							} catch {}
+							} catch {
+								/* ignore abort errors */
+							}
 						}
 					}
 				}
@@ -326,7 +328,9 @@ export class PacketCache {
 				if (job.reading)
 					try {
 						job.tx?.abort()
-					} catch {}
+					} catch {
+						/* ignore abort errors */
+					}
 			}
 		this.reads = this.reads.filter((job) => !job.settled)
 	}
@@ -336,7 +340,9 @@ export class PacketCache {
 		if (active)
 			try {
 				active.tx.abort()
-			} catch {}
+			} catch {
+				/* ignore abort errors */
+			}
 	}
 	async put(key: string, buffer: ArrayBuffer): Promise<void> {
 		const generation = this.generation,

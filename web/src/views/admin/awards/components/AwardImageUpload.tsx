@@ -33,7 +33,7 @@ export default function AwardImageUpload({
 	return (
 		<label
 			className={cn(
-				'group border-primary/35 bg-muted/20 focus-within:ring-primary/50 hover:border-primary/70 hover:bg-primary/5 relative flex min-h-40 cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border-2 border-dashed p-4 text-center transition-colors focus-within:ring-2',
+				'group relative flex min-h-40 cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border-2 border-primary/35 border-dashed bg-muted/20 p-4 text-center transition-colors focus-within:ring-2 focus-within:ring-primary/50 hover:border-primary/70 hover:bg-primary/5',
 				dragging && 'border-primary bg-primary/10',
 				uploading && 'cursor-progress',
 				className
@@ -76,18 +76,18 @@ export default function AwardImageUpload({
 						)}
 						src={preview}
 					/>
-					<span className="bg-background/80 absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 p-2 text-sm font-medium backdrop-blur-sm">
+					<span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-2 bg-background/80 p-2 font-medium text-sm backdrop-blur-sm">
 						<Icon icon="lucide:refresh-cw" />
 						{t('replaceImage')}
 					</span>
 				</>
 			) : (
 				<>
-					<span className="bg-primary/10 text-primary flex size-12 items-center justify-center rounded-2xl">
+					<span className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
 						<Icon className="text-2xl" icon="lucide:image-up" />
 					</span>
 					<span className="flex flex-col gap-1">
-						<span className="text-sm font-semibold">
+						<span className="font-semibold text-sm">
 							{t('uploadImage')}
 						</span>
 						<span className="text-muted-foreground text-xs">
@@ -97,12 +97,12 @@ export default function AwardImageUpload({
 				</>
 			)}
 			{uploading && (
-				<span className="bg-background/80 absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 backdrop-blur-sm">
+				<span className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-background/80 backdrop-blur-sm">
 					<Icon
-						className="text-primary animate-spin text-2xl"
+						className="animate-spin text-2xl text-primary"
 						icon="lucide:loader-circle"
 					/>
-					<span className="text-sm font-medium">
+					<span className="font-medium text-sm">
 						{t('uploadingImage')}
 					</span>
 				</span>

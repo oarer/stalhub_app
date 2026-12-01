@@ -132,7 +132,7 @@ export default function ModuleSelector() {
 	return (
 		<DropdownMenu
 			blur={false}
-			className="text-[15px] font-semibold"
+			className="font-semibold text-[15px]"
 			icon="lucide:layers"
 			items={items}
 			placement="bottom-start"

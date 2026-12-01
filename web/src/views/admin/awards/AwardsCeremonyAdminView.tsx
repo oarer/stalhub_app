@@ -53,7 +53,7 @@ export default function AwardsCeremonyAdminView({
 	if (!campaign) {
 		return (
 			<div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center">
-				<Icon className="text-primary text-4xl" icon="lucide:trophy" />
+				<Icon className="text-4xl text-primary" icon="lucide:trophy" />
 				<p className="text-muted-foreground">
 					{t('admin.awards.selectCampaign')}
 				</p>
@@ -66,9 +66,9 @@ export default function AwardsCeremonyAdminView({
 
 	if (resultsQuery.isPending || categoriesQuery.isPending) {
 		return (
-			<div className="text-muted-foreground flex min-h-[60vh] items-center justify-center gap-3">
+			<div className="flex min-h-[60vh] items-center justify-center gap-3 text-muted-foreground">
 				<Icon
-					className="text-primary animate-spin text-2xl"
+					className="animate-spin text-2xl text-primary"
 					icon="lucide:loader-circle"
 				/>
 				{t('awards.loading')}
@@ -79,7 +79,7 @@ export default function AwardsCeremonyAdminView({
 	if (resultsQuery.isError || !results) {
 		return (
 			<div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center">
-				<Icon className="text-primary text-4xl" icon="lucide:trophy" />
+				<Icon className="text-4xl text-primary" icon="lucide:trophy" />
 				<p className="text-muted-foreground">{t('awards.loadError')}</p>
 				<Button onClick={back} variant="secondary">
 					{t('awards.results.back')}

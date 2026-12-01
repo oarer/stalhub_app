@@ -24,7 +24,7 @@ export default function AwardsAccessGuard({
 	if (isPending) {
 		return (
 			<div className="flex min-h-dvh items-center justify-center">
-				<div className="border-primary size-10 animate-spin rounded-full border-2 border-t-transparent" />
+				<div className="size-10 animate-spin rounded-full border-2 border-primary border-t-transparent" />
 			</div>
 		)
 	}

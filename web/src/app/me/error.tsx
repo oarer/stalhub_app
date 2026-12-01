@@ -51,10 +51,10 @@ export default function MeError({
 		return (
 			<section className="mx-auto flex min-h-dvh w-full max-w-lg flex-col items-center justify-center gap-4 px-4 py-8 text-center">
 				<Icon
-					className="text-accent animate-spin text-4xl"
+					className="animate-spin text-4xl text-accent"
 					icon="lucide:loader-circle"
 				/>
-				<p className="text-foreground text-sm font-medium">
+				<p className="font-medium text-foreground text-sm">
 					{t('auth.error')}
 				</p>
 				<CLink href="/auth" variant="outline">

@@ -172,9 +172,9 @@ export default function BuildsView() {
 				<div className="flex flex-col gap-4">
 					<div className="flex flex-col gap-2">
 						<div className="flex items-center gap-2">
-							<div className="bg-primary w-1 shrink-0 self-stretch" />
+							<div className="w-1 shrink-0 self-stretch bg-primary" />
 							<h1
-								className={`${mtsExtended.className} text-primary text-[28px] leading-none font-semibold`}
+								className={`${mtsExtended.className} font-semibold text-[28px] text-primary leading-none`}
 							>
 								{currentBuild
 									? currentBuild.name

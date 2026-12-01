@@ -54,7 +54,7 @@ export function LogList({
 	reducedMotion: boolean
 }) {
 	return (
-		<div className="border-muted bg-card overflow-hidden rounded-xl border">
+		<div className="overflow-hidden rounded-xl border border-muted bg-card">
 			<AnimatePresence initial={false} mode="popLayout">
 				{entries.map((entry, i) => {
 					const processing = i === 0 && entry.status === 'processing'

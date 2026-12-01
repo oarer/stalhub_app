@@ -71,7 +71,7 @@ export function CategoryCard({
 						src={image}
 					/>
 				) : (
-					<div className="from-primary/25 via-card to-primary/10 flex h-full items-center justify-center bg-linear-to-br">
+					<div className="flex h-full items-center justify-center bg-linear-to-br from-primary/25 via-card to-primary/10">
 						<Icon
 							className={cn(
 								'text-primary/70',
@@ -97,7 +97,7 @@ export function CategoryCard({
 				aria-pressed={active}
 				className={cn(
 					mtsExtended.className,
-					'w-full gap-2 self-center px-8 py-1 text-xs font-medium tracking-widest sm:text-lg'
+					'w-full gap-2 self-center px-8 py-1 font-medium text-xs tracking-widest sm:text-lg'
 				)}
 				onClick={(event) => {
 					event.stopPropagation()

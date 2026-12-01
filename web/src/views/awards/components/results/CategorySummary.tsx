@@ -30,12 +30,12 @@ export function CategorySummary({
 		<div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
 			<div className="flex items-center gap-2">
 				<span
-					className={`${mtsWide.className} text-lg font-semibold tracking-tight`}
+					className={`${mtsWide.className} font-semibold text-lg tracking-tight`}
 				>
 					{category.title}
 				</span>
 				{tie && (
-					<span className="bg-primary/15 text-primary rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-[0.16em] uppercase">
+					<span className="rounded-full bg-primary/15 px-2 py-0.5 font-semibold text-[10px] text-primary uppercase tracking-[0.16em]">
 						{t('results.tie')}
 					</span>
 				)}
@@ -58,7 +58,7 @@ export function CategorySummary({
 					/>
 				))}
 				{ranked.length === 0 && (
-					<p className="text-muted-foreground rounded-2xl border p-6 text-center sm:col-span-2">
+					<p className="rounded-2xl border p-6 text-center text-muted-foreground sm:col-span-2">
 						{t('results.noWinner')}
 					</p>
 				)}

@@ -129,7 +129,7 @@ function ClanDashboardContent({
 						))}
 					</div>
 				) : recentSessions.length === 0 ? (
-					<p className="text-foreground text-sm font-semibold">
+					<p className="font-semibold text-foreground text-sm">
 						{t('clan.common.noGames')}
 					</p>
 				) : (

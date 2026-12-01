@@ -36,13 +36,13 @@ export default function AuctionHeader({ item, path }: Props) {
 
 				<div className="flex flex-col gap-0">
 					<h1
-						className={`${mtsExtended.className} text-2xl font-semibold wrap-break-word sm:line-clamp-none sm:truncate sm:text-3xl`}
+						className={`${mtsExtended.className} wrap-break-word font-semibold text-2xl sm:line-clamp-none sm:truncate sm:text-3xl`}
 						style={{ color }}
 						title={name}
 					>
 						{name}
 					</h1>
-					<span className="text-muted-foreground text-[11px] tracking-widest">
+					<span className="text-[11px] text-muted-foreground tracking-widest">
 						{category}
 					</span>
 				</div>

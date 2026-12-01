@@ -166,7 +166,7 @@ function ModalContent({
 					<motion.div
 						animate="animate"
 						className={cn(
-							'bg-card/20 absolute inset-0 backdrop-blur-none sm:backdrop-blur-sm',
+							'absolute inset-0 bg-card/20 backdrop-blur-none sm:backdrop-blur-sm',
 							background
 						)}
 						exit="exit"
@@ -180,9 +180,9 @@ function ModalContent({
 						animate="animate"
 						aria-modal="true"
 						className={cn(
-							'border-primary/40 bg-card relative z-10 pb-4 sm:h-auto sm:rounded-xl sm:border-2 sm:px-6 sm:shadow-2xl',
+							'relative z-10 border-primary/40 bg-card pb-4 sm:h-auto sm:rounded-xl sm:border-2 sm:px-6 sm:shadow-2xl',
 							fullScreen
-								? 'sm:border-primary/40 h-dvh w-screen max-w-none rounded-none border-transparent px-4 shadow-none'
+								? 'h-dvh w-screen max-w-none rounded-none border-transparent px-4 shadow-none sm:border-primary/40'
 								: 'w-full max-w-lg rounded-xl border-2 px-6 shadow-2xl',
 							className
 						)}
@@ -228,7 +228,7 @@ function ModalTitle({ children, className = '' }: Props) {
 		<h1
 			className={cn(
 				mtsWide.className,
-				'text-xl font-semibold',
+				'font-semibold text-xl',
 				className
 			)}
 		>

@@ -12,13 +12,13 @@ export default function WinterToggle({ className }: { className?: string }) {
 
 	return (
 		<div className={className}>
-			<div className="hover:bg-muted/50 flex items-center gap-3 rounded-xl px-3 py-2">
+			<div className="flex items-center gap-3 rounded-xl px-3 py-2 hover:bg-muted/50">
 				<Icon
 					aria-hidden="true"
-					className="text-lamp shrink-0 text-xl"
+					className="shrink-0 text-lamp text-xl"
 					icon="lucide:snowflake"
 				/>
-				<p className="min-w-0 flex-1 text-sm font-semibold">
+				<p className="min-w-0 flex-1 font-semibold text-sm">
 					{t('winter.effects')}
 				</p>
 				<Switch
@@ -27,7 +27,7 @@ export default function WinterToggle({ className }: { className?: string }) {
 					onCheckedChange={(enabled) => setPaused(!enabled)}
 				/>
 			</div>
-			<p className="text-muted-foreground px-3 pt-0.5 pb-1 text-xs leading-snug">
+			<p className="px-3 pt-0.5 pb-1 text-muted-foreground text-xs leading-snug">
 				{t('winter.hint')}
 			</p>
 		</div>

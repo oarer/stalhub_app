@@ -476,7 +476,7 @@ export default function BuildsLiteView({
 									<div
 										className={`rounded-xl p-1 transition-all ${
 											activeArtifactSide === 'current'
-												? 'ring-primary/40 ring-2'
+												? 'ring-2 ring-primary/40'
 												: ''
 										}`}
 									>
@@ -525,7 +525,7 @@ export default function BuildsLiteView({
 									<div
 										className={`rounded-xl p-1 transition-all ${
 											activeArtifactSide === 'compare'
-												? 'ring-primary/40 ring-2'
+												? 'ring-2 ring-primary/40'
 												: ''
 										}`}
 									>

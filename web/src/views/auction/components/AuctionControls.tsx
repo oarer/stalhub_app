@@ -152,12 +152,12 @@ export function AuctionControls({
 				values={selectedRarities}
 			/>
 
-			<div className="bg-background/40 ring-primary/15 flex min-w-0 items-center gap-1.5 rounded-lg px-2 py-1 ring-1 sm:col-span-2 xl:col-span-2">
+			<div className="flex min-w-0 items-center gap-1.5 rounded-lg bg-background/40 px-2 py-1 ring-1 ring-primary/15 sm:col-span-2 xl:col-span-2">
 				<Icon
-					className="text-muted-foreground size-4 shrink-0"
+					className="size-4 shrink-0 text-muted-foreground"
 					icon="lucide:coins"
 				/>
-				<span className="text-muted-foreground hidden shrink-0 text-[11px] font-semibold sm:inline">
+				<span className="hidden shrink-0 font-semibold text-[11px] text-muted-foreground sm:inline">
 					{t('items.auction.sort_price')}
 				</span>
 				<Input
@@ -181,7 +181,7 @@ export function AuctionControls({
 					value={price.min ?? ''}
 				/>
 
-				<span className="text-muted-foreground shrink-0">—</span>
+				<span className="shrink-0 text-muted-foreground">—</span>
 
 				<Input
 					aria-label={`${t('items.auction.sort_price')}: ${t('items.auction.range_to')}`}

@@ -118,9 +118,9 @@ export const RecipeSidebar = memo(function RecipeSidebar({
 						{cat.recipes.map((recipe) => (
 							<button
 								className={cn(
-									'hover:bg-card flex cursor-pointer items-center gap-2 rounded px-2 py-1 text-left transition-colors',
+									'flex cursor-pointer items-center gap-2 rounded px-2 py-1 text-left transition-colors hover:bg-card',
 									selectedItem === recipe.id &&
-										'text-primary font-semibold'
+										'font-semibold text-primary'
 								)}
 								key={recipe.id}
 								onClick={() => onItemChange(recipe.id)}
@@ -134,7 +134,7 @@ export const RecipeSidebar = memo(function RecipeSidebar({
 										width={32}
 									/>
 								)}
-								<span className="truncate text-sm font-semibold">
+								<span className="truncate font-semibold text-sm">
 									{recipe.name}
 								</span>
 							</button>

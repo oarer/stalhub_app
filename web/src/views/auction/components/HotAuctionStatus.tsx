@@ -92,13 +92,13 @@ export default function HotAuctionStatus({
 			</span>
 
 			{age && (
-				<span className="text-muted-foreground font-mono font-semibold tabular-nums">
+				<span className="font-mono font-semibold text-muted-foreground tabular-nums">
 					{t('items.auction.live.age', { sec: age })}
 				</span>
 			)}
 
 			{!reconnecting && typeof refreshInSec === 'number' && (
-				<span className="text-muted-foreground font-mono font-semibold tabular-nums">
+				<span className="font-mono font-semibold text-muted-foreground tabular-nums">
 					{t('items.auction.live.next', { sec: refreshInSec })}
 				</span>
 			)}

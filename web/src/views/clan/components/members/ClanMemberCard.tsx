@@ -37,7 +37,7 @@ function buildTitle(
 	if (id == null) return <span className="text-muted-foreground">—</span>
 	const title = buildById.get(String(id))?.title
 	if (!title) return <span className="text-muted-foreground">—</span>
-	return <span className="text-primary truncate">{title}</span>
+	return <span className="truncate text-primary">{title}</span>
 }
 
 export function ClanMemberGear({
@@ -55,7 +55,7 @@ export function ClanMemberGear({
 
 	if (!gear) {
 		return (
-			<p className="text-muted-foreground py-2 text-center text-xs font-semibold">
+			<p className="py-2 text-center font-semibold text-muted-foreground text-xs">
 				{t('clan.memberCard.noGear')}
 			</p>
 		)
@@ -81,7 +81,7 @@ export function ClanMemberGear({
 			value:
 				gear.weapon_melee === SLEDGEHAMMER_ID ? (
 					<Icon
-						className="text-primary text-lg"
+						className="text-lg text-primary"
 						icon="lucide:check"
 					/>
 				) : (
@@ -109,17 +109,17 @@ export function ClanMemberGear({
 	return (
 		<div className="flex flex-col">
 			{hasOverride && (
-				<p className="text-primary mb-1 flex items-center gap-1 text-xs font-semibold">
+				<p className="mb-1 flex items-center gap-1 font-semibold text-primary text-xs">
 					<Icon className="text-sm" icon="lucide:shield-check" />
 					{t('clan.squads.editGearOverride')}
 				</p>
 			)}
 			{rows.map((row) => (
 				<div
-					className="border-primary/40 flex items-center justify-between gap-3 border-b py-1 text-xs font-semibold last:border-b-0"
+					className="flex items-center justify-between gap-3 border-primary/40 border-b py-1 font-semibold text-xs last:border-b-0"
 					key={row.label}
 				>
-					<span className="text-muted-foreground shrink-0">
+					<span className="shrink-0 text-muted-foreground">
 						{row.label}
 					</span>
 					<span className="flex min-w-0 items-center justify-end gap-1 truncate text-right">
@@ -166,15 +166,15 @@ export function ClanMemberHoverCard({
 			<HoverCard.Content className="w-72" side={side}>
 				<div className="flex flex-col gap-2">
 					<div className="flex items-center gap-2">
-						<div className="bg-accent flex size-9 flex-none items-center justify-center rounded-full text-sm font-semibold">
+						<div className="flex size-9 flex-none items-center justify-center rounded-full bg-accent font-semibold text-sm">
 							{member.name.charAt(0).toUpperCase()}
 						</div>
 						<div className="flex min-w-0 gap-2">
-							<p className="truncate text-sm font-semibold">
+							<p className="truncate font-semibold text-sm">
 								{member.name}
 								{hasOverride && (
 									<Icon
-										className="text-md text-primary ml-1 inline"
+										className="ml-1 inline text-md text-primary"
 										icon="lucide:shield-check"
 									/>
 								)}

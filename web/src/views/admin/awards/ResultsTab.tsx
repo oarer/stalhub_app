@@ -333,7 +333,7 @@ export default function ResultsTab({
 						</Table.Body>
 					</Table.Root>
 					{c.nominees.every((n) => n.votes_count === 0) && (
-						<p className="text-muted-foreground p-3 text-sm">
+						<p className="p-3 text-muted-foreground text-sm">
 							{t('admin.awards.noVotes')}
 						</p>
 					)}

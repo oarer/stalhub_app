@@ -108,11 +108,11 @@ export default function ClanCard({ clan, className }: ClanCardProps) {
 			)}
 		>
 			<div className="flex items-center justify-between gap-2">
-				<p className={`text-md truncate font-mono font-medium`}>
+				<p className={`truncate font-medium font-mono text-md`}>
 					[{clan.tag}] {clan.name}
 				</p>
 				{clan.recruiting && (
-					<Badge className="bg-success/15 text-success shrink-0">
+					<Badge className="shrink-0 bg-success/15 text-success">
 						{t('clans.recruiting')}
 					</Badge>
 				)}
@@ -122,14 +122,14 @@ export default function ClanCard({ clan, className }: ClanCardProps) {
 				{infoFields.map((field) => (
 					<div className="flex items-center gap-1.5" key={field.key}>
 						<Icon
-							className="text-foreground size-4 shrink-0"
+							className="size-4 shrink-0 text-foreground"
 							icon={field.icon}
 						/>
-						<span className="text-foreground text-[13px] font-medium">
+						<span className="font-medium text-[13px] text-foreground">
 							{t(field.label)}:
 						</span>
 						<span
-							className={`truncate font-mono text-[13px] font-medium`}
+							className={`truncate font-medium font-mono text-[13px]`}
 						>
 							{field.value}
 						</span>
@@ -138,21 +138,21 @@ export default function ClanCard({ clan, className }: ClanCardProps) {
 			</div>
 
 			{recruitmentFields.length > 0 && (
-				<div className="border-border-secondary flex flex-col gap-2 border-t pt-3 text-sm">
+				<div className="flex flex-col gap-2 border-border-secondary border-t pt-3 text-sm">
 					{recruitmentFields.map((field) => (
 						<div
 							className="flex items-center gap-1.5"
 							key={field.key}
 						>
 							<Icon
-								className="text-foreground size-4 shrink-0"
+								className="size-4 shrink-0 text-foreground"
 								icon={field.icon}
 							/>
-							<span className="text-foreground text-[13px] font-medium">
+							<span className="font-medium text-[13px] text-foreground">
 								{t(field.label)}:
 							</span>
 							<span
-								className={`truncate font-mono text-[13px] font-medium`}
+								className={`truncate font-medium font-mono text-[13px]`}
 							>
 								{field.value}
 							</span>
@@ -165,14 +165,14 @@ export default function ClanCard({ clan, className }: ClanCardProps) {
 				<>
 					<div className="flex items-center gap-1.5 text-sm">
 						<Icon
-							className="text-foreground size-4 shrink-0"
+							className="size-4 shrink-0 text-foreground"
 							icon="lucide:calendar-days"
 						/>
-						<span className="text-foreground text-[13px] font-medium">
+						<span className="font-medium text-[13px] text-foreground">
 							{t('clans.schedule')}
 						</span>
 						<span
-							className={`truncate font-mono text-[13px] font-medium`}
+							className={`truncate font-medium font-mono text-[13px]`}
 						>
 							{TOURNAMENT_DAYS + clan.schedule.brawls_per_week} /
 							7
@@ -180,14 +180,14 @@ export default function ClanCard({ clan, className }: ClanCardProps) {
 					</div>
 					<div className="flex items-center gap-1.5 text-sm">
 						<Icon
-							className="text-foreground size-4 shrink-0"
+							className="size-4 shrink-0 text-foreground"
 							icon="lucide:calendar-days"
 						/>
-						<span className="text-foreground text-[13px] font-medium">
+						<span className="font-medium text-[13px] text-foreground">
 							{t('clans.brawls')}
 						</span>
 						<span
-							className={`truncate font-mono text-[13px] font-medium`}
+							className={`truncate font-medium font-mono text-[13px]`}
 						>
 							{clan.schedule.brawls_mandatory
 								? t('clans.brawls_mandatory')

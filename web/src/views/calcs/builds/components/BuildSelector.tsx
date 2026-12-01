@@ -50,7 +50,7 @@ function BuildIcons({
 				const item = itemsById.get(id)
 				return (
 					<span
-						className="bg-muted/60 flex size-7 items-center justify-center rounded-md"
+						className="flex size-7 items-center justify-center rounded-md bg-muted/60"
 						key={id}
 					>
 						{item ? (
@@ -63,7 +63,7 @@ function BuildIcons({
 							/>
 						) : (
 							<Icon
-								className="text-muted-foreground size-4"
+								className="size-4 text-muted-foreground"
 								icon="lucide:box"
 							/>
 						)}
@@ -71,7 +71,7 @@ function BuildIcons({
 				)
 			})}
 			{rest > 0 && (
-				<span className="text-muted-foreground font-mono text-xs">
+				<span className="font-mono text-muted-foreground text-xs">
 					+{rest}
 				</span>
 			)}
@@ -106,7 +106,7 @@ function BuildRow({
 	return (
 		<div
 			className={cn(
-				'hover:bg-muted/40 flex w-full items-center gap-3 rounded-lg px-2 py-2 transition-colors',
+				'flex w-full items-center gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-muted/40',
 				active && 'bg-muted/50'
 			)}
 			data-build-row="true"
@@ -118,9 +118,9 @@ function BuildRow({
 			>
 				<BuildIcons itemsById={itemsById} saved={saved} />
 				<div className="flex min-w-0 flex-col">
-					<p className="truncate text-sm font-medium">{name}</p>
+					<p className="truncate font-medium text-sm">{name}</p>
 					{subtitle && (
-						<p className="text-muted-foreground truncate text-xs">
+						<p className="truncate text-muted-foreground text-xs">
 							{subtitle}
 						</p>
 					)}
@@ -255,7 +255,7 @@ function CloudActions({
 				}
 			/>
 			{linked && pending && (
-				<span className="bg-warning absolute top-1 right-1 size-1.5 rounded-full" />
+				<span className="absolute top-1 right-1 size-1.5 rounded-full bg-warning" />
 			)}
 		</Button>
 	)
@@ -370,7 +370,7 @@ export default function BuildSelector() {
 			>
 				{' '}
 				<Icon className="text-xl" icon="lucide:package" />
-				<p className="hidden text-[15px] font-medium sm:block">
+				<p className="hidden font-medium text-[15px] sm:block">
 					{t('build.builds')}
 				</p>
 			</Button>
@@ -403,7 +403,7 @@ export default function BuildSelector() {
 
 					<Modal.Body className="flex flex-col gap-2">
 						{broken && (
-							<div className="bg-destructive/10 flex items-center justify-between gap-2 rounded-lg px-2 py-1.5">
+							<div className="flex items-center justify-between gap-2 rounded-lg bg-destructive/10 px-2 py-1.5">
 								<p className="text-destructive text-xs">
 									{t('buildSync.error')}
 								</p>
@@ -482,7 +482,7 @@ export default function BuildSelector() {
 							))}
 
 							{savedBuilds.length === 0 && (
-								<p className="text-muted-foreground px-2 py-3 text-sm">
+								<p className="px-2 py-3 text-muted-foreground text-sm">
 									{t('buildSync.emptyLocal')}
 								</p>
 							)}
@@ -491,7 +491,7 @@ export default function BuildSelector() {
 						{sync.authenticated && sync.cloudOnly.length > 0 && (
 							<>
 								<Divider className="my-0" />
-								<p className="text-muted-foreground px-2 text-xs font-medium">
+								<p className="px-2 font-medium text-muted-foreground text-xs">
 									{t('buildSync.cloudOnly')}
 								</p>
 								<div className="flex flex-col">
@@ -532,12 +532,12 @@ export default function BuildSelector() {
 						)}
 
 						{!sync.authenticated && (
-							<p className="text-muted-foreground px-2 text-xs">
+							<p className="px-2 text-muted-foreground text-xs">
 								{t('buildSync.loginHint')}
 							</p>
 						)}
 
-						<Modal.Footer className="border-primary/20 justify-start border-t pt-3">
+						<Modal.Footer className="justify-start border-primary/20 border-t pt-3">
 							<Button
 								className="flex items-center gap-2 rounded-lg px-3 py-2"
 								onClick={startNewBuild}

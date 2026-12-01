@@ -34,13 +34,13 @@ export function AwardsCategories({
 		<div className="flex w-full flex-col gap-5">
 			<div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
 				<div className="flex flex-col gap-1">
-					<p className="text-primary text-xs font-semibold tracking-[0.2em] uppercase">
+					<p className="font-semibold text-primary text-xs uppercase tracking-[0.2em]">
 						{published
 							? t('awards.results.title')
 							: t('awards.categories')}
 					</p>
 					<h2
-						className={`${mtsExtended.className} mt-1 text-2xl font-semibold tracking-tight sm:text-3xl`}
+						className={`${mtsExtended.className} mt-1 font-semibold text-2xl tracking-tight sm:text-3xl`}
 					>
 						{published
 							? t('awards.results.categoriesTitle')
@@ -51,15 +51,15 @@ export function AwardsCategories({
 
 			{published ? (
 				resultsPending ? (
-					<div className="text-muted-foreground flex min-h-48 items-center justify-center gap-3">
+					<div className="flex min-h-48 items-center justify-center gap-3 text-muted-foreground">
 						<Icon
-							className="text-primary animate-spin text-2xl"
+							className="animate-spin text-2xl text-primary"
 							icon="lucide:loader-circle"
 						/>
 						{t('awards.loading')}
 					</div>
 				) : resultsError ? (
-					<p className="text-muted-foreground rounded-2xl border p-6 text-center">
+					<p className="rounded-2xl border p-6 text-center text-muted-foreground">
 						{t('awards.loadError')}
 					</p>
 				) : results ? (
@@ -85,8 +85,8 @@ export function AwardsCategories({
 						))}
 					</div>
 					{rest.length > 0 && (
-						<div className="border-border/70 mt-2 border-t pt-8">
-							<p className="text-muted-foreground mb-6 text-center text-xs font-semibold tracking-[0.2em] uppercase">
+						<div className="mt-2 border-border/70 border-t pt-8">
+							<p className="mb-6 text-center font-semibold text-muted-foreground text-xs uppercase tracking-[0.2em]">
 								{t('awards.otherCategories')}
 							</p>
 							<div className="flex w-full flex-wrap justify-center gap-6">

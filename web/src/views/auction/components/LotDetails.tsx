@@ -78,7 +78,7 @@ export function LotRankBadge({
 
 	return (
 		<span
-			className="inline-block self-start rounded-md px-2 py-0.5 text-sm font-semibold whitespace-nowrap"
+			className="inline-block self-start whitespace-nowrap rounded-md px-2 py-0.5 font-semibold text-sm"
 			style={{
 				background: `color-mix(in srgb, ${color} 18%, transparent)`,
 				color,
@@ -127,12 +127,12 @@ export function ModuleAttributes({
 
 				return (
 					<div
-						className="bg-accent/50 flex flex-col gap-1.5 rounded-lg p-2.5"
+						className="flex flex-col gap-1.5 rounded-lg bg-accent/50 p-2.5"
 						key={i}
 					>
 						<div className="flex items-center justify-between gap-2">
 							<p
-								className="text-sm font-semibold"
+								className="font-semibold text-sm"
 								style={{ color: RARITY_COLORS[rarity] }}
 							>
 								{name}
@@ -140,14 +140,14 @@ export function ModuleAttributes({
 							<div className="flex items-center gap-2">
 								<span
 									className={cn(
-										'text-sm font-semibold',
+										'font-semibold text-sm',
 										'font-mono'
 									)}
 									style={{ color: RARITY_COLORS[rarity] }}
 								>
 									{pct.toFixed(2)}%
 								</span>
-								<p className="text-foreground text-xs font-semibold">
+								<p className="font-semibold text-foreground text-xs">
 									{groupLabel}
 								</p>
 							</div>
@@ -162,7 +162,7 @@ export function ModuleAttributes({
 								</span>
 								<span
 									className={cn(
-										'text-sm font-semibold',
+										'font-semibold text-sm',
 										'font-mono',
 										stat.sign === '+'
 											? 'text-success'
@@ -203,7 +203,7 @@ export function AdditionalDetails({
 	if (additional.qlt != null) {
 		const percent = calcArtifactPercent(additional)
 		return (
-			<div className="bg-accent/50 flex items-center justify-between rounded-lg px-2.5 py-1.5 text-sm">
+			<div className="flex items-center justify-between rounded-lg bg-accent/50 px-2.5 py-1.5 text-sm">
 				<span className="font-semibold">
 					{t('modals.builds.settings.percent')}
 				</span>

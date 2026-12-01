@@ -32,7 +32,7 @@ function Frame({
 }) {
 	return (
 		<div
-			className="bg-background relative flex w-270 flex-col gap-4 overflow-hidden p-14 text-white"
+			className="relative flex w-270 flex-col gap-4 overflow-hidden bg-background p-14 text-white"
 			ref={ref}
 		>
 			<div
@@ -50,12 +50,12 @@ function Frame({
 			<div className="relative z-10 flex h-full flex-col">
 				<header className="flex items-center justify-between gap-6 px-2">
 					<span
-						className={`${mtsWide.className} text-lg font-medium tracking-[0.28em] text-white/40 uppercase`}
+						className={`${mtsWide.className} font-medium text-lg text-white/40 uppercase tracking-[0.28em]`}
 					>
 						{campaignTitle}
 					</span>
 					<span
-						className={`${mtsWide.className} text-lg tracking-[0.28em] text-white/40 uppercase`}
+						className={`${mtsWide.className} text-lg text-white/40 uppercase tracking-[0.28em]`}
 					>
 						stalhub.dev
 					</span>
@@ -207,7 +207,7 @@ function ResultCard({
 
 				<span
 					className={cn(
-						'bg-primary text-primary-foreground z-1 inline-flex items-center rounded-full font-semibold',
+						'z-1 inline-flex items-center rounded-full bg-primary font-semibold text-primary-foreground',
 						compact
 							? 'mt-2.5 gap-1 px-2 py-0.5 text-[10px]'
 							: 'mt-4 gap-1.5 px-3 py-1 text-xs'
@@ -221,7 +221,7 @@ function ResultCard({
 
 				<div
 					className={cn(
-						'text-primary/70 flex items-center',
+						'flex items-center text-primary/70',
 						compact ? 'mt-2 gap-1.5' : 'mt-3 gap-2'
 					)}
 				>
@@ -252,7 +252,7 @@ function ResultCard({
 				<h3
 					className={cn(
 						mtsExtended.className,
-						'line-clamp-2 font-bold tracking-tight text-balance',
+						'line-clamp-2 text-balance font-bold tracking-tight',
 						compact ? 'mt-1.5 text-base' : 'mt-2 text-2xl'
 					)}
 				>
@@ -297,7 +297,7 @@ function ResultCard({
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
 	return (
-		<p className="text-xs font-semibold tracking-[0.2em] text-white/40 uppercase">
+		<p className="font-semibold text-white/40 text-xs uppercase tracking-[0.2em]">
 			{children}
 		</p>
 	)
@@ -307,7 +307,7 @@ function Footer({ year, baseUrl }: { year: number; baseUrl: string }) {
 	const displayUrl = `${baseUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}/awards`
 
 	return (
-		<footer className="mt-auto flex items-center justify-between border-t border-white/10 pt-4 text-sm text-white/35">
+		<footer className="mt-auto flex items-center justify-between border-white/10 border-t pt-4 text-sm text-white/35">
 			<span className={unbounded.className}>{year}</span>
 			<span className={unbounded.className}>{displayUrl}</span>
 		</footer>
@@ -369,7 +369,7 @@ export const AwardCategoryResultsPngTemplate = forwardRef<
 	return (
 		<Frame campaignTitle={campaignTitle} ref={ref}>
 			<h1
-				className={`${mtsExtended.className} mt-4 line-clamp-2 max-w-235 text-[56px] font-bold text-balance`}
+				className={`${mtsExtended.className} mt-4 line-clamp-2 max-w-235 text-balance font-bold text-[56px]`}
 			>
 				{category.title}
 			</h1>
@@ -475,7 +475,7 @@ export const AwardOverallResultsPngTemplate = forwardRef<
 	return (
 		<Frame campaignTitle={campaignTitle} ref={ref}>
 			<h1
-				className={`${mtsExtended.className} mt-4 text-[56px] font-bold text-balance`}
+				className={`${mtsExtended.className} mt-4 text-balance font-bold text-[56px]`}
 			>
 				{t('results.overall')}
 			</h1>

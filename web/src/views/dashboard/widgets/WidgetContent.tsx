@@ -12,10 +12,10 @@ function WidgetErrorFallback() {
 	return (
 		<div className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center">
 			<Icon
-				className="text-foreground size-7"
+				className="size-7 text-foreground"
 				icon="lucide:triangle-alert"
 			/>
-			<p className="text-foreground text-xs font-semibold">
+			<p className="font-semibold text-foreground text-xs">
 				{t('dashboard.widgetError')}
 			</p>
 		</div>

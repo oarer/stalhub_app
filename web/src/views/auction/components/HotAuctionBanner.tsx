@@ -53,7 +53,7 @@ export default function HotAuctionBanner({
 				subscription={live.subscription}
 			/>
 			{live.upstreamError && (
-				<p className="text-warning px-1 text-xs">
+				<p className="px-1 text-warning text-xs">
 					{t('items.auction.live.upstreamStale')}
 				</p>
 			)}

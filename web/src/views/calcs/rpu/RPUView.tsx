@@ -34,11 +34,11 @@ export function RPUView({ variant = 'page' }: RPUViewProps) {
 			{variant === 'page' && (
 				<div className="flex flex-col gap-2">
 					<h1
-						className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+						className={`${mtsExtended.className} font-semibold text-[28px] leading-none`}
 					>
 						{t('rpu.title')}
 					</h1>
-					<p className="text-muted-foreground text-sm font-medium">
+					<p className="font-medium text-muted-foreground text-sm">
 						{t('rpu.sub_title')}
 					</p>
 				</div>

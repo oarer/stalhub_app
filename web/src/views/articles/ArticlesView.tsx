@@ -26,11 +26,11 @@ export default function ArticlesView() {
 		<section className="mx-auto flex max-w-380 flex-col gap-8 px-4 pt-32 pb-12 md:px-8 xl:pt-36">
 			
 				<h1
-					className={`${mtsExtended.className} text-[28px] leading-none font-semibold`}
+					className={`${mtsExtended.className} font-semibold text-[28px] leading-none`}
 				>
 					{t('articles.title')}
 				</h1>
-				<p className="text-muted-foreground text-sm font-medium">
+				<p className="font-medium text-muted-foreground text-sm">
 					{t('articles.publishedCount', {
 						count: data?.total_count ?? 0,
 					})}
@@ -40,10 +40,10 @@ export default function ArticlesView() {
 			{articles.length === 0 ? (
 				<div className="flex flex-col items-center gap-3 py-16">
 					<Icon
-						className="text-foreground size-10"
+						className="size-10 text-foreground"
 						icon="lucide:file-text"
 					/>
-					<p className="text-foreground text-sm font-medium">
+					<p className="font-medium text-foreground text-sm">
 						{t('articles.empty')}
 					</p>
 				</div>
@@ -55,11 +55,11 @@ export default function ArticlesView() {
 							href={articleHref(article.id)}
 							key={article.id}
 						>
-							<h2 className="group-hover:text-primary text-lg font-medium transition-colors">
+							<h2 className="font-medium text-lg transition-colors group-hover:text-primary">
 								{article.title}
 							</h2>
 
-							<div className="text-foreground flex items-center gap-3 text-xs font-medium">
+							<div className="flex items-center gap-3 font-medium text-foreground text-xs">
 								<div className="flex items-center gap-1">
 									<Icon icon="lucide:user" />
 									<Username user={article.author} />
@@ -80,7 +80,7 @@ export default function ArticlesView() {
 								<div className="flex flex-wrap gap-1">
 									{article.tags.slice(0, 5).map((tag) => (
 										<span
-											className="bg-border-secondary text-foreground rounded-md px-1.5 py-0.5 text-xs font-medium"
+											className="rounded-md bg-border-secondary px-1.5 py-0.5 font-medium text-foreground text-xs"
 											key={tag}
 										>
 											{tag}

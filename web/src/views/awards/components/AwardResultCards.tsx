@@ -102,7 +102,7 @@ export function AwardHighlightCard({
 	return (
 		<CardSurface
 			className={cn(
-				'group from-primary/15 via-card to-card relative flex h-full w-full flex-col overflow-hidden bg-linear-to-b text-left',
+				'group relative flex h-full w-full flex-col overflow-hidden bg-linear-to-b from-primary/15 via-card to-card text-left',
 				compact
 					? 'rounded-2xl p-3 shadow-lg sm:p-4'
 					: 'rounded-3xl p-5 shadow-xl sm:p-6',
@@ -188,7 +188,7 @@ export function AwardHighlightCard({
 					</div>
 				</div>
 
-				<div className="text-primary/70 z-1 mt-3 flex items-center gap-4">
+				<div className="z-1 mt-3 flex items-center gap-4 text-primary/70">
 					<span
 						className={cn(
 							'h-px bg-current',
@@ -214,7 +214,7 @@ export function AwardHighlightCard({
 				</div>
 
 				<h3
-					className={`${mtsExtended.className} line-clamp-2 font-bold tracking-tight text-balance ${
+					className={`${mtsExtended.className} line-clamp-2 text-balance font-bold tracking-tight ${
 						compact ? 'mt-1.5 text-base' : 'mt-2 text-2xl'
 					}`}
 				>
@@ -230,7 +230,7 @@ export function AwardHighlightCard({
 					{votesText ? (
 						<span
 							className={cn(
-								'border-border/60 bg-background/40 text-muted-foreground border',
+								'border border-border/60 bg-background/40 text-muted-foreground',
 								compact
 									? 'rounded-lg px-2 py-1 text-[10px]'
 									: 'rounded-xl px-3 py-1.5 text-xs'
@@ -242,7 +242,7 @@ export function AwardHighlightCard({
 					{place && showPlace ? (
 						<span
 							className={cn(
-								'border-border/60 bg-background/40 text-muted-foreground border',
+								'border border-border/60 bg-background/40 text-muted-foreground',
 								compact
 									? 'rounded-lg px-2 py-1 text-[10px]'
 									: 'rounded-xl px-3 py-1.5 text-xs'

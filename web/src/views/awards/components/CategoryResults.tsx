@@ -38,7 +38,7 @@ export function CategoryResults({
 
 	if (ranked.length === 0) {
 		return (
-			<p className="text-muted-foreground rounded-2xl border p-6 text-center">
+			<p className="rounded-2xl border p-6 text-center text-muted-foreground">
 				{t('results.noWinner')}
 			</p>
 		)
@@ -83,7 +83,7 @@ export function CategoryResults({
 
 			{rest.length > 0 && (
 				<div className="flex flex-col gap-2">
-					<p className="text-muted-foreground text-xs font-semibold tracking-[0.18em] uppercase">
+					<p className="font-semibold text-muted-foreground text-xs uppercase tracking-[0.18em]">
 						{t('results.otherPlaces')}
 					</p>
 					<div className="flex w-full flex-wrap gap-3">

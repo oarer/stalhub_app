@@ -27,11 +27,11 @@ export function OverallSlide({
 	return (
 		<div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
 			<div className="flex flex-col gap-2 text-center">
-				<span className="text-primary text-xs font-semibold tracking-[0.24em] uppercase">
+				<span className="font-semibold text-primary text-xs uppercase tracking-[0.24em]">
 					{t('results.resultsTitle')}
 				</span>
 				<h2
-					className={`${mtsExtended.className} text-3xl font-semibold tracking-tight sm:text-4xl`}
+					className={`${mtsExtended.className} font-semibold text-3xl tracking-tight sm:text-4xl`}
 				>
 					{t('results.overall')}
 				</h2>

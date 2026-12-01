@@ -90,7 +90,7 @@ export function Avatar({
 					/>
 				) : (
 					<span
-						className={`${unbounded.className} text-primary text-5xl`}
+						className={`${unbounded.className} text-5xl text-primary`}
 					>
 						{initial}
 					</span>

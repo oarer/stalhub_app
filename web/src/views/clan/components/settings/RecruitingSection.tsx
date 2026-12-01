@@ -33,17 +33,17 @@ export function RecruitingSection({
 	const leaderDiscordMissing = !form.leader_discord.trim()
 
 	return (
-		<div className="bg-card flex flex-col gap-3 rounded-xl px-5 py-4">
-			<div className="flex items-center gap-2 text-lg font-semibold">
+		<div className="flex flex-col gap-3 rounded-xl bg-card px-5 py-4">
+			<div className="flex items-center gap-2 font-semibold text-lg">
 				<Icon className="text-xl" icon="lucide:megaphone" />
 				{t('clan.settings.recruitingTitle')}
 			</div>
-			<div className="bg-border-secondary/40 flex items-center justify-between gap-3 rounded-lg px-4 py-3">
+			<div className="flex items-center justify-between gap-3 rounded-lg bg-border-secondary/40 px-4 py-3">
 				<div className="flex flex-col gap-1">
-					<span className="text-sm font-semibold">
+					<span className="font-semibold text-sm">
 						{t('clan.settings.acceptRequests')}
 					</span>
-					<span className="text-foreground text-sm font-semibold">
+					<span className="font-semibold text-foreground text-sm">
 						{t('clan.settings.acceptRequestsHint')}
 					</span>
 				</div>
@@ -96,12 +96,12 @@ export function RecruitingSection({
 				/>
 			</div>
 
-			<div className="bg-border-secondary/40 flex items-center justify-between gap-3 rounded-lg px-4 py-3">
+			<div className="flex items-center justify-between gap-3 rounded-lg bg-border-secondary/40 px-4 py-3">
 				<div className="flex flex-col gap-1">
-					<span className="text-sm font-semibold">
+					<span className="font-semibold text-sm">
 						{t('clan.settings.paidRecruitment')}
 					</span>
-					<span className="text-foreground text-sm font-semibold">
+					<span className="font-semibold text-foreground text-sm">
 						{t('clan.settings.paidRecruitmentHint')}
 					</span>
 				</div>
@@ -115,7 +115,7 @@ export function RecruitingSection({
 			</div>
 
 			{leaderDiscordMissing && (
-				<p className="text-danger text-sm font-semibold">
+				<p className="font-semibold text-danger text-sm">
 					{t('clan.settings.leaderDiscordRequired')}
 				</p>
 			)}

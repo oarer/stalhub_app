@@ -115,7 +115,7 @@ export default function AuctionCurrent({ data }: Props) {
 		return (
 			<Card.Root className="py-2">
 				<Card.Header>
-					<Card.Title className="text-foreground text-md justify-center">
+					<Card.Title className="justify-center text-foreground text-md">
 						{t('modals.builds.no_data')}
 					</Card.Title>
 				</Card.Header>

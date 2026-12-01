@@ -79,22 +79,22 @@ export default function AuctionSummary({ current, history }: Props) {
 	}, [current, history, t])
 
 	return (
-		<div className="border-primary/15 bg-primary/10 grid grid-cols-2 gap-px border-t sm:grid-cols-4">
+		<div className="grid grid-cols-2 gap-px border-primary/15 border-t bg-primary/10 sm:grid-cols-4">
 			{summary.map((item) => (
 				<div
-					className="bg-card/80 flex min-w-0 flex-col gap-1 px-3 py-2.5 sm:px-4"
+					className="flex min-w-0 flex-col gap-1 bg-card/80 px-3 py-2.5 sm:px-4"
 					key={item.key}
 				>
-					<div className="text-muted-foreground flex min-w-0 items-center gap-1.5 text-[11px] font-semibold">
+					<div className="flex min-w-0 items-center gap-1.5 font-semibold text-[11px] text-muted-foreground">
 						<Icon
-							className="text-primary/70 size-3.5 shrink-0"
+							className="size-3.5 shrink-0 text-primary/70"
 							icon={item.icon}
 						/>
 						<span className="truncate">{item.label}</span>
 					</div>
 					<span
 						className={cn(
-							'text-foreground font-mono text-lg font-bold tabular-nums sm:text-xl',
+							'font-bold font-mono text-foreground text-lg tabular-nums sm:text-xl',
 							item.accent && 'text-primary'
 						)}
 					>

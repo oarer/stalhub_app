@@ -83,7 +83,7 @@ export default function NewArticleView() {
 				>
 					<Icon className="size-5" icon="lucide:arrow-left" />
 				</Button>
-				<h1 className="text-lg font-semibold">
+				<h1 className="font-semibold text-lg">
 					{t('me.newArticle.title')}
 				</h1>
 			</div>
@@ -91,7 +91,7 @@ export default function NewArticleView() {
 			<div className="flex flex-col gap-4">
 				<div className="flex flex-col gap-2">
 					<label
-						className="text-foreground text-md font-semibold"
+						className="font-semibold text-foreground text-md"
 						htmlFor="article-title"
 					>
 						{t('me.newArticle.name')}
@@ -110,7 +110,7 @@ export default function NewArticleView() {
 				</div>
 
 				<div className="flex flex-col gap-2">
-					<span className="text-foreground text-md font-semibold">
+					<span className="font-semibold text-foreground text-md">
 						{t('me.newArticle.type')}
 					</span>
 					<div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -118,7 +118,7 @@ export default function NewArticleView() {
 							<Button
 								className={`gap-2 ${
 									type === articleType.value &&
-									'ring-primary/80 ring-2'
+									'ring-2 ring-primary/80'
 								}`}
 								key={articleType.value}
 								onClick={() => setType(articleType.value)}

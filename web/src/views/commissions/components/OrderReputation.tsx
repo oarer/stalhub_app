@@ -65,7 +65,7 @@ export function OrderReputation({
 								{review.score}/5
 							</Badge>
 							{review.content && (
-								<p className="text-sm whitespace-pre-wrap">
+								<p className="whitespace-pre-wrap text-sm">
 									{review.content}
 								</p>
 							)}

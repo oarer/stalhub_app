@@ -52,8 +52,8 @@ export function AuctionLotsShell<
 
 	if (safeData.length === 0) {
 		return (
-			<div className="bg-card/40 ring-primary/15 rounded-xl px-4 py-8 text-center ring-1">
-				<p className="text-muted-foreground text-sm font-semibold">
+			<div className="rounded-xl bg-card/40 px-4 py-8 text-center ring-1 ring-primary/15">
+				<p className="font-semibold text-muted-foreground text-sm">
 					{t('modals.builds.no_data')}
 				</p>
 			</div>
@@ -87,7 +87,7 @@ export function AuctionLotsShell<
 						{columns.map((column) => (
 							<Table.Head
 								className={cn(
-									'bg-card sticky top-0 z-10',
+									'sticky top-0 z-10 bg-card',
 									alignClasses[column.align ?? 'left'],
 									column.className
 								)}

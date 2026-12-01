@@ -31,7 +31,7 @@ interface Props {
 function Stat({ label, value }: { label: string; value: string }) {
 	return (
 		<div className="min-w-40 rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
-			<p className="text-[11px] font-medium tracking-[0.2em] text-white/40 uppercase">
+			<p className="font-medium text-[11px] text-white/40 uppercase tracking-[0.2em]">
 				{label}
 			</p>
 			<p
@@ -91,7 +91,7 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 
 		return (
 			<div
-				className="bg-background relative flex h-337.5 w-270 flex-col overflow-hidden p-14 text-white"
+				className="relative flex h-337.5 w-270 flex-col overflow-hidden bg-background p-14 text-white"
 				ref={ref}
 			>
 				<div
@@ -110,12 +110,12 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 				<div className="relative z-10 flex h-full flex-col">
 					<header className="flex items-center justify-between gap-6 px-2">
 						<span
-							className={`${mtsWide.className} text-lg font-medium tracking-[0.28em] text-white/40 uppercase`}
+							className={`${mtsWide.className} font-medium text-lg text-white/40 uppercase tracking-[0.28em]`}
 						>
 							{campaign.title}
 						</span>
 						<span
-							className={`${mtsWide.className} text-lg tracking-[0.28em] text-white/40 uppercase`}
+							className={`${mtsWide.className} text-lg text-white/40 uppercase tracking-[0.28em]`}
 						>
 							stalhub.dev
 						</span>
@@ -170,7 +170,7 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 									/>
 								) : (
 									<span
-										className={`${unbounded.className} text-primary text-8xl`}
+										className={`${unbounded.className} text-8xl text-primary`}
 									>
 										{initial}
 									</span>
@@ -180,7 +180,7 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 
 						{published ? (
 							<div className="mt-10 flex flex-col items-center">
-								<span className="bg-primary text-primary-foreground inline-flex items-center gap-2 rounded-full px-6 py-2 text-sm font-semibold">
+								<span className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2 font-semibold text-primary-foreground text-sm">
 									<Icon
 										icon={
 											place === 1
@@ -191,21 +191,21 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 									{statusLabel}
 								</span>
 
-								<div className="text-primary/70 mt-6 flex items-center gap-3">
+								<div className="mt-6 flex items-center gap-3 text-primary/70">
 									<span className="h-px w-10 bg-current" />
-									<p className="text-xs font-medium tracking-[0.26em] uppercase">
+									<p className="font-medium text-xs uppercase tracking-[0.26em]">
 										{category.title}
 									</p>
 									<span className="h-px w-10 bg-current" />
 								</div>
 
 								<h1
-									className={`${mtsExtended.className} mt-4 max-w-205 text-[92px] leading-[0.95] font-bold text-balance break-words`}
+									className={`${mtsExtended.className} mt-4 max-w-205 text-balance break-words font-bold text-[92px] leading-[0.95]`}
 								>
 									{name}
 								</h1>
 
-								<p className="mt-6 line-clamp-3 max-w-2xl text-lg leading-relaxed text-white/55">
+								<p className="mt-6 line-clamp-3 max-w-2xl text-lg text-white/55 leading-relaxed">
 									{tagline}
 								</p>
 
@@ -227,36 +227,36 @@ export const AwardPngTemplate = forwardRef<HTMLDivElement, Props>(
 						) : (
 							<div className="mt-10 flex flex-col items-center">
 								<div className="flex items-center gap-3">
-									<span className="bg-primary/50 h-px w-9" />
-									<span className="text-primary text-base font-semibold tracking-[0.35em] uppercase">
+									<span className="h-px w-9 bg-primary/50" />
+									<span className="font-semibold text-base text-primary uppercase tracking-[0.35em]">
 										Голосуй за
 									</span>
-									<span className="bg-primary/50 h-px w-9" />
+									<span className="h-px w-9 bg-primary/50" />
 								</div>
 
 								<h1
-									className={`${mtsExtended.className} mt-4 max-w-[820px] text-[96px] leading-[0.94] font-bold text-balance break-words`}
+									className={`${mtsExtended.className} mt-4 max-w-[820px] text-balance break-words font-bold text-[96px] leading-[0.94]`}
 								>
 									{name}
 								</h1>
 
 								<div className="mt-7 flex items-center gap-4 text-white/40">
 									<span className="h-px w-12 bg-current" />
-									<span className="text-sm font-medium tracking-[0.35em] uppercase">
+									<span className="font-medium text-sm uppercase tracking-[0.35em]">
 										в номинации
 									</span>
 									<span className="h-px w-12 bg-current" />
 								</div>
 
 								<p
-									className={`${unbounded.className} text-primary mt-4 max-w-205 text-5xl text-balance break-words`}
+									className={`${unbounded.className} mt-4 max-w-205 text-balance break-words text-5xl text-primary`}
 								>
 									{category.title}
 								</p>
 
 								<div className="mt-12 flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.05] px-8 py-3.5">
 									<Icon
-										className="text-primary text-lg"
+										className="text-lg text-primary"
 										icon="lucide:vote"
 									/>
 									<span

@@ -34,7 +34,7 @@ export function PassBox({
 	const borderColor = useMotionTemplate`color-mix(in srgb, var(--primary) ${mix}%, rgba(255,255,255,0.15))`
 	return (
 		<motion.div
-			className="border-muted bg-card text-muted-foreground z-1 flex size-12 items-center justify-center rounded-xl border-2"
+			className="z-1 flex size-12 items-center justify-center rounded-xl border-2 border-muted bg-card text-muted-foreground"
 			style={frozen ? undefined : { borderColor }}
 		>
 			<Icon className="text-xl" icon={icon} />

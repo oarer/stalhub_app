@@ -90,7 +90,7 @@ export function ArtImageField({
 						variant="secondary"
 					>
 						<Icon className="size-4" icon="lucide:upload" />
-						<span className="text-lg font-semibold">
+						<span className="font-semibold text-lg">
 							{t('me.newArt.upload')}
 						</span>
 					</Button>

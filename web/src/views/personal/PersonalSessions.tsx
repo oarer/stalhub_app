@@ -58,7 +58,7 @@ export function PersonalSessions({ region }: { region: string }) {
 					</h3>
 					{isFetching && (
 						<Icon
-							className="text-foreground animate-spin text-base"
+							className="animate-spin text-base text-foreground"
 							icon="lucide:loader-circle"
 						/>
 					)}
@@ -113,19 +113,19 @@ export function PersonalSessions({ region }: { region: string }) {
 			</div>
 
 			{!sessions || sessions.length === 0 ? (
-				<div className="bg-card flex flex-col items-center gap-2 rounded-xl px-5 py-6">
+				<div className="flex flex-col items-center gap-2 rounded-xl bg-card px-5 py-6">
 					<Icon className="text-4xl" icon="lucide:swords" />
-					<h3 className="text-lg font-semibold">
+					<h3 className="font-semibold text-lg">
 						{t('personal.noSessions')}
 					</h3>
-					<p className="text-md font-semibold">
+					<p className="font-semibold text-md">
 						{t('personal.noSessionsHint')}
 					</p>
 				</div>
 			) : filtered.length === 0 ? (
-				<div className="bg-card flex flex-col items-center gap-2 rounded-xl px-5 py-6">
+				<div className="flex flex-col items-center gap-2 rounded-xl bg-card px-5 py-6">
 					<Icon className="text-4xl" icon="lucide:filter-x" />
-					<h3 className="text-lg font-semibold">
+					<h3 className="font-semibold text-lg">
 						{t('personal.noSessions')}
 					</h3>
 				</div>

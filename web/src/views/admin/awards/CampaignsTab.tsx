@@ -97,7 +97,7 @@ export default function CampaignsTab({
 	return (
 		<div className="flex flex-col gap-4">
 			<div className="flex items-center justify-between">
-				<h2 className="text-xl font-semibold">
+				<h2 className="font-semibold text-xl">
 					{t('admin.awards.campaigns')}
 				</h2>
 				<Button onClick={startCreate}>
@@ -132,7 +132,7 @@ export default function CampaignsTab({
 								<Table.Row
 									className={
 										c.id === selectedId
-											? 'bg-primary/10 ring-primary/30 ring-1'
+											? 'bg-primary/10 ring-1 ring-primary/30'
 											: undefined
 									}
 									key={c.id}
@@ -224,7 +224,7 @@ export default function CampaignsTab({
 											</Button>
 										</div>
 										{locked && (
-											<p className="text-muted-foreground mt-1 text-xs">
+											<p className="mt-1 text-muted-foreground text-xs">
 												{t(
 													'admin.awards.readOnlyAfterPublish'
 												)}

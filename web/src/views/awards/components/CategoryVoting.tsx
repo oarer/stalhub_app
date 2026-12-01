@@ -76,20 +76,20 @@ export function CategoryVoting({
 			/>
 
 			{!published && reason && (
-				<p className="text-warning text-sm">{reason}</p>
+				<p className="text-sm text-warning">{reason}</p>
 			)}
 
 			{published ? (
 				resultsError ? (
-					<p className="text-muted-foreground rounded-2xl border p-6 text-center">
+					<p className="rounded-2xl border p-6 text-center text-muted-foreground">
 						{t('loadError')}
 					</p>
 				) : results ? (
 					<CategoryResults results={categoryResult} />
 				) : resultsPending ? (
-					<div className="text-muted-foreground flex items-center gap-3">
+					<div className="flex items-center gap-3 text-muted-foreground">
 						<Icon
-							className="text-primary animate-spin text-xl"
+							className="animate-spin text-primary text-xl"
 							icon="lucide:loader-circle"
 						/>
 						{t('loading')}

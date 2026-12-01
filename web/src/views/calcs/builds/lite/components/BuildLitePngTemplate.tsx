@@ -122,9 +122,9 @@ export const BuildLitePngTemplate = forwardRef<
 	)
 
 	return (
-		<div className="dark bg-background w-7xl p-8 text-white" ref={ref}>
+		<div className="dark w-7xl bg-background p-8 text-white" ref={ref}>
 			<h1
-				className={`${unbounded.className} text-primary text-2xl font-bold tracking-[3] uppercase`}
+				className={`${unbounded.className} font-bold text-2xl text-primary uppercase tracking-[3]`}
 			>
 				stalhub.dev
 			</h1>
@@ -135,25 +135,25 @@ export const BuildLitePngTemplate = forwardRef<
 					{buildName}
 				</h2>
 				<div className={`flex gap-3 text-right font-mono`}>
-					<div className="bg-card rounded-lg px-4 py-1">
-						<p className="text-foreground text-xs font-semibold">
+					<div className="rounded-lg bg-card px-4 py-1">
+						<p className="font-semibold text-foreground text-xs">
 							{t('build.stats.prime')}
 						</p>
-						<p className="text-primary text-lg font-bold">
+						<p className="font-bold text-lg text-primary">
 							{prime}
 						</p>
 					</div>
-					<div className="bg-card rounded-lg px-4 py-1">
-						<p className="text-foreground text-xs font-semibold">
+					<div className="rounded-lg bg-card px-4 py-1">
+						<p className="font-semibold text-foreground text-xs">
 							{t('build.stats.regen')}
 						</p>
-						<p className="text-primary text-lg font-bold">{hps}%</p>
+						<p className="font-bold text-lg text-primary">{hps}%</p>
 					</div>
-					<div className="bg-card rounded-lg px-4 py-1">
-						<p className="text-foreground text-xs font-semibold">
+					<div className="rounded-lg bg-card px-4 py-1">
+						<p className="font-semibold text-foreground text-xs">
 							{t('build.stats.stopping')}
 						</p>
-						<p className="text-primary text-lg font-bold">
+						<p className="font-bold text-lg text-primary">
 							{stopping}%
 						</p>
 					</div>
@@ -162,9 +162,9 @@ export const BuildLitePngTemplate = forwardRef<
 
 			<div className="grid grid-cols-[40%_1fr] gap-8">
 				<div className="space-y-5">
-					<section className="bg-card ring-primary/50 flex flex-col gap-4 rounded-lg p-5 ring-2">
+					<section className="flex flex-col gap-4 rounded-lg bg-card p-5 ring-2 ring-primary/50">
 						<h1
-							className={`${unbounded.className} text-md font-bold tracking-widest uppercase`}
+							className={`${unbounded.className} font-bold text-md uppercase tracking-widest`}
 						>
 							{t('build.artifacts')}
 						</h1>
@@ -198,7 +198,7 @@ export const BuildLitePngTemplate = forwardRef<
 
 									return (
 										<div
-											className="border-primary/50 bg-card/40 flex items-center gap-3 rounded-lg border px-2 py-1.5"
+											className="flex items-center gap-3 rounded-lg border border-primary/50 bg-card/40 px-2 py-1.5"
 											key={`${index}-${instanceId ?? 'empty'}`}
 										>
 											{item ? (
@@ -218,7 +218,7 @@ export const BuildLitePngTemplate = forwardRef<
 														}
 													/>
 													<p
-														className="truncate text-sm font-semibold"
+														className="truncate font-semibold text-sm"
 														style={{
 															color,
 														}}
@@ -226,7 +226,7 @@ export const BuildLitePngTemplate = forwardRef<
 														{itemName}
 													</p>
 													<p
-														className={`font-mono text-sm font-semibold`}
+														className={`font-mono font-semibold text-sm`}
 														style={{ color }}
 													>
 														{art?.potential
@@ -235,7 +235,7 @@ export const BuildLitePngTemplate = forwardRef<
 														{art?.percent}%
 													</p>
 													<p
-														className={`text-primary ml-auto font-mono text-sm font-bold`}
+														className={`ml-auto font-bold font-mono text-primary text-sm`}
 													>
 														{price?.source ===
 														'estimate'
@@ -247,7 +247,7 @@ export const BuildLitePngTemplate = forwardRef<
 													</p>
 												</>
 											) : (
-												<p className="text-foreground/70 py-1.5 text-sm font-bold">
+												<p className="py-1.5 font-bold text-foreground/70 text-sm">
 													{t('build.empty_slot')}
 												</p>
 											)}
@@ -282,7 +282,7 @@ export const BuildLitePngTemplate = forwardRef<
 									src={imageSources[containerItem.id]}
 								/>
 								<p
-									className="text-sm font-semibold"
+									className="font-semibold text-sm"
 									style={{ color: containerColor }}
 								>
 									{containerName}
@@ -294,12 +294,12 @@ export const BuildLitePngTemplate = forwardRef<
 							</p>
 						)}
 						{totalPrice > 0 && (
-							<div className="bg-card flex items-center justify-between rounded-lg px-4 py-1">
-								<p className="text-foreground text-xs font-semibold">
+							<div className="flex items-center justify-between rounded-lg bg-card px-4 py-1">
+								<p className="font-semibold text-foreground text-xs">
 									{t('build.price_total')}
 								</p>
 								<p
-									className={`text-primary font-mono text-lg font-bold`}
+									className={`font-bold font-mono text-lg text-primary`}
 								>
 									{formatArtPrice(totalPrice)}
 								</p>
@@ -307,9 +307,9 @@ export const BuildLitePngTemplate = forwardRef<
 						)}
 					</section>
 
-					<section className="bg-card ring-primary/50 flex flex-col gap-4 rounded-lg p-5 ring-2">
+					<section className="flex flex-col gap-4 rounded-lg bg-card p-5 ring-2 ring-primary/50">
 						<h1
-							className={`${unbounded.className} text-md font-bold tracking-widest uppercase`}
+							className={`${unbounded.className} font-bold text-md uppercase tracking-widest`}
 						>
 							{t('build.armor')}
 						</h1>
@@ -328,28 +328,28 @@ export const BuildLitePngTemplate = forwardRef<
 									/>
 									<div>
 										<p
-											className="max-w-75 truncate text-lg font-bold"
+											className="max-w-75 truncate font-bold text-lg"
 											style={{ color: armorColor }}
 										>
 											{armorName}
 										</p>
-										<p className="text-foreground text-sm font-semibold">
+										<p className="font-semibold text-foreground text-sm">
 											{t('build.sharpening')}: +
 											{build.armor.level}
 										</p>
 									</div>
 								</>
 							) : (
-								<p className="text-muted-foreground text-sm font-semibold">
+								<p className="font-semibold text-muted-foreground text-sm">
 									{t('build.no_armor')}
 								</p>
 							)}
 						</div>
 					</section>
 					{boosts.length > 0 && (
-						<section className="bg-card ring-primary/50 flex flex-col gap-4 rounded-lg p-5 ring-2">
+						<section className="flex flex-col gap-4 rounded-lg bg-card p-5 ring-2 ring-primary/50">
 							<h1
-								className={`${unbounded.className} text-md font-bold tracking-widest uppercase`}
+								className={`${unbounded.className} font-bold text-md uppercase tracking-widest`}
 							>
 								{t('build.consumables')}
 							</h1>
@@ -357,7 +357,7 @@ export const BuildLitePngTemplate = forwardRef<
 							<div className="grid grid-cols-6 gap-2">
 								{boosts.map(({ category, boostItem }) => (
 									<div
-										className="bg-card flex size-14 items-center justify-center rounded-lg"
+										className="flex size-14 items-center justify-center rounded-lg bg-card"
 										key={category}
 									>
 										<img
@@ -377,13 +377,13 @@ export const BuildLitePngTemplate = forwardRef<
 					)}
 				</div>
 
-				<section className="bg-card ring-primary/50 flex flex-col gap-4 rounded-lg p-5 ring-2">
+				<section className="flex flex-col gap-4 rounded-lg bg-card p-5 ring-2 ring-primary/50">
 					<h1
-						className={`${unbounded.className} text-md font-bold tracking-widest uppercase`}
+						className={`${unbounded.className} font-bold text-md uppercase tracking-widest`}
 					>
 						{t('build.stats.title')}
 					</h1>
-					<div className="text-foreground flex flex-col gap-1 text-sm font-semibold">
+					<div className="flex flex-col gap-1 font-semibold text-foreground text-sm">
 						{sortedStats.length === 0 ? (
 							<p className="text-muted-foreground">
 								{t('build.stats.no_stats')}
@@ -394,7 +394,7 @@ export const BuildLitePngTemplate = forwardRef<
 									className="flex flex-col gap-1"
 									key={group.key}
 								>
-									<p className="border-primary text-muted-foreground border-b pb-1 text-xs font-semibold tracking-wider uppercase">
+									<p className="border-primary border-b pb-1 font-semibold text-muted-foreground text-xs uppercase tracking-wider">
 										{t(
 											`build.stats.categories.${group.key}`
 										)}
