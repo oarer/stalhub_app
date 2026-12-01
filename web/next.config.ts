@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
 	assetPrefix: undefined,
 	outputFileTracingRoot: process.cwd(),
 	outputFileTracingIncludes: { '/legal/tos': ['./src/app/(public)/legal/tos/tos.mdx'] },
+	serverExternalPackages: ['@resvg/resvg-js'],
 	output: isStaticExport ? 'export' : 'standalone',
 	allowedDevOrigins: ['192.168.1.40', 'localhost'],
 	images: {
